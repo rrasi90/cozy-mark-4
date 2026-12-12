@@ -1,0 +1,131 @@
+{
+  "schema": "cozy-canopy-loft/1",
+  "source": "COZY3V.DXF side-view entity 2177 + body_loft.json sill widths",
+  "units": "ft",
+  "x_start_ft": 3.526019,
+  "x_end_ft": 9.499731,
+  "length_ft": 5.973712,
+  "z_max_ft": 5.53159,
+  "sections": [
+    {
+      "station_ft": 3.526019,
+      "width_ft": 0.0,
+      "z_top_ft": 4.125,
+      "z_bot_ft": 4.125,
+      "height_ft": 0.0,
+      "centre_z_ft": 4.125
+    },
+    {
+      "station_ft": 3.8,
+      "width_ft": 0.761428,
+      "z_top_ft": 4.431773,
+      "z_bot_ft": 3.95,
+      "height_ft": 0.481773,
+      "centre_z_ft": 4.190886
+    },
+    {
+      "station_ft": 4.1,
+      "width_ft": 1.563813,
+      "z_top_ft": 4.682332,
+      "z_bot_ft": 3.95,
+      "height_ft": 0.732332,
+      "centre_z_ft": 4.316166
+    },
+    {
+      "station_ft": 4.5,
+      "width_ft": 2.412678,
+      "z_top_ft": 4.932285,
+      "z_bot_ft": 3.95,
+      "height_ft": 0.982285,
+      "centre_z_ft": 4.441143
+    },
+    {
+      "station_ft": 5.0,
+      "width_ft": 2.903895,
+      "z_top_ft": 5.153872,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.203872,
+      "centre_z_ft": 4.551936
+    },
+    {
+      "station_ft": 5.5,
+      "width_ft": 2.950287,
+      "z_top_ft": 5.309864,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.359864,
+      "centre_z_ft": 4.629932
+    },
+    {
+      "station_ft": 6.0,
+      "width_ft": 2.98809,
+      "z_top_ft": 5.415177,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.465177,
+      "centre_z_ft": 4.682588
+    },
+    {
+      "station_ft": 6.5,
+      "width_ft": 3.00399,
+      "z_top_ft": 5.483742,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.533742,
+      "centre_z_ft": 4.716871
+    },
+    {
+      "station_ft": 7.0,
+      "width_ft": 3.011293,
+      "z_top_ft": 5.520066,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.570066,
+      "centre_z_ft": 4.735033
+    },
+    {
+      "station_ft": 7.5,
+      "width_ft": 2.995142,
+      "z_top_ft": 5.53159,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.58159,
+      "centre_z_ft": 4.740795
+    },
+    {
+      "station_ft": 8.0,
+      "width_ft": 2.972229,
+      "z_top_ft": 5.520554,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.570554,
+      "centre_z_ft": 4.735277
+    },
+    {
+      "station_ft": 8.5,
+      "width_ft": 2.937673,
+      "z_top_ft": 5.491123,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.541123,
+      "centre_z_ft": 4.720561
+    },
+    {
+      "station_ft": 9.0,
+      "width_ft": 2.89818,
+      "z_top_ft": 5.443779,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.493779,
+      "centre_z_ft": 4.696889
+    },
+    {
+      "station_ft": 9.35,
+      "width_ft": 2.861696,
+      "z_top_ft": 5.402151,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.452151,
+      "centre_z_ft": 4.676075
+    },
+    {
+      "station_ft": 9.499731,
+      "width_ft": 2.845607,
+      "z_top_ft": 5.382626,
+      "z_bot_ft": 3.95,
+      "height_ft": 1.432626,
+      "centre_z_ft": 4.666313
+    }
+  ]
+}

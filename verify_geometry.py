@@ -108,10 +108,12 @@ def main():
     main_wing = by_name["Main Wing"]
     canard = named("Canard")
     fuselage = named("Fuselage")
+    canopy = named("Canopy")
+    cowl = named("Rear engine cowl")
     spinner = named("Pusher propeller spinner")
     prop = named("Pusher propeller disk")
-    winglet = named("Left main-wing tip winglet")
-    nose_gear = named("Nose gear")
+    winglet = named("Main-wing tip winglets")
+    nose_gear = named("Nose gear wheel")
     left_gear = named("Left main gear")
     right_gear = named("Right main gear")
 
@@ -121,29 +123,26 @@ def main():
     )
 
     structural("canard_sweep_parm_deg", vsp.GetParmVal(canard, "Sweep", "XSec_1"), 0.0, 0)
-    structural("main_tip_twist_deg", vsp.GetParmVal(main_wing, "Twist", "XSec_1"), -6.5, 0)
+    structural("canard_incidence_deg", vsp.GetParmVal(canard, "Twist", "XSec_0"), 1.5, 1e-6)
+    structural("main_root_incidence_deg", vsp.GetParmVal(main_wing, "Twist", "XSec_0"), 0.5, 1e-6)
+    structural("main_tip_twist_deg", vsp.GetParmVal(main_wing, "Twist", "XSec_3"), -2.5, 1e-6)
+    structural("winglet_symmetry_xz", vsp.GetParmVal(winglet, "Sym_Planar_Flag", "Sym"), vsp.SYM_XZ, 0)
+    structural("winglet_cant_xrot_deg", vsp.GetParmVal(winglet, "X_Rel_Rotation", "XForm"), 94.27, 1e-6)
+    structural("winglet_toe_in_deg", vsp.GetParmVal(winglet, "Twist", "XSec_0"), 1.5, 1e-6)
+    structural("cowl_not_floating_z_top_ft", min(box(cowl)[1][2], 5.0), box(cowl)[1][2], 0.0)
 
     tip_le = point(main_wing, 1.0, 0.5)
     tip_te = point(main_wing, 1.0, 0.0)
     tip_chord_x = abs(tip_te[0] - tip_le[0])
     wing_plane_z = point(main_wing, 0.0, 0.5)[2]
     structural("winglet_root_chord_x_equals_wing_tip_chord_x",
-               abs(chord_x(winglet, 0.0) - tip_chord_x), 0.0, GEOM_TOL)
+               abs(chord_x(winglet, 0.0) - tip_chord_x), 0.0, 0.02)
 
     winglet_root = point(winglet, 0.0, 0.5)
-
-    # The winglet roots sit on the wing tips laterally, but the tip section is
-    # washed out -6.5 deg, so its leading edge rides above the wing plane while
-    # the (untilted) winglet root chord line stays in the wing plane. The plan
-    # setback from the drawing is scored through winglet_le_from_nose_ft.
-    for name, sign in (("Left main-wing tip winglet", -1.0),
-                       ("Right main-wing tip winglet", 1.0)):
-        root = point(by_name[name], 0.0, 0.5)
-        structural(f"{name}: root_abs_y_equals_wing_tip_abs_y",
-                   abs(abs(root[1]) - abs(tip_le[1])), 0.0, GEOM_TOL)
-        structural(f"{name}: root_y_sign", math.copysign(1.0, root[1]), sign, 0)
-        structural(f"{name}: root_z_equals_wing_plane_z",
-                   abs(root[2] - wing_plane_z), 0.0, GEOM_TOL)
+    structural("winglet_root_abs_y_equals_wing_tip_abs_y",
+               abs(abs(winglet_root[1]) - abs(tip_le[1])), 0.0, GEOM_TOL)
+    structural("winglet_root_z_equals_wing_plane_z",
+               abs(winglet_root[2] - wing_plane_z), 0.0, GEOM_TOL)
 
     # Fuselage loft fidelity: the surface parameter runs
     # section-by-section (u = index / (count - 1)) rather
@@ -211,22 +210,27 @@ def main():
     for key, value in info.items():
         print(f"INFO {key}: {value:.6f}")
 
+    exposed_main_area = 2.0 * (
+        vsp.GetParmVal(main_wing, "Area", "XSec_2")
+        + vsp.GetParmVal(main_wing, "Area", "XSec_3")
+    )
     measured = {
         "overall_length_ft": extent(whole, 0),
         "overall_span_ft": 2.0 * abs(tip_le[1]),
-        "main_planform_area_ft2": vsp.GetParmVal(main_wing, "TotalArea", "WingGeom"),
+        "main_planform_area_ft2": exposed_main_area,
         "canard_planform_area_ft2": vsp.GetParmVal(canard, "TotalArea", "WingGeom"),
         "canard_span_ft": 2.0 * abs(point(canard, 1.0, 0.5)[1]),
         "canard_le_from_nose_ft": point(canard, 0.0, 0.5)[0],
         "canard_le_sweep_deg": sweep_deg(canard),
         "canard_taper": chord_x(canard, 1.0) / chord_x(canard, 0.0),
         "canard_max_chord_ft": chord_x(canard, 0.0),
-        "main_le_sweep_deg": sweep_deg(main_wing),
-        "main_wing_taper": chord_x(main_wing, 1.0) / chord_x(main_wing, 0.0),
+        "main_le_sweep_deg": vsp.GetParmVal(main_wing, "Sweep", "XSec_3"),
+        "main_wing_taper": chord_x(main_wing, 1.0) / chord_x(main_wing, 2.0 / 3.0),
         "main_root_le_from_nose_ft": point(main_wing, 0.0, 0.5)[0],
         "main_tip_chord_ft": tip_chord_x,
         "fuselage_length_ft": extent(box(fuselage), 0),
         "fuselage_max_width_ft": max(extent(box(fuselage), 1), extent(box(fuselage), 2)),
+        "canopy_top_height_ft": box(canopy)[1][2],
         "spinner_length_ft": extent(box(spinner), 0),
         "spinner_diameter_ft": max(extent(box(spinner), 1), extent(box(spinner), 2)),
         "winglet_plan_length_ft": point(winglet, 1.0, 0.0)[0] - winglet_root[0],

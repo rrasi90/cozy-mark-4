@@ -1,0 +1,132 @@
+{
+  "schema": "cozy-design-spec/1",
+  "aircraft": "COZY Mark IV (4-place canard pusher)",
+  "units": {
+    "length": "ft",
+    "area": "ft^2",
+    "angle": "deg",
+    "weight": "lb",
+    "power": "hp"
+  },
+  "datum": {
+    "x_origin": "Nose tip (X = 0, +X aft)",
+    "y_origin": "Aircraft symmetry plane (Y = 0, +Y starboard/right)",
+    "z_origin": "Ground line (Z = 0, +Z up)",
+    "plans_fs_note": "COZY Mark IV construction plans place instrument panel at FS 40 in and approved CG range at FS 97..102 in."
+  },
+  "published_specs": {
+    "sources": [
+      "CozyAircraft / Nat Puffer official specs (cozyaircraft.com/specs.html)",
+      "Aircraft Spruce Cozy Mark IV Info Pack",
+      "Cozy Builders (cozybuilders.org)"
+    ],
+    "seats": 4,
+    "engine": "Lycoming O-360 (180 hp)",
+    "empty_weight_lb": 1050.0,
+    "gross_weight_lb": 2050.0,
+    "fuel_capacity_us_gal": 52.0,
+    "wing_span_ft": 28.1,
+    "wing_area_ft2": 88.3,
+    "canard_span_ft": 12.6,
+    "canard_area_ft2": 14.7,
+    "length_ft": 16.9,
+    "height_ft": 7.9,
+    "cabin_width_front_in": 42.0,
+    "cabin_width_rear_in": 38.0,
+    "cg_range_plans_fs_in": [97.0, 102.0],
+    "nominal_cg_from_nose_ft": 8.33,
+    "wing_airfoil": "Modified Eppler 1230 (airfoil/e1230.dat)",
+    "canard_airfoil": "Roncz R1145MS (airfoil/r1145ms.dat)",
+    "cruise_speed_mph_75pct": 220.0,
+    "min_speed_mph": 64.0
+  },
+  "corrected_geometry": {
+    "main_wing": {
+      "description": "3-section symmetric blended wing: fuselage carry-through + delta strake + swept outer panel",
+      "airfoil": "airfoil/e1230.dat",
+      "root_x_ft": 5.384,
+      "z_ft": 3.769542,
+      "dihedral_deg": 0.0,
+      "root_incidence_deg": 0.5,
+      "strake_break_twist_deg": 0.0,
+      "tip_twist_deg": -2.5,
+      "sections": [
+        {"name": "centerline", "y_ft": 0.0, "le_x_ft": 5.384, "te_x_ft": 13.136, "chord_ft": 7.752, "twist_deg": 0.5},
+        {"name": "fuselage_side", "y_ft": 1.7, "le_x_ft": 5.384, "te_x_ft": 13.136, "chord_ft": 7.752, "twist_deg": 0.5},
+        {"name": "strake_break", "y_ft": 5.7, "le_x_ft": 10.078, "te_x_ft": 13.571, "chord_ft": 3.493, "twist_deg": 0.0},
+        {"name": "wingtip", "y_ft": 14.0625, "le_x_ft": 13.386, "te_x_ft": 15.103, "chord_ft": 1.717, "twist_deg": -2.5}
+      ],
+      "exposed_area_ft2": 88.55,
+      "aileron": {"y_start_ft": 5.69, "y_end_ft": 10.91, "chord_fraction": 0.2}
+    },
+    "canard": {
+      "description": "Rectangular Roncz R1145MS foreplane with +1.5 deg positive incidence (decalage) for safe canard-first stall",
+      "airfoil": "airfoil/r1145ms.dat",
+      "x_ft": 2.139451,
+      "z_ft": 3.940886,
+      "span_ft": 12.563641,
+      "chord_ft": 1.1252,
+      "area_ft2": 14.1366,
+      "sweep_deg": 0.0,
+      "taper": 1.0,
+      "incidence_deg": 1.5,
+      "elevator": {"y_start_ft": 1.38, "y_end_ft": 6.0, "chord_fraction": 0.25}
+    },
+    "winglets": {
+      "description": "Single SYM_XZ mirrored pair so both sides have inward-facing Eppler 1230 camber, 4.27 deg inward cant, and 1.5 deg toe-in",
+      "airfoil": "airfoil/e1230.dat",
+      "root_x_ft": 13.744229,
+      "root_y_ft": 14.0625,
+      "root_z_ft": 3.769542,
+      "height_ft": 4.525088,
+      "root_chord_ft": 1.717,
+      "taper": 0.257932,
+      "aft_station_ft": 16.869224,
+      "inward_cant_deg": 4.27,
+      "toe_in_deg": 1.5,
+      "rudder": {"u_start": 0.15, "u_end": 0.9, "chord_fraction": 0.3}
+    },
+    "fuselage_and_canopy": {
+      "fuselage_loft": "body_loft.json (38 elliptical sections, x=0..14.0194 ft)",
+      "canopy_loft": "canopy_loft.json (15 sections from DXF 2177, x=3.526..9.500 ft, z_max=5.532 ft)"
+    },
+    "propulsion": {
+      "cowl_x_ft": 11.95,
+      "cowl_z_ft": 3.9,
+      "cowl_length_ft": 2.07,
+      "cowl_diameter_ft": 1.65,
+      "spinner_x_ft": 14.064531,
+      "spinner_z_ft": 4.226773,
+      "spinner_length_ft": 1.351016,
+      "spinner_diameter_ft": 0.924684,
+      "prop_x_ft": 14.191762,
+      "prop_z_ft": 4.226773,
+      "prop_diameter_ft": 5.685553
+    },
+    "landing_gear": {
+      "nose_x_ft": 2.45,
+      "nose_wheel_diameter_ft": 0.834941,
+      "nose_strut_top_z_ft": 2.45,
+      "main_x_ft": 8.15,
+      "main_track_ft": 5.884759,
+      "main_wheel_diameter_ft": 0.865234,
+      "main_strut_root_y_ft": 1.55,
+      "main_strut_root_z_ft": 2.4
+    },
+    "internal_envelopes": {
+      "front_occupants": {"x_ft": 4.65, "y_ft": 0.0, "z_ft": 3.55, "length_ft": 1.75, "diameter_ft": 1.9},
+      "rear_occupants": {"x_ft": 7.05, "y_ft": 0.0, "z_ft": 3.55, "length_ft": 1.55, "diameter_ft": 1.85},
+      "fuel_strake": {"x_ft": 7.2, "y_ft": 2.55, "z_ft": 3.77, "length_ft": 3.8, "diameter_ft": 0.65}
+    }
+  },
+  "bugs_fixed_from_previous_baseline": [
+    "Replaced fake single-trapezoid wing + two floating cigar strake PODs with true 3-section blended wing (carry-through + 49.56 deg delta strake + 21.58 deg swept outer panel; exposed area 88.55 ft^2)",
+    "Fixed unrealistic -6.5 deg wing tip washout to realistic COZY Mark IV -2.5 deg washout (+0.5 deg root incidence, 0 deg at strake break, -2.5 deg at tip)",
+    "Added lofted bubble canopy from DXF entity 2177 (x=3.526..9.500 ft, z_max=5.532 ft) seamlessly meeting fuselage sill and turtledeck",
+    "Fixed mirrored winglet bug: replaced two +90 deg rotated winglets (which put asymmetric E1230 camber outward on one side) with a single SYM_XZ mirrored winglet pair with 4.27 deg inward cant and 1.5 deg toe-in",
+    "Fixed floating engine cowl (was z=5.61 ft, now z=3.90 ft), floating occupants (were z=5.21/5.18 ft, now z=3.55 ft inside cabin), and floating fuel pods (were z=4.96 ft, now z=3.77 ft inside strakes)",
+    "Corrected canard chord to 1.1252 ft (area 14.14 ft^2, closer to published 14.7 ft^2) and added +1.5 deg positive incidence (decalage) for safe canard-first stall",
+    "Added OpenVSP SubSurface control surfaces: canard elevators, main wing ailerons, and winglet rudders",
+    "Added nose gear strut and main landing gear fiberglass bow/legs connecting wheels to fuselage belly"
+  ]
+}
