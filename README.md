@@ -88,6 +88,8 @@
 | **واماندگی** | ‏`Vsl ≈ 60 kt` (محدودشده با واماندگی کانارد) |
 | **محدودهٔ CG** | FS ‏97.5–102.1 in |
 | **ایرفویل‌ها** | Eppler 1230 ‏(اصلاح‌شده) – بال و وینگلت ‏·‏ Roncz R1145MS – کانارد |
+| **سرعت‌های محدودکننده** | ‏Va ‏140 ‏· Vne ‏195 KIAS (پلاکارد دفترچه؛ جزئیات و منابع: [`COZY_REFERENCE_DATA.md`](COZY_REFERENCE_DATA.md)) |
+| **نقطهٔ خنثی (تست پروازی)** | FS ‏105.4 in |
 
 > **دیتوم:** ‏X از نوک دماغه به عقب، ‏Y به راست، ‏Z از خط زمین به بالا — فوت در داده‌های استخراجی، متر در مدل Foiley.
 
@@ -160,6 +162,7 @@ foiley plane export foiley\cozy_mark4.foiley --avl foiley\cozy_mark4.avl --mass 
 ├── body_loft.json                loft بدنه — ۳۸ مقطع
 ├── canopy_loft.json              پروفایل کانوپی
 ├── cozy_design_spec.json         اسپک هندسی اصلاح‌شدهٔ نهایی
+├── COZY_REFERENCE_DATA.md        برگهٔ کامل داده‌های مرجع هواپیمای اصلی (با منبع هر ردیف)
 ├── airfoil/                      مختصات ایرفویل‌ها (Selig/Lednicer)
 ├── build_aircraft_html.py        نمایشگر تعاملی HTML مدل
 ├── cozy_mark4_view.html          خروجی نمایشگر
