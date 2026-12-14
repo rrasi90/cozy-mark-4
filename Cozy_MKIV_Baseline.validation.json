@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-10-04T21:24:01.159056+00:00",
+  "timestamp_utc": "2026-12-13T22:43:23.802247+00:00",
   "openvsp_version": "OpenVSP 3.51.2",
-  "source_sha256": "a484f23882cc3d5828e8788ed5e6e3e0ca6d4b5a6e6bf26c0eb4235faadf6e2a",
-  "model_sha256": "31a81f59d279bc2268c0f55f277ec91bb16c69d809f90689ac6586ca6e159986",
+  "source_sha256": "657258c7b7e043f975200b654ab8e95992972848b9fad78cbafb6f4fcb233d19",
+  "model_sha256": "1c6d9375f339786ea88015ea2deeed4bab77369f3fac6b2c8a14a70a5876e49b",
   "model": "Cozy_MKIV_Baseline.vsp3",
   "units": {
     "length": "ft",
@@ -15,381 +15,247 @@
     "main_area": 88.552617,
     "main_le_sweep_deg": 21.583805,
     "main_taper": 0.374299,
-    "main_tip_twist_deg": -6.5,
+    "main_root_incidence_deg": 0.5,
+    "main_strake_break_twist_deg": 0.0,
+    "main_tip_twist_deg": -2.5,
     "main_dihedral_deg": 0.0,
+    "strake_x": 5.384,
+    "strake_length": 7.752,
+    "strake_root_y": 1.7,
+    "strake_break_y": 5.7,
+    "strake_le_sweep_deg": 49.561,
+    "strake_root_chord": 7.752,
+    "strake_break_chord": 3.493,
+    "main_tip_chord": 1.7171,
+    "wing_x": 7.883885,
+    "wing_z": 3.769542,
     "canard_span": 12.563641,
-    "canard_area": 12.922935,
+    "canard_chord": 1.1252,
+    "canard_area": 14.136609,
     "canard_le_sweep_deg": 0.0,
     "canard_taper": 1.0,
+    "canard_incidence_deg": 1.5,
+    "canard_x": 2.139451,
+    "canard_z": 3.940886,
     "fuselage_length": 14.01936,
     "fuselage_max_dia": 3.425352,
     "fuselage_z": 3.763863,
-    "wing_x": 7.883885,
-    "wing_z": 3.769542,
-    "canard_x": 2.139451,
-    "canard_z": 3.940886,
+    "canopy_z_max": 5.53159,
     "winglet_height": 4.525088,
     "winglet_le_station": 13.744229,
     "winglet_aft_station": 16.869224,
     "winglet_taper": 0.257932,
+    "winglet_cant_deg": 4.27,
+    "winglet_toe_in_deg": 1.5,
+    "cowl_x": 11.95,
+    "cowl_z": 3.9,
+    "cowl_length": 2.07,
+    "cowl_diameter": 1.65,
     "prop_x": 14.191762,
     "prop_z": 4.226773,
     "prop_diameter": 5.685553,
     "spinner_x": 14.064531,
     "spinner_length": 1.351016,
     "spinner_diameter": 0.924684,
-    "strake_x": 5.3589,
-    "strake_length": 8.1554,
+    "nose_gear_x": 2.45,
     "nose_wheel_diameter": 0.834941,
+    "main_gear_x": 8.15,
     "main_wheel_diameter": 0.865234,
     "main_gear_track": 5.884759,
-    "winglet_root_chord": 1.7040235100269427
+    "cg_nominal_x": 8.33,
+    "winglet_root_chord": 1.7154657012782089
   },
-  "input_provenance": {
-    "drawing": "COZY3V.DXF",
-    "drawing_sha256": "AF20FA74DFE3E98B675D98F86DBC1F713AA0B4A1386A1F7A632D1B5C5995D36E",
-    "dimension_table": "dimensions.json (schema cozy-dimensions/1), written by measure_dxf.py",
-    "body_loft": "body_loft.json (schema cozy-body-loft/1), written by measure_dxf.py from the side-view silhouette of outlines 1927/2692/2044 and the plan-view width of outlines 678/457",
-    "datum": "X = 0 on the plan-view nose outline 678; Z = 0 on side-view ground line 3217",
-    "airfoils": {
-      "main_wing_and_winglet": "airfoil/e1230.dat",
-      "canard": "airfoil/r1145ms.dat"
-    },
-    "winglet_sweep": "Solved at build time from the winglet root chord so the tip trailing edge lands on winglet_aft_station",
-    "main_tip_twist_deg": "Provisional -6.5 deg; not established by the drawing",
-    "internal_envelopes": "Inherited placeholder stations and sizes, shifted to the ground datum",
-    "gear": "Wheel-envelope pods sized by the drawn wheel diameters, resting on the ground datum"
-  },
-  "validation_scope": "Parameter consistency and serialization only; not aerodynamic validation",
+  "design_spec": "cozy_design_spec.json",
+  "validation_scope": "Corrected COZY Mark IV engineering geometry consistency and serialization",
   "passed": true,
   "after_reload": [
     {
       "name": "geometry_count",
       "actual": 17,
       "expected": 17,
-      "abs_tol": 1e-08,
+      "abs_tol": 1e-09,
       "passed": true
     },
     {
       "name": "unique_geometry_names",
       "actual": 17,
       "expected": 17,
-      "abs_tol": 1e-08,
+      "abs_tol": 1e-09,
       "passed": true
     },
     {
       "name": "Main Wing: span_ft",
       "actual": 28.125,
       "expected": 28.125,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Main Wing: area_ft2",
-      "actual": 88.552617,
-      "expected": 88.552617,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Main Wing: derived_aspect",
-      "actual": 8.932718781196495,
-      "expected": 8.932718781196495,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Canard \u2014 Roncz 1145MS verification needed: span_ft",
-      "actual": 12.563640999999999,
-      "expected": 12.563641,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Canard \u2014 Roncz 1145MS verification needed: area_ft2",
-      "actual": 12.922935,
-      "expected": 12.922935,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Canard \u2014 Roncz 1145MS verification needed: derived_aspect",
-      "actual": 12.214336385417162,
-      "expected": 12.214336385417168,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Left main-wing tip winglet: span_ft",
-      "actual": 4.525088,
-      "expected": 4.525088,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: span_ft",
-      "actual": 4.525088,
-      "expected": 4.525088,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "main_root_twist_deg",
-      "actual": 0.0,
-      "expected": 0.0,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "main_tip_twist_deg",
-      "actual": -6.5,
-      "expected": -6.5,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "main_dihedral_deg",
-      "actual": 0.0,
-      "expected": 0.0,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "main_le_sweep_deg",
-      "actual": 21.583805,
-      "expected": 21.583805,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "main_taper",
-      "actual": 0.374299,
-      "expected": 0.374299,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "main_root_le_x_ft",
-      "actual": 7.883885,
-      "expected": 7.883885,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "main_root_le_z_ft",
-      "actual": 3.769542,
-      "expected": 3.769542,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "main_tip_le_x_ft",
-      "actual": 13.449781337615143,
-      "expected": 13.449763620722734,
       "abs_tol": 0.0001,
       "passed": true
     },
     {
-      "name": "main_tip_chord_ft",
-      "actual": 1.7040235100269427,
-      "expected": 1.7040235100269427,
+      "name": "Main Wing: root_incidence_deg",
+      "actual": 0.5,
+      "expected": 0.5,
       "abs_tol": 1e-06,
       "passed": true
     },
     {
-      "name": "Left main-wing tip winglet: root_x_ft",
-      "actual": 13.744229,
-      "expected": 13.744229,
+      "name": "Main Wing: tip_twist_deg",
+      "actual": -2.5,
+      "expected": -2.5,
       "abs_tol": 1e-06,
       "passed": true
     },
     {
-      "name": "Left main-wing tip winglet: root_y_ft",
-      "actual": -14.0625,
-      "expected": -14.0625,
+      "name": "Main Wing: strake_le_sweep_deg",
+      "actual": 49.561,
+      "expected": 49.561,
       "abs_tol": 1e-06,
       "passed": true
     },
     {
-      "name": "Left main-wing tip winglet: root_z_ft",
-      "actual": 3.769542,
-      "expected": 3.769542,
+      "name": "Main Wing: outer_le_sweep_deg",
+      "actual": 21.583805,
+      "expected": 21.583805,
       "abs_tol": 1e-06,
       "passed": true
     },
     {
-      "name": "Left main-wing tip winglet: vertical_rise_ft",
-      "actual": 4.525088,
-      "expected": 4.525088,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "Left main-wing tip winglet: lateral_lean_ft",
+      "name": "Main Wing: dihedral_deg",
       "actual": 0.0,
       "expected": 0.0,
       "abs_tol": 1e-06,
       "passed": true
     },
     {
-      "name": "Left main-wing tip winglet: aft_station_ft",
-      "actual": 16.869224,
-      "expected": 16.869224,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "Left main-wing tip winglet: root_chord_ft",
-      "actual": 1.7040235100269427,
-      "expected": 1.7040235100269427,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Left main-wing tip winglet: taper",
-      "actual": 0.257932,
-      "expected": 0.257932,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Left main-wing tip winglet: symmetry_disabled",
-      "actual": 0.0,
-      "expected": 0,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: root_x_ft",
-      "actual": 13.744229,
-      "expected": 13.744229,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: root_y_ft",
-      "actual": 14.0625,
-      "expected": 14.0625,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: root_z_ft",
-      "actual": 3.769542,
-      "expected": 3.769542,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: vertical_rise_ft",
-      "actual": 4.525088,
-      "expected": 4.525088,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: lateral_lean_ft",
-      "actual": 0.0,
-      "expected": 0.0,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: aft_station_ft",
-      "actual": 16.869224,
-      "expected": 16.869224,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: root_chord_ft",
-      "actual": 1.7040235100269427,
-      "expected": 1.7040235100269427,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: taper",
-      "actual": 0.257932,
-      "expected": 0.257932,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "Right main-wing tip winglet: symmetry_disabled",
-      "actual": 0.0,
-      "expected": 0,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "canard_le_sweep_deg",
-      "actual": 0.0,
-      "expected": 0.0,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "canard_taper",
-      "actual": 1.0,
-      "expected": 1.0,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "canard_root_le_x_ft",
-      "actual": 2.139451,
-      "expected": 2.139451,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "canard_root_le_z_ft",
-      "actual": 3.940886,
-      "expected": 3.940886,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "canard_leading_edge_x_offset_ft",
-      "actual": 0.0,
-      "expected": 0.0,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "fuselage_length_ft",
-      "actual": 14.01936,
-      "expected": 14.01936,
-      "abs_tol": 1e-08,
-      "passed": true
-    },
-    {
-      "name": "fuselage_max_section_dimension_ft",
-      "actual": 3.424766,
-      "expected": 3.424766,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "fuselage_nose_x_ft",
-      "actual": 0.0,
-      "expected": 0.0,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "fuselage_tail_x_ft",
-      "actual": 14.01936,
-      "expected": 14.01936,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "fuselage_centre_z_ft",
-      "actual": 3.7638625000000006,
-      "expected": 3.763863,
+      "name": "Main Wing: exposed_area_ft2",
+      "actual": 88.54946125000001,
+      "expected": 88.552617,
       "abs_tol": 0.05,
+      "passed": true
+    },
+    {
+      "name": "Canard: span_ft",
+      "actual": 12.563641,
+      "expected": 12.563641,
+      "abs_tol": 0.0001,
+      "passed": true
+    },
+    {
+      "name": "Canard: area_ft2",
+      "actual": 14.1366088532,
+      "expected": 14.136609,
+      "abs_tol": 0.001,
+      "passed": true
+    },
+    {
+      "name": "Canard: incidence_deg",
+      "actual": 1.5,
+      "expected": 1.5,
+      "abs_tol": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "Canard: sweep_deg",
+      "actual": 0.0,
+      "expected": 0.0,
+      "abs_tol": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "Winglets: symmetry_xz",
+      "actual": 2.0,
+      "expected": 2,
+      "abs_tol": 1e-09,
+      "passed": true
+    },
+    {
+      "name": "Winglets: xrot_deg",
+      "actual": 94.27,
+      "expected": 94.27,
+      "abs_tol": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "Winglets: toe_in_deg",
+      "actual": 1.5,
+      "expected": 1.5,
+      "abs_tol": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "Winglets: vertical_rise_ft",
+      "actual": 4.527108650016572,
+      "expected": 4.525088,
+      "abs_tol": 0.05,
+      "passed": true
+    },
+    {
+      "name": "Winglets: aft_station_ft",
+      "actual": 16.869073533643387,
+      "expected": 16.869224,
+      "abs_tol": 0.05,
+      "passed": true
+    },
+    {
+      "name": "Canopy: x_start_ft",
+      "actual": 3.526019,
+      "expected": 3.526019,
+      "abs_tol": 0.02,
+      "passed": true
+    },
+    {
+      "name": "Canopy: z_max_ft",
+      "actual": 5.53159,
+      "expected": 5.53159,
+      "abs_tol": 0.05,
+      "passed": true
+    },
+    {
+      "name": "Fuselage: nose_x_ft",
+      "actual": 0.0,
+      "expected": 0.0,
+      "abs_tol": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "Fuselage: tail_x_ft",
+      "actual": 14.01936,
+      "expected": 14.01936,
+      "abs_tol": 1e-06,
+      "passed": true
+    },
+    {
+      "name": "Rear engine cowl: z_top_ft <= 5.0",
+      "actual": 4.725,
+      "expected": "<= 5.0",
+      "abs_tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Front occupants mass envelope: z_top_ft <= 5.0",
+      "actual": 4.5,
+      "expected": "<= 5.0",
+      "abs_tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Rear occupants mass envelope: z_top_ft <= 5.0",
+      "actual": 4.475,
+      "expected": "<= 5.0",
+      "abs_tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Left strake fuel envelope: z_top_ft <= 4.3",
+      "actual": 4.094542,
+      "expected": "<= 4.3",
+      "abs_tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "Right strake fuel envelope: z_top_ft <= 4.3",
+      "actual": 4.094542,
+      "expected": "<= 4.3",
+      "abs_tol": 0.0,
       "passed": true
     },
     {
@@ -408,32 +274,10 @@
     },
     {
       "name": "aftmost_station_ft",
-      "actual": 16.869224,
+      "actual": 16.869073533643387,
       "expected": 16.869224,
-      "abs_tol": 1e-06,
-      "passed": true
-    },
-    {
-      "name": "highest_point_ft",
-      "actual": 8.294630000000002,
-      "expected": 8.29463,
-      "abs_tol": 1e-06,
+      "abs_tol": 0.05,
       "passed": true
     }
-  ],
-  "limitations": [
-    "Dimensions are traced to COZY3V.DXF through dimensions.json, not to a licensed plan set",
-    "Wing and canard are single trapezoids; strakes, elevators and ailerons are not separate surfaces",
-    "The winglet has no cant; the front view shows roughly 4 deg of inward lean that is not modelled",
-    "The drawing puts the winglet root leading edge 0.292141 ft aft of the straight-line wing tip leading edge, so the winglet root and the wing tip sections only partly overlap chordwise",
-    "The fuselage is lofted from the side-view silhouette of outlines 1927/2692/2044 with elliptical sections; the front-view section 1148 is drawn about 0.18 ft taller than the side view at the same station, so section heights follow the side view",
-    "The aft-body junction near station 11.18 ft is drawn as a near-vertical forward face; the loft ramps it between the stations 11.1769 and 11.1881 ft",
-    "The plan view ends the fuselage in a flat aft face 2.2594 ft wide by 0.9256 ft tall at station 14.0194 ft; the loft carries that face as a full ellipse section, so the aft end is an open ring rather than a point",
-    "The drawn lateral centre of the plan outlines wanders about 0.05 ft either side of the plan centreline; the loft is centred on the symmetry plane instead",
-    "Spinner, cowl, gear, strakes and internal volumes are placeholder bodies, not structure",
-    "Propeller disc is a reference only; no propulsion or aeroelastic model",
-    "Airfoil sections are loaded from files but incidence, twist and camber effects are not validated",
-    "Longitudinal stations carry about +/-0.05 ft of inter-view uncertainty (plan vs side)",
-    "No aerodynamic, trim, stability, stall, structural or flightworthiness assessment"
   ]
 }

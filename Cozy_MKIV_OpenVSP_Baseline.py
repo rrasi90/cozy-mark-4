@@ -140,7 +140,9 @@ def setp(geom_id, parm, group, value):
 
 def try_setp(obj_id, parm, group, value):
     pid = vsp.FindParm(obj_id, parm, group)
-    check_errors(f"Try find parameter {group}/{parm}")
+    # Discard expected "not found" errors for optional parameters.
+    while vsp.ErrorMgrSingleton.getInstance().GetNumTotalErrors():
+        vsp.ErrorMgrSingleton.getInstance().PopLastError()
     if pid:
         vsp.SetParmVal(pid, value)
         check_errors(f"Try set parameter {group}/{parm}")
@@ -176,6 +178,20 @@ def apply_airfoil(gid, path):
     check_errors(f"Apply airfoil {path.name}")
 
 
+def sync_root_section_area(gid):
+    """Keep XSec_0 Area consistent with its chords.
+
+    OpenVSP 3.51.2 does not refresh the root section area when wing chords are
+    driven, which corrupts span/chord on VSP3 read-back for 4-section wings.
+    """
+    span = vsp.GetParmVal(vsp.FindParm(gid, "Span", "XSec_0"))
+    root_chord = vsp.GetParmVal(vsp.FindParm(gid, "Root_Chord", "XSec_0"))
+    tip_chord = vsp.GetParmVal(vsp.FindParm(gid, "Tip_Chord", "XSec_0"))
+    vsp.SetParmVal(vsp.FindParm(gid, "Area", "XSec_0"), span * (root_chord + tip_chord) / 2.0)
+    vsp.Update()
+    check_errors("Sync root section area")
+
+
 def add_control_surface(gid, name, u_start, u_end, chord_frac):
     """Attach an OpenVSP SS_CONTROL subsurface to a wing geometry."""
     ss_id = vsp.AddSubSurf(gid, vsp.SS_CONTROL, 0)
@@ -186,7 +202,6 @@ def add_control_surface(gid, name, u_start, u_end, chord_frac):
     try_setp(ss_id, "UEnd", "SS_Control", u_end)
     try_setp(ss_id, "Length_C_Start", "SS_Control", chord_frac)
     try_setp(ss_id, "Length_C_End", "SS_Control", chord_frac)
-    try_setp(ss_id, "Tess_Flag", "SS_Control", 1)
     vsp.Update()
     check_errors(f"Update control surface {name}")
     return ss_id
@@ -217,6 +232,7 @@ def build_main_wing():
     ]
 
     setp(gid, "Twist", "XSec_0", P["main_root_incidence_deg"])
+    sect_u = {1: 6, 2: 12, 3: 20}
     for seg_idx, span, rc, tc, sweep, dihedral, twist in segments:
         vsp.SetDriverGroup(
             gid, seg_idx,
@@ -231,8 +247,13 @@ def build_main_wing():
         setp(gid, "Sweep", grp, sweep)
         setp(gid, "Dihedral", grp, dihedral)
         setp(gid, "Twist", grp, twist)
+        try_setp(gid, "SectTess_U", grp, sect_u[seg_idx])
 
+    try_setp(gid, "Tess_W", "Shape", 41)
+    try_setp(gid, "LECluster", "WingGeom", 0.25)
+    try_setp(gid, "TECluster", "WingGeom", 0.25)
     vsp.Update()
+    sync_root_section_area(gid)
     check_errors("Build Main Wing")
     # Aileron on outer panel (segment 3: u from 2/3 to 1.0 maps y from 5.70 to 14.0625 ft)
     outer_span = P["main_span"] / 2.0 - P["strake_break_y"]
@@ -260,7 +281,12 @@ def build_canard():
     setp(gid, "Sweep", "XSec_1", P["canard_le_sweep_deg"])
     setp(gid, "Twist", "XSec_0", P["canard_incidence_deg"])
     setp(gid, "Twist", "XSec_1", P["canard_incidence_deg"])
+    try_setp(gid, "SectTess_U", "XSec_1", 18)
+    try_setp(gid, "Tess_W", "Shape", 37)
+    try_setp(gid, "LECluster", "WingGeom", 0.25)
+    try_setp(gid, "TECluster", "WingGeom", 0.25)
     vsp.Update()
+    sync_root_section_area(gid)
     check_errors("Build Canard")
     half_span = P["canard_span"] / 2.0
     add_control_surface(gid, "Elevator", 1.38 / half_span, 6.00 / half_span, 0.25)
@@ -305,7 +331,12 @@ def build_winglets(root_chord):
     setp(gid, "Twist_Location", "XSec_1", 0.0)
     setp(gid, "Twist", "XSec_0", P["winglet_toe_in_deg"])
     setp(gid, "Twist", "XSec_1", P["winglet_toe_in_deg"])
+    try_setp(gid, "SectTess_U", "XSec_1", 14)
+    try_setp(gid, "Tess_W", "Shape", 33)
+    try_setp(gid, "LECluster", "WingGeom", 0.25)
+    try_setp(gid, "TECluster", "WingGeom", 0.25)
     vsp.Update()
+    sync_root_section_area(gid)
     check_errors("Build winglets")
     add_control_surface(gid, "Rudder", 0.15, 0.90, 0.30)
     return gid
@@ -438,6 +469,22 @@ front_occupants = pod("Front occupants mass envelope", 4.65, 0.0, 3.55, 1.75, 1.
 rear_occupants = pod("Rear occupants mass envelope", 7.05, 0.0, 3.55, 1.55, 1.85)
 left_fuel = pod("Left strake fuel envelope", 7.20, -2.55, P["wing_z"], 3.80, 0.65)
 right_fuel = pod("Right strake fuel envelope", 7.20, 2.55, P["wing_z"], 3.80, 0.65)
+
+# 5) Named analysis sets & VSPAERO control surface groups
+vsp.SetSetName(3, "CleanAirframe")
+vsp.SetSetName(4, "LiftingVLM")
+for gid in (fuselage, canopy, main_wing, canard, winglets, engine_cowl, spinner):
+    vsp.SetSetFlag(gid, 3, True)
+for gid in (main_wing, canard, winglets):
+    vsp.SetSetFlag(gid, 4, True)
+vsp.AutoGroupVSPAEROControlSurfaces()
+# Fix Canard Elevator (ControlSurfaceGroup_1) to symmetric pitch deflection (+1 / -1)
+_csg = vsp.FindContainer("VSPAEROSettings", 0)
+if _csg:
+    _gains = [p for p in vsp.FindContainerParmIDs(_csg) if vsp.GetParmName(p).endswith("_1_Gain")]
+    if len(_gains) >= 2:
+        vsp.SetParmVal(_gains[1], -1.0)
+vsp.Update()
 
 
 def validate_model():

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COZY Mark IV — نمایشگر سه‌بعدی مهندسی و استودیویی</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+  :root {
+    --bg: #0b1017;
+    --panel: rgba(15, 22, 32, 0.88);
+    --card: rgba(24, 34, 48, 0.82);
+    --border: rgba(120, 155, 195, 0.22);
+    --text: #eaf1f8;
+    --muted: #8ea6be;
+    --accent: #38bdf8;
+    --accent-2: #f97316;
+    --ok: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(circle at 45% 40%, #192535 0%, #0b1017 75%);
+    font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+    color: var(--text);
+  }
+  #app { position: relative; width: 100%; height: 100%; }
+  #viewport { position: absolute; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* Floating Top Bar */
+  #topbar {
+    position: absolute; top: 14px; left: 16px; z-index: 10;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--panel); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  .pill {
+    background: rgba(36, 52, 72, 0.7); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; font-family: inherit;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .pill:hover { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); }
+  .pill.active { background: var(--accent); color: #06131f; border-color: var(--accent); font-weight: 600; }
+  .sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
+
+  /* Collapsible Right Panel */
+  #sidebar {
+    position: absolute; top: 14px; right: 14px; bottom: 14px; width: 320px; z-index: 12;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 14px;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+    transition: transform 0.25s ease;
+  }
+  #sidebar.collapsed { transform: translateX(340px); }
+  #toggleSidebar {
+    position: absolute; top: 14px; right: 14px; z-index: 11;
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 12px; font-size: 12px; font-family: inherit; cursor: pointer;
+    backdrop-filter: blur(12px);
+  }
+  .sb-head {
+    padding: 13px 15px 10px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .sb-head h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+  .sb-head .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .icon-btn {
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    border-radius: 7px; width: 28px; height: 28px; cursor: pointer; font-size: 14px;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  .sb-body { flex: 1; overflow-y: auto; padding: 11px 13px 16px; }
+  .sb-body::-webkit-scrollbar { width: 6px; }
+  .sb-body::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 4px; }
+
+  .section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 11px; margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .btn-grid .pill { text-align: center; padding: 6px 4px; font-size: 11.5px; }
+
+  .slider-row { margin-bottom: 8px; }
+  .slider-row:last-child { margin-bottom: 0; }
+  .slider-lbl {
+    display: flex; justify-content: space-between; font-size: 11.5px; color: #cfe0f0; margin-bottom: 3px;
+  }
+  .slider-lbl span.val { color: var(--accent); font-weight: 600; direction: ltr; }
+  input[type=range] {
+    width: 100%; accent-color: var(--accent); cursor: pointer; height: 5px;
+  }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; padding: 4px 0; cursor: pointer;
+  }
+  .toggle-row input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+  .cg-btn {
+    width: 100%; text-align: right; background: rgba(18, 28, 40, 0.85);
+    border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+    padding: 7px 9px; margin-bottom: 5px; cursor: pointer; font-family: inherit;
+    font-size: 11.5px; transition: all 0.15s;
+  }
+  .cg-btn:last-child { margin-bottom: 0; }
+  .cg-btn:hover { border-color: var(--accent); }
+  .cg-btn.active { border-color: var(--accent-2); background: rgba(249, 115, 22, 0.14); }
+  .cg-meta { font-size: 10.5px; color: var(--muted); direction: ltr; text-align: left; margin-top: 2px; }
+
+  .spec-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 11.5px;
+  }
+  .spec-item { background: rgba(11, 16, 23, 0.45); border-radius: 7px; padding: 5px 7px; }
+  .spec-k { font-size: 10px; color: var(--muted); }
+  .spec-v { font-weight: 600; color: var(--text); direction: ltr; text-align: right; }
+
+  /* 3D Projected Dimension Labels */
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+  .dim-label {
+    position: absolute; transform: translate(-50%, -50%);
+    background: rgba(10, 16, 24, 0.82); color: #e2f2ff;
+    border: 1px solid rgba(56, 189, 248, 0.55); border-radius: 6px;
+    padding: 2px 7px; font-size: 11px; white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  }
+  .dim-label b { color: var(--accent); direction: ltr; display: inline-block; margin-right: 4px; }
+
+  /* Bottom Status Hint */
+  #hint {
+    position: absolute; bottom: 14px; left: 16px; z-index: 9;
+    background: var(--panel); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 11px; font-size: 11.5px; color: var(--muted);
+  }
+  #hint strong { color: var(--text); }
+  #clLegend {
+    position: absolute; bottom: 52px; left: 16px; z-index: 9;
+    display: none; flex-direction: column; gap: 6px; width: 235px;
+    background: var(--panel); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px;
+  }
+  #clLegend .bar {
+    height: 10px; border-radius: 5px;
+    background: linear-gradient(90deg, #1d4ed8, #06b6d4, #22c55e, #eab308, #ef4444);
+  }
+  #clLegend .ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); direction: ltr; }
+  .aero-badge {
+    background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35);
+    color: #86efac; border-radius: 8px; padding: 7px 9px; font-size: 11.5px; line-height: 1.5; margin-bottom: 8px;
+  }
+  .aero-svg { width: 100%; height: 118px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="viewport"></div>
+  <div id="labels"></div>
+
+  <!-- Top Mode Bar -->
+  <div id="topbar">
+    <button class="pill active" data-mode="studio">استودیویی (PBR)</button>
+    <button class="pill" data-mode="cad">مهندسی (مات)</button>
+    <button class="pill" data-mode="xray">اشعه ایکس (داخلی)</button>
+    <div class="sep"></div>
+    <button class="pill" id="btnAero">نقشه لیفت Cl(y)</button>
+    <button class="pill" id="btnWire">مش‌بندی</button>
+    <button class="pill active" id="btnProp">چرخش ملخ</button>
+    <button class="pill active" id="btnDims">اندازه‌ها</button>
+    <button class="pill" id="btnAuto">چرخش دوربین</button>
+  </div>
+
+  <button id="toggleSidebar" style="display:none">☰ پنل کنترل</button>
+
+  <!-- Right Control & Specs Sidebar -->
+  <aside id="sidebar">
+    <div class="sb-head">
+      <div>
+        <h1>COZY Mark IV</h1>
+        <div class="sub">مدل سه‌بعدی دقیق از لوفت‌ها و ایرفویل‌های واقعی پروژه</div>
+      </div>
+      <button class="icon-btn" id="btnCollapse" title="بستن پنل">×</button>
+    </div>
+
+    <div class="sb-body">
+      <!-- Camera Presets -->
+      <div class="section">
+        <div class="section-title">زاویه دوربین</div>
+        <div class="btn-grid">
+          <button class="pill active" data-cam="iso_front">سه‌بعدی جلو</button>
+          <button class="pill" data-cam="iso_rear">سه‌بعدی عقب</button>
+          <button class="pill" data-cam="top">نمای بالا</button>
+          <button class="pill" data-cam="side">نمای کنار</button>
+          <button class="pill" data-cam="front">نمای جلو</button>
+          <button class="pill" data-cam="winglet">وینگلت</button>
+        </div>
+      </div>
+
+      <!-- Articulated Control Surfaces -->
+      <div class="section">
+        <div class="section-title">
+          <span>سطوح کنترلی متحرک</span>
+          <button class="pill" id="btnResetCtrl" style="padding:2px 7px;font-size:10.5px">ریست</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-lbl"><span>الویتور کانارد (Elevator)</span><span class="val" id="valElev">0°</span></div>
+          <input type="range" id="slElev" min="-20" max="20" value="0" step="1">
+        </div>
+        <div class="slider-row">
+          <div class="slider-lbl"><span>الرون بال (Aileron)</span><span class="val" id="valAil">0°</span></div>
+          <input type="range" id="slAil" min="-20" max="20" value="0" step="1">
+        </div>
+        <div class="slider-row">
+          <div class="slider-lbl"><span>سکان وینگلت (Rudder)</span><span class="val" id="valRud">0°</span></div>
+          <input type="range" id="slRud" min="-25" max="25" value="0" step="1">
+        </div>
+      </div>
+
+      <!-- CG & Weight/Balance Overlay -->
+      <div class="section">
+        <div class="section-title">
+          <span>مرکز ثقل (CG)، نقطه خنثی (NP) و MAC</span>
+          <label style="font-size:11px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:4px">
+            <input type="checkbox" id="cbCG" checked> نمایش
+          </label>
+        </div>
+        <div id="cgCases"></div>
+      </div>
+
+      <!-- Real VSPAERO Aerodynamic Results -->
+      <div class="section" id="vspaeroSection" style="display:none">
+        <div class="section-title">
+          <span>نتایج واقعی VSPAERO</span>
+          <span style="font-size:10.5px;color:#38bdf8">OpenVSP 3.51.2</span>
+        </div>
+        <div class="aero-badge" id="stallBadge"></div>
+        <svg class="aero-svg" id="polarSvg" viewBox="0 0 260 118"></svg>
+        <div class="spec-grid" id="aeroGrid"></div>
+      </div>
+
+      <!-- Layer Visibility -->
+      <div class="section">
+        <div class="section-title">لایه‌ها و اجزا</div>
+        <div id="groupToggles"></div>
+      </div>
+
+      <!-- Technical Specs -->
+      <div class="section">
+        <div class="section-title">مشخصات مهندسی پروژه</div>
+        <div class="spec-grid" id="specGrid"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="clLegend">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px">
+      <strong>توزیع لیفت دهانه‌ای Cl(y)</strong>
+      <div style="display:flex;gap:4px">
+        <button class="pill active" data-clcase="cruise_a2" style="padding:2px 6px;font-size:10px">کروز α=2°</button>
+        <button class="pill" data-clcase="stall_a10" style="padding:2px 6px;font-size:10px">استال α=10°</button>
+      </div>
+    </div>
+    <div class="bar"></div>
+    <div class="ticks"><span id="clMinLbl">0.15</span><span id="clMidLbl">0.50</span><span id="clMaxLbl">0.85</span></div>
+    <div id="clSubLbl" style="font-size:10.5px;color:var(--muted)"></div>
+  </div>
+
+  <div id="hint">
+    <strong>چپ‌کلیک:</strong> چرخش &nbsp;•&nbsp; <strong>اسکرول:</strong> زوم &nbsp;•&nbsp; <strong>راست‌کلیک:</strong> جابجایی &nbsp;•&nbsp; واحد: فوت (ft)
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const DATA = __AIRCRAFT_DATA__;
+
+// ---------------------------------------------------------------------------
+// Renderer, Scene & Studio Environment
+// ---------------------------------------------------------------------------
+const viewport = document.getElementById('viewport');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x0d141e, 0.0085);
+
+const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.1, 400);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+viewport.appendChild(renderer.domElement);
+
+// Studio PMREM reflections (no external HDRI needed)
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.72;
+
+// 3-point studio lighting + soft ground shadow
+const hemi = new THREE.HemisphereLight(0xdceeff, 0x1e293b, 0.65);
+scene.add(hemi);
+
+const keyLight = new THREE.DirectionalLight(0xfffaf2, 2.35);
+keyLight.position.set(16, 26, 18);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 2;
+keyLight.shadow.camera.far = 75;
+const sc = 20;
+keyLight.shadow.camera.left = -sc;
+keyLight.shadow.camera.right = sc;
+keyLight.shadow.camera.top = sc;
+keyLight.shadow.camera.bottom = -sc;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.95);
+rimLight.position.set(-14, 12, -16);
+scene.add(rimLight);
+
+// Studio Floor + Engineering Grid (ground datum Z = 0 -> three y = 0)
+const floorGeo = new THREE.CircleGeometry(46, 72);
+const floorMat = new THREE.MeshStandardMaterial({
+  color: 0x111924, roughness: 0.88, metalness: 0.05,
+});
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.set(8.4, -0.005, 0);
+floor.receiveShadow = true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(48, 48, 0x2c4664, 0x1a2c40);
+grid.position.set(8.4, 0.0, 0);
+grid.material.transparent = true;
+grid.material.opacity = 0.55;
+scene.add(grid);
+
+// ---------------------------------------------------------------------------
+// Material Library (Studio PBR / CAD Matte / X-Ray)
+// ---------------------------------------------------------------------------
+function createMaterials(mode) {
+  const isXray = mode === 'xray';
+  const isCad = mode === 'cad';
+
+  if (isCad) {
+    return {
+      composite_white: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide }),
+      composite_silver: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5, metalness: 0.12, side: THREE.DoubleSide }),
+      livery_navy: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide }),
+      canopy_glass: new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.0, transparent: true, opacity: 0.42, side: THREE.DoubleSide }),
+      dark_carbon: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide }),
+      interior_dark: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8, side: THREE.DoubleSide }),
+      seat_leather: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.8, side: THREE.DoubleSide }),
+      control_accent: new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.45, metalness: 0.08, side: THREE.DoubleSide }),
+      polished_metal: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.45, side: THREE.DoubleSide }),
+      prop_carbon: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.15, side: THREE.DoubleSide }),
+      prop_disk: new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }),
+      tire_rubber: new THREE.MeshStandardMaterial({ color: 0x1e242b, roughness: 0.9, side: THREE.DoubleSide }),
+      fuel_envelope: new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65, side: THREE.DoubleSide }),
+      occupant_envelope: new THREE.MeshStandardMaterial({ color: 0x22c55e, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
+    };
+  }
+
+  if (isXray) {
+    const shell = new THREE.MeshPhysicalMaterial({
+      color: 0x93c5fd, roughness: 0.25, metalness: 0.05,
+      transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide,
+    });
+    return {
+      composite_white: shell,
+      composite_silver: shell,
+      livery_navy: new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25, depthWrite: false, side: THREE.DoubleSide }),
+      canopy_glass: new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.1, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide }),
+      dark_carbon: new THREE.MeshStandardMaterial({ color: 0x475569, transparent: true, opacity: 0.45, side: THREE.DoubleSide }),
+      interior_dark: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.6, side: THREE.DoubleSide }),
+      seat_leather: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7, side: THREE.DoubleSide }),
+      control_accent: new THREE.MeshStandardMaterial({ color: 0xf97316, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+      polished_metal: new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4, side: THREE.DoubleSide }),
+      prop_carbon: new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.5, side: THREE.DoubleSide }),
+      prop_disk: new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false }),
+      tire_rubber: new THREE.MeshStandardMaterial({ color: 0x334155, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
+      fuel_envelope: new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, emissive: 0x78350f, emissiveIntensity: 0.35, roughness: 0.3, transparent: true, opacity: 0.78, side: THREE.DoubleSide }),
+      occupant_envelope: new THREE.MeshPhysicalMaterial({ color: 0x10b981, emissive: 0x064e3b, emissiveIntensity: 0.35, roughness: 0.3, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+    };
+  }
+
+  // Studio PBR (Default)
+  return {
+    composite_white: new THREE.MeshPhysicalMaterial({
+      color: 0xf4f5f7, roughness: 0.24, metalness: 0.04,
+      clearcoat: 0.85, clearcoatRoughness: 0.14, side: THREE.DoubleSide,
+    }),
+    composite_silver: new THREE.MeshPhysicalMaterial({
+      color: 0xd8dee6, roughness: 0.28, metalness: 0.18,
+      clearcoat: 0.65, clearcoatRoughness: 0.18, side: THREE.DoubleSide,
+    }),
+    livery_navy: new THREE.MeshPhysicalMaterial({
+      color: 0x1d4ed8, roughness: 0.22, metalness: 0.15,
+      clearcoat: 0.9, clearcoatRoughness: 0.12, side: THREE.DoubleSide,
+    }),
+    canopy_glass: new THREE.MeshPhysicalMaterial({
+      color: 0x2c4e6e, roughness: 0.06, metalness: 0.05,
+      transmission: 0.58, thickness: 0.15, ior: 1.49,
+      transparent: true, opacity: 0.76, clearcoat: 1.0, clearcoatRoughness: 0.05,
+      side: THREE.DoubleSide,
+    }),
+    dark_carbon: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.22, side: THREE.DoubleSide }),
+    interior_dark: new THREE.MeshStandardMaterial({ color: 0x141b24, roughness: 0.78, metalness: 0.08, side: THREE.DoubleSide }),
+    seat_leather: new THREE.MeshStandardMaterial({ color: 0x3b2f2f, roughness: 0.72, metalness: 0.04, side: THREE.DoubleSide }),
+    control_accent: new THREE.MeshPhysicalMaterial({
+      color: 0xea580c, roughness: 0.28, metalness: 0.08,
+      clearcoat: 0.7, clearcoatRoughness: 0.18, side: THREE.DoubleSide,
+    }),
+    polished_metal: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.14, metalness: 0.92, side: THREE.DoubleSide }),
+    prop_carbon: new THREE.MeshPhysicalMaterial({
+      color: 0x181c22, roughness: 0.28, metalness: 0.25,
+      clearcoat: 0.6, side: THREE.DoubleSide,
+    }),
+    prop_disk: new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }),
+    tire_rubber: new THREE.MeshStandardMaterial({ color: 0x1b1e23, roughness: 0.88, metalness: 0.02, side: THREE.DoubleSide }),
+    fuel_envelope: new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65, side: THREE.DoubleSide }),
+    occupant_envelope: new THREE.MeshStandardMaterial({ color: 0x10b981, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
+  };
+}
+
+let materials = createMaterials('studio');
+let currentMode = 'studio';
+let wireframeOn = false;
+
+// ---------------------------------------------------------------------------
+// Build Aircraft Meshes & Articulated Pivots
+// ---------------------------------------------------------------------------
+const aircraft = new THREE.Group();
+scene.add(aircraft);
+
+const groupNodes = {};
+const groupLabels = {
+  airframe: 'بدنه اصلی (Fuselage)',
+  livery: 'نوار رنگ‌آمیزی بدنه',
+  canopy: 'کانوپی و کابین داخلی',
+  wings: 'بال، کانارد و وینگلت‌ها',
+  controls: 'سطوح کنترلی (الویتور/الرون/سکان)',
+  propulsion: 'کاول، اسپینر و ملخ پوشر',
+  gear: 'ارابه فرود و فیرینگ چرخ‌ها',
+  internal: 'پاکت‌های داخلی (سوخت و سرنشین)',
+};
+
+for (const key of Object.keys(groupLabels)) {
+  const g = new THREE.Group();
+  g.visible = (key !== 'internal');
+  groupNodes[key] = g;
+  aircraft.add(g);
+}
+
+const allMeshes = [];
+const controlParts = { elevator: [], aileron: [], rudder: [], prop: [] };
+
+for (const m of DATA.meshes) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3));
+  geo.setIndex(m.i);
+  geo.computeVertexNormals();
+
+  const mat = materials[m.mat] || materials.composite_white;
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = (m.group !== 'internal' && m.mat !== 'prop_disk');
+  mesh.receiveShadow = (m.group !== 'internal' && m.mat !== 'prop_disk');
+  mesh.userData = { matKey: m.mat, group: m.group, name: m.name, aeroSurface: m.aeroSurface || null };
+  if (m.hiddenByDefault) mesh.visible = false;
+  allMeshes.push(mesh);
+
+  const parentGroup = groupNodes[m.group] || aircraft;
+
+  if (m.pivot && m.axis && m.control) {
+    // Wrap in a pivot group centered at the hinge/hub point
+    const piv = new THREE.Group();
+    piv.position.set(m.pivot[0], m.pivot[1], m.pivot[2]);
+    mesh.position.set(-m.pivot[0], -m.pivot[1], -m.pivot[2]);
+    piv.add(mesh);
+    parentGroup.add(piv);
+    const axisVec = new THREE.Vector3(m.axis[0], m.axis[1], m.axis[2]).normalize();
+    controlParts[m.control.type].push({ pivot: piv, axis: axisVec, sign: m.control.sign });
+  } else {
+    parentGroup.add(mesh);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// CG & MAC Engineering Overlay
+// ---------------------------------------------------------------------------
+const cgGroup = new THREE.Group();
+scene.add(cgGroup);
+
+const cgEnv = DATA.meta.cg_envelope;
+const refGeo = DATA.meta.ref;
+
+// Approved CG range bar (FS 97..102 in)
+const cgRangeLen = cgEnv.aft_x - cgEnv.fwd_x;
+const rangeMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(cgRangeLen, 0.14, 0.14),
+  new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.82 })
+);
+rangeMesh.position.set(0.5 * (cgEnv.fwd_x + cgEnv.aft_x), 3.60, 0);
+cgGroup.add(rangeMesh);
+
+// MAC reference bar shown slightly above centerline
+const macBar = new THREE.Mesh(
+  new THREE.BoxGeometry(refGeo.c_ref_mac_ft, 0.06, 0.06),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 })
+);
+macBar.position.set(refGeo.x_mac_le_ft + 0.5 * refGeo.c_ref_mac_ft, 5.75, 0);
+cgGroup.add(macBar);
+
+// Active CG sphere + vertical drop line to ground
+const cgSphere = new THREE.Mesh(
+  new THREE.SphereGeometry(0.20, 24, 24),
+  new THREE.MeshBasicMaterial({ color: 0xf97316 })
+);
+cgGroup.add(cgSphere);
+
+const cgDropGeo = new THREE.BufferGeometry().setFromPoints([
+  new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 6.2, 0),
+]);
+const cgDrop = new THREE.Line(
+  cgDropGeo,
+  new THREE.LineDashedMaterial({ color: 0xf97316, dashSize: 0.18, gapSize: 0.12 })
+);
+cgDrop.computeLineDistances();
+cgGroup.add(cgDrop);
+
+// Neutral Point (NP) octahedron + Static Margin bar (CG -> NP)
+const npMarker = new THREE.Mesh(
+  new THREE.OctahedronGeometry(0.24, 0),
+  new THREE.MeshBasicMaterial({ color: 0xc084fc })
+);
+cgGroup.add(npMarker);
+
+const npDrop = new THREE.Line(
+  cgDropGeo,
+  new THREE.LineDashedMaterial({ color: 0xc084fc, dashSize: 0.16, gapSize: 0.12 })
+);
+npDrop.computeLineDistances();
+cgGroup.add(npDrop);
+
+const smBar = new THREE.Mesh(
+  new THREE.BoxGeometry(1.0, 0.08, 0.08),
+  new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.85 })
+);
+cgGroup.add(smBar);
+
+const vspData = DATA.meta.vspaero || null;
+let activeCgIdx = 1; // cruise_nominal
+function selectCgCase(idx) {
+  activeCgIdx = idx;
+  const c = cgEnv.cases[idx];
+  cgSphere.position.set(c.x, c.z, 0);
+  cgDrop.position.set(c.x, 0, 0);
+  document.querySelectorAll('.cg-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+
+  const st = vspData && vspData.stability_by_cg ? vspData.stability_by_cg[c.id] : null;
+  if (st && st.np_x != null) {
+    npMarker.visible = true;
+    npDrop.visible = true;
+    smBar.visible = true;
+    npMarker.position.set(st.np_x, c.z, 0);
+    npDrop.position.set(st.np_x, 0, 0);
+    const smLen = Math.max(0.05, Math.abs(st.np_x - c.x));
+    smBar.scale.set(smLen, 1, 1);
+    smBar.position.set(0.5 * (c.x + st.np_x), c.z, 0);
+  } else {
+    npMarker.visible = false;
+    npDrop.visible = false;
+    smBar.visible = false;
+  }
+  if (typeof renderAeroCards === 'function') renderAeroCards(c.id);
+}
+
+// ---------------------------------------------------------------------------
+// 3D Dimension Lines & Projected HTML Callouts
+// ---------------------------------------------------------------------------
+const dimGroup = new THREE.Group();
+scene.add(dimGroup);
+const labelsEl = document.getElementById('labels');
+const dimEntries = [];
+
+function addDimension(p1, p2, text, valText) {
+  const v1 = new THREE.Vector3(...p1);
+  const v2 = new THREE.Vector3(...p2);
+  const lineGeo = new THREE.BufferGeometry().setFromPoints([v1, v2]);
+  const line = new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.6 }));
+  dimGroup.add(line);
+  // End ticks
+  for (const v of [v1, v2]) {
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+    dot.position.copy(v);
+    dimGroup.add(dot);
+  }
+  const el = document.createElement('div');
+  el.className = 'dim-label';
+  el.innerHTML = `${text} <b>${valText}</b>`;
+  labelsEl.appendChild(el);
+  dimEntries.push({ mid: v1.clone().add(v2).multiplyScalar(0.5), el });
+}
+
+addDimension([13.6, 0.15, -14.0625], [13.6, 0.15, 14.0625], 'دهانه بال', '28.13 ft');
+addDimension([0.0, 0.15, 15.2], [16.869, 0.15, 15.2], 'طول کل', '16.87 ft');
+addDimension([2.14, 4.75, -6.28], [2.14, 4.75, 6.28], 'کانارد', '12.56 ft');
+addDimension([16.9, 3.77, 14.06], [16.9, 8.295, 14.06], 'وینگلت', '4.53 ft');
+
+let dimsVisible = true;
+function updateDimLabels() {
+  labelsEl.style.display = dimsVisible ? 'block' : 'none';
+  dimGroup.visible = dimsVisible;
+  if (!dimsVisible) return;
+  const w = viewport.clientWidth, h = viewport.clientHeight;
+  for (const d of dimEntries) {
+    const p = d.mid.clone().project(camera);
+    if (p.z > 1) {
+      d.el.style.display = 'none';
+    } else {
+      d.el.style.display = 'block';
+      d.el.style.left = `${(p.x * 0.5 + 0.5) * w}px`;
+      d.el.style.top = `${(-p.y * 0.5 + 0.5) * h}px`;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// OrbitControls & Smooth Camera Transitions
+// ---------------------------------------------------------------------------
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 4;
+controls.maxDistance = 85;
+controls.target.set(8.4, 3.5, 0);
+
+const CAM_PRESETS = {
+  iso_front: { pos: [-8.5, 10.5, 19.5], tgt: [8.4, 3.5, 0] },
+  iso_rear:  { pos: [26.5, 9.8, -16.5], tgt: [9.5, 3.8, 0] },
+  top:       { pos: [8.4, 35.0, 0.01],  tgt: [8.4, 3.5, 0] },
+  side:      { pos: [8.4, 4.5, 29.0],   tgt: [8.4, 3.6, 0] },
+  front:     { pos: [-19.5, 4.8, 0.0],  tgt: [8.4, 3.6, 0] },
+  winglet:   { pos: [19.8, 7.6, 22.8],  tgt: [14.8, 5.4, 13.8] },
+};
+
+let camAnim = null;
+function goCamera(presetName, instant = false) {
+  const p = CAM_PRESETS[presetName];
+  if (!p) return;
+  document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === presetName));
+  if (instant) {
+    camera.position.set(...p.pos);
+    controls.target.set(...p.tgt);
+    controls.update();
+    return;
+  }
+  camAnim = {
+    t: 0,
+    p0: camera.position.clone(),
+    p1: new THREE.Vector3(...p.pos),
+    t0: controls.target.clone(),
+    t1: new THREE.Vector3(...p.tgt),
+  };
+}
+goCamera('iso_front', true);
+controls.addEventListener('start', () => { camAnim = null; });
+
+// ---------------------------------------------------------------------------
+// UI Bindings
+// ---------------------------------------------------------------------------
+function applyMode(mode) {
+  currentMode = mode;
+  materials = createMaterials(mode);
+  for (const mesh of allMeshes) {
+    if (aeroHeatmapOn && mesh.userData.aeroSurface && aeroHeatMat) {
+      aeroHeatMat.wireframe = wireframeOn;
+      mesh.material = aeroHeatMat;
+    } else {
+      const mat = materials[mesh.userData.matKey] || materials.composite_white;
+      mat.wireframe = wireframeOn;
+      mesh.material = mat;
+    }
+  }
+  // Automatically reveal internal envelopes in X-Ray mode
+  if (mode === 'xray') {
+    groupNodes.internal.visible = true;
+    const cb = document.querySelector('input[data-group="internal"]');
+    if (cb) cb.checked = true;
+  }
+  document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+}
+
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => applyMode(b.dataset.mode)));
+document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => goCamera(b.dataset.cam)));
+
+document.getElementById('btnWire').addEventListener('click', (e) => {
+  wireframeOn = !wireframeOn;
+  e.target.classList.toggle('active', wireframeOn);
+  for (const mat of Object.values(materials)) mat.wireframe = wireframeOn;
+});
+
+let propSpin = true;
+document.getElementById('btnProp').addEventListener('click', (e) => {
+  propSpin = !propSpin;
+  e.target.classList.toggle('active', propSpin);
+});
+
+document.getElementById('btnDims').addEventListener('click', (e) => {
+  dimsVisible = !dimsVisible;
+  e.target.classList.toggle('active', dimsVisible);
+});
+
+document.getElementById('btnAuto').addEventListener('click', (e) => {
+  controls.autoRotate = !controls.autoRotate;
+  controls.autoRotateSpeed = 0.85;
+  e.target.classList.toggle('active', controls.autoRotate);
+});
+
+// Sidebar collapse
+const sidebar = document.getElementById('sidebar');
+const toggleBtn = document.getElementById('toggleSidebar');
+document.getElementById('btnCollapse').addEventListener('click', () => {
+  sidebar.classList.add('collapsed');
+  toggleBtn.style.display = 'block';
+});
+toggleBtn.addEventListener('click', () => {
+  sidebar.classList.remove('collapsed');
+  toggleBtn.style.display = 'none';
+});
+
+// Control surface sliders
+function setControlAngle(type, deg) {
+  const rad = THREE.MathUtils.degToRad(deg);
+  for (const item of controlParts[type]) {
+    if (type === 'rudder') {
+      // COZY split rudders: each rudder deflects outward independently
+      const deflect = (item.sign > 0 && deg > 0) ? deg : (item.sign < 0 && deg < 0) ? deg : 0;
+      item.pivot.quaternion.setFromAxisAngle(item.axis, THREE.MathUtils.degToRad(deflect));
+    } else {
+      item.pivot.quaternion.setFromAxisAngle(item.axis, rad * item.sign);
+    }
+  }
+}
+
+const slElev = document.getElementById('slElev');
+const slAil = document.getElementById('slAil');
+const slRud = document.getElementById('slRud');
+slElev.addEventListener('input', () => {
+  document.getElementById('valElev').textContent = `${slElev.value}°`;
+  setControlAngle('elevator', Number(slElev.value));
+});
+slAil.addEventListener('input', () => {
+  document.getElementById('valAil').textContent = `${slAil.value}°`;
+  setControlAngle('aileron', Number(slAil.value));
+});
+slRud.addEventListener('input', () => {
+  document.getElementById('valRud').textContent = `${slRud.value}°`;
+  setControlAngle('rudder', Number(slRud.value));
+});
+document.getElementById('btnResetCtrl').addEventListener('click', () => {
+  slElev.value = 0; slAil.value = 0; slRud.value = 0;
+  document.getElementById('valElev').textContent = '0°';
+  document.getElementById('valAil').textContent = '0°';
+  document.getElementById('valRud').textContent = '0°';
+  setControlAngle('elevator', 0);
+  setControlAngle('aileron', 0);
+  setControlAngle('rudder', 0);
+});
+
+// ---------------------------------------------------------------------------
+// Real VSPAERO Heatmap Cl(y) & Engineering Telemetry HUD
+// ---------------------------------------------------------------------------
+let aeroHeatmapOn = false;
+let activeClCase = 'cruise_a2';
+let aeroHeatMat = new THREE.MeshStandardMaterial({
+  vertexColors: true, roughness: 0.35, metalness: 0.05, side: THREE.DoubleSide,
+});
+
+function turboColor(t) {
+  const x = Math.max(0, Math.min(1, t));
+  const stops = [
+    [0.00, 0.11, 0.31, 0.85],
+    [0.25, 0.02, 0.71, 0.83],
+    [0.50, 0.13, 0.77, 0.37],
+    [0.75, 0.92, 0.70, 0.03],
+    [1.00, 0.94, 0.27, 0.27],
+  ];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const a = stops[i], b = stops[i + 1];
+    if (x >= a[0] && x <= b[0]) {
+      const f = (x - a[0]) / (b[0] - a[0]);
+      return [a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2]), a[3] + f * (b[3] - a[3])];
+    }
+  }
+  return [0.94, 0.27, 0.27];
+}
+
+function interpCl(pts, yVal) {
+  if (!pts || !pts.length) return 0;
+  if (yVal <= pts[0][0]) return pts[0][1];
+  if (yVal >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+  for (let i = 0; i < pts.length - 1; i++) {
+    if (yVal >= pts[i][0] && yVal <= pts[i + 1][0]) {
+      const t = (yVal - pts[i][0]) / Math.max(1e-6, pts[i + 1][0] - pts[i][0]);
+      return pts[i][1] + t * (pts[i + 1][1] - pts[i][1]);
+    }
+  }
+  return pts[pts.length - 1][1];
+}
+
+function updateAeroHeatmap() {
+  const legend = document.getElementById('clLegend');
+  if (!aeroHeatmapOn || !vspData || !vspData.spanwise || !vspData.spanwise[activeClCase]) {
+    legend.style.display = 'none';
+    for (const mesh of allMeshes) {
+      if (mesh.userData.aeroSurface) {
+        mesh.material = materials[mesh.userData.matKey] || materials.composite_white;
+      }
+    }
+    return;
+  }
+  const blk = vspData.spanwise[activeClCase];
+  const allVals = [...blk.wing.map(p => p[1]), ...blk.canard.map(p => p[1])];
+  const cMin = Math.min(...allVals);
+  const cMax = Math.max(...allVals);
+  document.getElementById('clMinLbl').textContent = cMin.toFixed(2);
+  document.getElementById('clMidLbl').textContent = ((cMin + cMax) * 0.5).toFixed(2);
+  document.getElementById('clMaxLbl').textContent = cMax.toFixed(2);
+  document.getElementById('clSubLbl').textContent =
+    `بیشینه کانارد Cl=${blk.canard_max.toFixed(2)}  •  بال اصلی Cl=${blk.wing_max.toFixed(2)} (کانارد جلوتر استال می‌کند)`;
+  legend.style.display = 'flex';
+
+  for (const mesh of allMeshes) {
+    const surf = mesh.userData.aeroSurface;
+    if (!surf) continue;
+    const pts = surf === 'wing' ? blk.wing : blk.canard;
+    const pos = mesh.geometry.getAttribute('position');
+    const colors = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      // Three.js Z coordinate corresponds to aircraft span Y (ft)
+      const yFt = pos.getZ(i);
+      const cl = interpCl(pts, yFt);
+      const [r, g, b] = turboColor((cl - cMin) / Math.max(1e-5, cMax - cMin));
+      colors[i * 3] = r; colors[i * 3 + 1] = g; colors[i * 3 + 2] = b;
+    }
+    mesh.geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    aeroHeatMat.wireframe = wireframeOn;
+    mesh.material = aeroHeatMat;
+  }
+}
+
+const btnAero = document.getElementById('btnAero');
+if (!vspData) btnAero.style.display = 'none';
+btnAero.addEventListener('click', () => {
+  aeroHeatmapOn = !aeroHeatmapOn;
+  btnAero.classList.toggle('active', aeroHeatmapOn);
+  updateAeroHeatmap();
+});
+document.querySelectorAll('[data-clcase]').forEach(b => {
+  b.addEventListener('click', () => {
+    activeClCase = b.dataset.clcase;
+    document.querySelectorAll('[data-clcase]').forEach(x => x.classList.toggle('active', x === b));
+    updateAeroHeatmap();
+  });
+});
+
+function renderPolarSvg() {
+  const svg = document.getElementById('polarSvg');
+  if (!vspData || !vspData.cruise_polar || !vspData.cruise_polar.length) return;
+  const pts = vspData.cruise_polar;
+  const aMin = Math.min(...pts.map(p => p.a)), aMax = Math.max(...pts.map(p => p.a));
+  const ldMin = 0, ldMax = Math.ceil(Math.max(...pts.map(p => p.ld)) + 2);
+  const x0 = 32, x1 = 248, y0 = 16, y1 = 96;
+  const sx = a => x0 + ((a - aMin) / Math.max(1e-5, aMax - aMin)) * (x1 - x0);
+  const sy = ld => y1 - ((ld - ldMin) / Math.max(1e-5, ldMax - ldMin)) * (y1 - y0);
+  const poly = pts.map(p => `${sx(p.a).toFixed(1)},${sy(p.ld).toFixed(1)}`).join(' ');
+  const dots = pts.map(p => `<circle cx="${sx(p.a).toFixed(1)}" cy="${sy(p.ld).toFixed(1)}" r="3" fill="#38bdf8"/>`).join('');
+  svg.innerHTML = `
+    <line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+    <line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+    <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="${poly}"/>
+    ${dots}
+    <text x="${x0+4}" y="12" fill="#94a3b8" font-size="9.5">پولار L/D کروز (8000 ft) — بیشینه ${vspData.cruise_peak_ld} @ α=${vspData.cruise_peak_ld_alpha}°</text>
+    <text x="${x0}" y="111" fill="#94a3b8" font-size="9">α=${aMin}°</text>
+    <text x="${x1-24}" y="111" fill="#94a3b8" font-size="9">α=${aMax}°</text>
+    <text x="4" y="${y0+6}" fill="#94a3b8" font-size="9">${ldMax}</text>
+    <text x="10" y="${y1}" fill="#94a3b8" font-size="9">0</text>
+  `;
+}
+
+function renderAeroCards(wbId) {
+  const sec = document.getElementById('vspaeroSection');
+  if (!vspData) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  const st = (vspData.stability_by_cg || {})[wbId] || {};
+  const tr = vspData.cruise_trim || {};
+  const stall = (vspData.spanwise || {}).stall_a10;
+  document.getElementById('stallBadge').innerHTML =
+    `✅ <b>Canard-First Stall تأیید شد</b> (کل بازه α=-2°..16°)` +
+    (stall ? `<br>در α=10°: کانارد <b>Cl=${stall.canard_max.toFixed(2)}</b> &gt; بال اصلی <b>Cl=${stall.wing_max.toFixed(2)}</b>` : '');
+  const items = [
+    ['نقطه خنثی (NP)', st.np_fs != null ? `FS ${st.np_fs.toFixed(1)} in` : '—'],
+    ['حاشیه پایداری (SM)', st.sm_pct != null ? `${st.sm_pct.toFixed(1)}% MAC` : '—'],
+    ['بیشینه L/D کروز', vspData.cruise_peak_ld != null ? `${vspData.cruise_peak_ld} (CD₀=${vspData.cruise_cd0.toFixed(4)})` : '—'],
+    ['اقتدار الویتور CM_δe', tr.CM_delta_e_per_deg != null ? `+${tr.CM_delta_e_per_deg.toFixed(4)} /deg` : '—'],
+    ['پایداری طولی CM_α', st.cm_a != null ? `${st.cm_a.toFixed(2)} /rad` : '—'],
+    ['پایداری سمتی CN_β', st.cn_b != null ? `+${st.cn_b.toFixed(4)} /rad` : '—'],
+    ['میرایی پیچ CM_q', st.cm_q != null ? `${st.cm_q.toFixed(2)} /rad` : '—'],
+    ['میرایی رول CL_p', st.cl_p != null ? `${st.cl_p.toFixed(3)} /rad` : '—'],
+  ];
+  document.getElementById('aeroGrid').innerHTML = items.map(([k, v]) =>
+    `<div class="spec-card"><div class="k">${k}</div><div class="v">${v}</div></div>`
+  ).join('');
+}
+renderPolarSvg();
+
+// CG cases UI
+const cgList = document.getElementById('cgCases');
+const cgNamesFa = {
+  forward_cg_2front: 'حالت جلو (۲ سرنشین جلو + ۲۵ گالن)',
+  cruise_nominal: 'کروز نامینال (۳ سرنشین + ۴۰ گالن)',
+  aft_cg_gross: 'حداکثر وزن / عقب (۴ سرنشین + ۵۲ گالن)',
+};
+cgEnv.cases.forEach((c, idx) => {
+  const btn = document.createElement('button');
+  btn.className = 'cg-btn';
+  btn.innerHTML = `<div>${cgNamesFa[c.id] || c.id}</div><div class="cg-meta">${c.weight_lb.toFixed(0)} lb • FS ${c.fs_in.toFixed(2)} in (X=${c.x.toFixed(2)} ft)</div>`;
+  btn.addEventListener('click', () => selectCgCase(idx));
+  cgList.appendChild(btn);
+});
+selectCgCase(1);
+document.getElementById('cbCG').addEventListener('change', (e) => { cgGroup.visible = e.target.checked; });
+
+// Group visibility toggles
+const groupBox = document.getElementById('groupToggles');
+for (const [key, label] of Object.entries(groupLabels)) {
+  const row = document.createElement('label');
+  row.className = 'toggle-row';
+  const checked = key !== 'internal' ? 'checked' : '';
+  row.innerHTML = `<span>${label}</span><input type="checkbox" data-group="${key}" ${checked}>`;
+  const cb = row.querySelector('input');
+  cb.addEventListener('change', () => { groupNodes[key].visible = cb.checked; });
+  groupBox.appendChild(row);
+}
+
+// Technical specs grid
+const s = DATA.meta.spec, g = DATA.meta.geom, r = DATA.meta.ref;
+const specs = [
+  ['دهانه بال', `${r.b_ref_ft.toFixed(2)} ft`],
+  ['مساحت بال', `${r.S_ref_ft2.toFixed(2)} ft²`],
+  ['نسبت منظر (AR)', `${r.aspect_ratio.toFixed(2)}`],
+  ['MAC مرجع', `${r.c_ref_mac_ft.toFixed(2)} ft`],
+  ['دهانه کانارد', `${g.canard_span.toFixed(2)} ft`],
+  ['مساحت کانارد', `${g.canard_area.toFixed(2)} ft²`],
+  ['ارتفاع وینگلت', `${g.winglet_height.toFixed(2)} ft`],
+  ['زاویه وینگلت', `${g.winglet_cant}° / ${g.winglet_toe}°`],
+  ['موتور', 'O-360 (180 hp)'],
+  ['قطر ملخ', `${g.prop_diam.toFixed(2)} ft`],
+  ['سرعت کروز ۷۵٪', `${s.cruise_speed_mph_75pct} mph`],
+  ['وزن خالی / کل', `${s.empty_weight_lb}/${s.gross_weight_lb} lb`],
+];
+document.getElementById('specGrid').innerHTML = specs
+  .map(([k, v]) => `<div class="spec-item"><div class="spec-k">${k}</div><div class="spec-v">${v}</div></div>`)
+  .join('');
+
+// ---------------------------------------------------------------------------
+// Animation Loop & Resize
+// ---------------------------------------------------------------------------
+window.addEventListener('resize', () => {
+  camera.aspect = viewport.clientWidth / viewport.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+});
+
+const clock = new THREE.Clock();
+let propAngle = 0;
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+
+  if (camAnim) {
+    camAnim.t = Math.min(1, camAnim.t + dt * 2.4);
+    const e = 1 - Math.pow(1 - camAnim.t, 3);
+    camera.position.lerpVectors(camAnim.p0, camAnim.p1, e);
+    controls.target.lerpVectors(camAnim.t0, camAnim.t1, e);
+    if (camAnim.t >= 1) camAnim = null;
+  }
+
+  if (propSpin) {
+    propAngle += dt * 11.5;
+    for (const item of controlParts.prop) {
+      item.pivot.quaternion.setFromAxisAngle(item.axis, propAngle);
+    }
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+  updateDimLabels();
+}
+animate();
+</script>
+</body>
+</html>

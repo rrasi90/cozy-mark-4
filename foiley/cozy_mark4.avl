@@ -1,0 +1,173 @@
+COZY Mark IV
+#Mach
+0.000
+#IYsym IZsym Zsym
+0 0 0.0
+#Sref Cref Bref
+10.675222 1.557633 8.572500
+#Xref Yref Zref
+2.499601 -0.000159 1.100032
+#CDp
+0.0
+#============================================================
+SURFACE
+Main wing (Main wing)
+#Nchord Cspace
+21 1
+YDUPLICATE
+0.0
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+1.6410656921373787 0 1.1541111870625747 2.3628096 0.5 12 0
+AFILE
+E1230.dat
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+1.6410656921373787 0.5181600000000001 1.1541111870625747 2.3628096 0.5 24 0
+AFILE
+E1230.dat
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+3.068197572063536 1.734312 1.1489622261550927 1.067911758 0.0012499999999999734 3 0
+AFILE
+E1230.dat
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+3.0958888247779313 1.79832 1.1486820223468248 1.0517199174887892 -0.05979073243647239 28 0
+AFILE
+E1230_(aileron).dat
+CONTROL
+#name gain Xhinge XYZhvec SgnDup
+Main_wing_flap1 1 0.8 0 0 0 1
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+3.7000186254579286 3.325368 1.144013464655923 0.7274105305829598 -1.5575485799701045 3 0
+AFILE
+E1230_(aileron).dat
+CONTROL
+#name gain Xhinge XYZhvec SgnDup
+Main_wing_flap1 1 0.8 0 0 0 1
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+3.7253427874785103 3.389376 1.1439103769329821 0.7138167239461884 -1.6203288490284002 16 0
+AFILE
+E1230.dat
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+4.080177326310049 4.28625 1.1432494416063013 0.5233416000000001 -2.5 8 0
+AFILE
+E1230.dat
+#============================================================
+SURFACE
+Canard (elevator) (Elevator)
+#Nchord Cspace
+13 1
+YDUPLICATE
+0.0
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+0.6521046648000001 0 1.2011820528000001 0.34296096000000004 1.5 10 0
+AFILE
+R1145MS.dat
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+0.6521046648000001 0.36576000000000003 1.2011820528000001 0.34296096000000004 1.5 3 0
+AFILE
+R1145MS.dat
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+0.6521046648000001 0.420624 1.2011820528000001 0.34296096000000004 1.5 24 0
+AFILE
+R1145MS_(elevator).dat
+CONTROL
+#name gain Xhinge XYZhvec SgnDup
+Canard__elevator_elevator1 1 0.75 0 0 0 1
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+0.6521046648000001 1.8288000000000002 1.2011820528000001 0.34296096000000004 1.5 3 0
+AFILE
+R1145MS_(elevator).dat
+CONTROL
+#name gain Xhinge XYZhvec SgnDup
+Canard__elevator_elevator1 1 0.75 0 0 0 1
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+0.6521046648000001 1.9146988884000002 1.2011820528000001 0.34296096000000004 1.5 6 0
+AFILE
+R1145MS.dat
+#============================================================
+SURFACE
+Winglet R U (Fin)
+#Nchord Cspace
+13 1
+#vertical surface
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+4.189285833223893 4.282834635065251 1.1487013973410491 0.5233416000000001 1.5 12 0
+AFILE
+E1230_(rudder).dat
+CONTROL
+#name gain Xhinge XYZhvec SgnDup
+Winglet_R_U_rudder1 1 0.7 0 0 0 1
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+5.006764493758251 4.193656188958371 2.3772346278414807 0.13498654557120002 1.5 6 0
+AFILE
+E1230_(rudder).dat
+CONTROL
+#name gain Xhinge XYZhvec SgnDup
+Winglet_R_U_rudder1 1 0.7 0 0 0 1
+#============================================================
+SURFACE
+Winglet L U (Fin)
+#Nchord Cspace
+13 1
+#vertical surface
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+4.189285833223893 -4.2896653649347485 1.1492114058589509 0.5233416000000001 1.5 12 0
+AFILE
+E1230L_(rudder).dat
+CONTROL
+#name gain Xhinge XYZhvec SgnDup
+Winglet_L_U_rudder1 1 0.7 0 0 0 1
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+5.006764493758251 -4.195418052775071 2.37736617535852 0.13498654557120002 1.5 6 0
+AFILE
+E1230L_(rudder).dat
+CONTROL
+#name gain Xhinge XYZhvec SgnDup
+Winglet_L_U_rudder1 1 0.7 0 0 0 1
+#============================================================
+SURFACE
+Winglet R Lw (Fin)
+#Nchord Cspace
+13 1
+#vertical surface
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+4.189285833223893 4.282834635065251 1.1487013973410491 0.5233416000000001 -1.5 12 0
+AFILE
+E1230.dat
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+4.29069393712267 4.295750318409124 0.996416149257577 0.28783788000000005 -1.5 6 0
+AFILE
+E1230.dat
+#============================================================
+SURFACE
+Winglet L Lw (Fin)
+#Nchord Cspace
+13 1
+#vertical surface
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+4.189285833223893 -4.2896653649347485 1.1492114058589509 0.5233416000000001 -1.5 12 0
+AFILE
+E1230L.dat
+SECTION
+#Xle Yle Zle Chord Ainc Nspan Sspace
+4.29069393712267 -4.299507219837348 0.996696653942423 0.28783788000000005 -1.5 6 0
+AFILE
+E1230L.dat
