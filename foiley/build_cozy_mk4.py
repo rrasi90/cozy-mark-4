@@ -276,17 +276,52 @@ def tube_tris(path, axes, npts=14):
     return loft_tris(rings)
 
 
-def wheel_tris(center, radius, width, npts=20):
+def disc_loft(center, profile, npts=24):
+    """Loft rings along the axle (Y). profile = [(y_offset_from_center, radius)]."""
     cx, cyy, cz = center
     rings = []
-    for sf, rf in ((-0.5, 0.55), (-0.32, 0.92), (0.0, 1.0), (0.32, 0.92), (0.5, 0.55)):
+    for y_off, r in profile:
         ring = []
         for k in range(npts):
             th = 2 * math.pi * k / npts
-            ring.append((cx + radius*rf*math.cos(th), cyy + sf*width,
-                         cz + radius*rf*math.sin(th)))
+            ring.append((cx + r * math.cos(th), cyy + y_off,
+                         cz + r * math.sin(th)))
         rings.append(ring)
     return loft_tris(rings)
+
+
+def tire_tris(center, R, width, rim_r):
+    """Aircraft tire: flat crown, rounded shoulders down to the bead/seat."""
+    prof = []
+    for wf in (-1.0, -0.92, -0.8, -0.65, -0.45, -0.25, 0.0, 0.25, 0.45, 0.65, 0.8, 0.92, 1.0):
+        aw = abs(wf)
+        drop = 0.0 if aw <= 0.45 else ((aw - 0.45) / 0.55) ** 1.7
+        prof.append((wf * 0.5 * width, R - (R - rim_r) * drop))
+    return disc_loft(center, prof)
+
+
+def hub_tris(center, rim_r, width, side):
+    """Wheel hub/rim with axle nut on the outboard face (side = +1 starboard)."""
+    w2 = 0.5 * width
+    prof = [(-0.78 * w2, 0.55 * rim_r), (-0.72 * w2, rim_r), (0.72 * w2, rim_r),
+            (0.78 * w2, 0.55 * rim_r)]
+    prof = [(side * y if side > 0 else y, r) for y, r in prof]
+    tris = disc_loft(center, sorted(prof))
+    nut_r = 0.55 / 12 * FT
+    nut_prof = [(side * 0.72 * w2, nut_r), (side * 1.02 * w2, nut_r)]
+    tris += disc_loft(center, sorted(nut_prof))
+    return tris
+
+
+def brake_tris(center, disc_r, side):
+    """Brake disc (inboard face) + caliper block at the aft edge of the disc."""
+    cx, cyy, cz = center
+    y_disc = cyy - side * (0.30 * FT)
+    prof = [(y_disc - cyy - 0.018 * FT, disc_r), (y_disc - cyy + 0.018 * FT, disc_r)]
+    tris = disc_loft(center, prof)
+    tris += pant_loft((cx + 0.72 * disc_r, y_disc, cz + 0.15 * disc_r),
+                      length=0.42 * FT, hw=0.10 * FT, hh=0.16 * FT)
+    return tris
 
 
 def build(src: Path, ballast_x: float):
@@ -386,28 +421,47 @@ def build(src: Path, ballast_x: float):
     fuses.append(fuse_from_tris("Propeller 3-blade 68in", prop_tris(g), 6.0))
 
     lg = g["landing_gear"]
+    # Fitted hardware (kit list): mains McCreary 500-5 on 5-in wheels
+    # (Cleveland 199-152 plans / Matco W51LT upgrade), nose 10x3.50-4 on 4-in rim.
+    MAIN_R = 6.375 / 12 * FT      # 500-5 overall radius
+    MAIN_W = 4.9 / 12 * FT        # 500-5 section width
+    MAIN_RIM = 2.5 / 12 * FT
+    NOSE_R = 0.5 * lg["nose_wheel_diameter_ft"] * FT   # 10.02 in (DXF) ~ 10x3.50-4
+    NOSE_W = 3.5 / 12 * FT
+    NOSE_RIM = 2.0 / 12 * FT
     for side in (+1, -1):
         s = side
         path = [(lg["main_x_ft"]*FT, s*1.42*FT, 2.62*FT),
                 ((lg["main_x_ft"]+0.13)*FT, s*2.25*FT, 1.25*FT),
-                (lg["main_x_ft"]*FT, s*2.82*FT, 0.55*FT)]
-        axes = [(0.17*FT, 0.065*FT), (0.15*FT, 0.06*FT), (0.13*FT, 0.055*FT)]
+                ((lg["main_x_ft"]+0.05)*FT, s*2.70*FT, 0.75*FT),
+                (lg["main_x_ft"]*FT, s*2.82*FT, MAIN_R + 0.05*FT)]
+        axes = [(0.17*FT, 0.065*FT), (0.155*FT, 0.06*FT),
+                (0.14*FT, 0.055*FT), (0.125*FT, 0.05*FT)]
         tris = tube_tris(path, axes)
-        wc = (lg["main_x_ft"]*FT, s*0.5*lg["main_track_ft"]*FT,
-              0.5*lg["main_wheel_diameter_ft"]*FT)
-        tris += wheel_tris(wc, 0.5*lg["main_wheel_diameter_ft"]*FT, 0.38*FT)
-        tris += pant_loft((wc[0], wc[1], wc[2] + 0.08*FT), length=2.3*FT,
-                          hw=0.27*FT, hh=0.50*FT)
+        wc = (lg["main_x_ft"]*FT, s*0.5*lg["main_track_ft"]*FT, MAIN_R)
+        tris += tire_tris(wc, MAIN_R, MAIN_W, MAIN_RIM)
+        tris += hub_tris(wc, MAIN_RIM, MAIN_W, s)
+        tris += brake_tris(wc, 0.92 * MAIN_RIM, s)
+        tris += pant_loft((wc[0], wc[1], wc[2] + 0.15*FT), length=2.3*FT,
+                          hw=0.27*FT, hh=0.60*FT)
         fuses.append(fuse_from_tris(f"Main gear {'R' if s > 0 else 'L'} + wheel pant", tris, 13.0))
 
     npath = [(lg["nose_x_ft"]*FT, 0.0, 2.34*FT),
              ((lg["nose_x_ft"]+0.07)*FT, 0.0, 1.30*FT),
-             (lg["nose_x_ft"]*FT, 0.0, 0.60*FT)]
-    naxes = [(0.075*FT, 0.05*FT), (0.07*FT, 0.045*FT), (0.06*FT, 0.04*FT)]
+             (lg["nose_x_ft"]*FT, 0.0, 0.45*FT)]
+    naxes = [(0.075*FT, 0.05*FT), (0.07*FT, 0.045*FT), (0.065*FT, 0.042*FT)]
     ntris = tube_tris(npath, naxes)
-    nwc = (lg["nose_x_ft"]*FT, 0.0, 0.5*lg["nose_wheel_diameter_ft"]*FT)
-    ntris += wheel_tris(nwc, 0.5*lg["nose_wheel_diameter_ft"]*FT, 0.24*FT)
-    ntris += pant_loft((nwc[0], 0.0, nwc[2] + 0.08*FT), length=1.5*FT, hw=0.17*FT, hh=0.40*FT)
+    nwc = (lg["nose_x_ft"]*FT, 0.0, NOSE_R)
+    for fs in (+1, -1):   # fork arms either side of the nose tire
+        fpath = [(lg["nose_x_ft"]*FT, fs*0.06*FT, 0.98*FT),
+                 ((lg["nose_x_ft"]+0.02)*FT, fs*(0.5*NOSE_W + 0.035*FT), 0.65*FT),
+                 (lg["nose_x_ft"]*FT, fs*(0.5*NOSE_W + 0.035*FT), NOSE_R + 0.02*FT)]
+        faxes = [(0.055*FT, 0.028*FT), (0.05*FT, 0.026*FT), (0.045*FT, 0.024*FT)]
+        ntris += tube_tris(fpath, faxes)
+    ntris += tire_tris(nwc, NOSE_R, NOSE_W, NOSE_RIM)
+    ntris += hub_tris(nwc, NOSE_RIM, NOSE_W, +1)
+    ntris += pant_loft((nwc[0], 0.0, nwc[2] + 0.07*FT), length=1.7*FT,
+                       hw=0.20*FT, hh=0.42*FT)
     fuses.append(fuse_from_tris("Nose gear (extended) + wheel", ntris, 6.0))
 
     # ---- masses -------------------------------------------------------------

@@ -23,7 +23,7 @@ foiley studio cozy_mark4.foiley        # or double-click cozy_mark4.foiley
 | Winglets | upper pair (DXF front view: 4.03 ft above wing centroid) + mandatory lower pair (0.50 ft below), Eppler 1230, 4.27° inward cant, 1.5° toe-in; rudders hinged 0.70c, deflect outboard only on the real aircraft |
 | Fuselage | triangulated superellipse loft resampled from the 38-station plan body loft with the bubble-canopy top merged in (one body), continued aft through the engine-cowl stations into the pusher spinner cone (tip at station 15.42 ft) |
 | Propeller | triangulated 3-blade Catto-type 68 in pusher prop (74 in shop pitch twist), blades clear of the spinner |
-| Landing gear | airfoil-section main struts from the fuselage sides, 500×5 wheels in teardrop wheelpants; retractable nose gear modelled extended with strut, wheel and pant |
+| Landing gear | airfoil-section main struts, 500-5 tires on 5-in wheels with hubs, brake discs/calipers and teardrop wheelpants; retractable nose gear modelled extended — strut, fork, 10x3.50-4 tire on 4-in rim and pant |
 | Masses | gross 929.86 kg (2050 lb), empty ≈ 476 kg; engine, 52 US gal fuel, 4 occupants, instruments/baggage point masses plus all solid-part masses; CoG x = 2.4996 m (FS 98.41 in), z = 1.1005 m |
 
 Foiley's projected wing area (10.675 m²) includes the carry-through inside

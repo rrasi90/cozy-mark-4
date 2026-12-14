@@ -164,7 +164,19 @@
    "main_track_ft": 5.884759,
    "main_wheel_diameter_ft": 0.865234,
    "main_strut_root_y_ft": 1.55,
-   "main_strut_root_z_ft": 2.4
+   "main_strut_root_z_ft": 2.4,
+   "main_tire_designation": "500-5 (6-ply)",
+   "main_tire_od_in_fitted": 12.75,
+   "main_tire_section_width_in": 4.9,
+   "main_rim_diameter_in": 5,
+   "main_wheel_plans": "Cleveland Wheel & Brake #199-152 (plans); common upgrade Matco W51LT/W51S 5-in with triple-puck brakes",
+   "main_axle": "500x5 bolt-on axle, 6 in long, 1-1/4 in castle nut (kit list)",
+   "nose_tire_designation": "10x3.50-4",
+   "nose_tire_od_in": 10.0,
+   "nose_tire_width_in": 3.5,
+   "nose_rim_diameter_in": 4,
+   "nose_wheel_plans": "Gerdes A-1230 nosewheel (plans kit list)",
+   "dxf_wheel_diameter_note": "3-view drawing circles measure 10.38 in (main) / 10.02 in (nose); fitted main tire is the larger 500-5 (12.75 in OD) - model axle height follows the fitted tire, positions/track from DXF"
   },
   "internal_envelopes": {
    "front_occupants": {
@@ -273,9 +285,22 @@
  },
  "landing_gear_details": {
   "nose_gear": "retractable, 360-degree swivel nose wheel (MKNG-3 hat-section 0.090 in steel plate, MKNG-15A casting)",
-  "main_gear": "fixed teardrop-section struts with wheelpants; 500x5-class tires typical (oversize 600x6 discouraged in lightweight guidance)",
+  "main_gear": "fixed teardrop-section struts with wheelpants; 500x5 tires/wheels per plans kit list",
+  "main_tires": "McCreary 500-5 6-ply (OD ~12.75 in, section width ~4.9 in, 5-in rim), tubes with 90-degree valve stems",
+  "main_wheels_brakes": "Cleveland #199-152 wheel & brake per plans; Matco W51LT (5-in, for 500-5) with triple-puck brakes is the common upgrade (+50% energy absorption vs Cleveland, builder reports). Cable/hydraulic actuation via #10 master cylinders (x2 in kit list).",
+  "nose_tire": "McCreary 10x3.50-4 (10 in OD, 3.5 in wide, 4-in rim) on Gerdes A-1230 nosewheel",
+  "wheelpants": "Feather Lite molded pants common; plans pants open on the inboard side with 1-in valve-access holes opposite the stems; worth 8-12 kt in cruise (builder data). Mounting: inboard bracket on axle bolts, outboard axle extension, collar at gear bow.",
+  "alignment": "toe-in/camber of the flexible main struts is set under load (shimmed to near-zero at typical operating weight, builder guidance); unloaded struts show visible camber/toe-in",
   "retractable_main_gear": "not offered; a retractable main gear would have to retract into the strake and sacrifice fuel capacity (manufacturer FAQ)",
-  "runway_note": "hard-surface runways recommended; pusher propeller is vulnerable on gravel/unimproved strips"
+  "runway_note": "hard-surface runways recommended; pusher propeller is vulnerable on gravel/unimproved strips",
+  "sources": [
+   "Aircraft Spruce Cozy MKIV Kit List (500-5 tires, Cleveland 199-152, Gerdes A-1230, 10x3.50-4 nose tire)",
+   "Matco wheel guide (W51LT/W51S application: High Perf. Cozy MkIV, 500-5)",
+   "Newsletter #80 (600x6 discouraged)",
+   "#41 (wheelpants construction/valve access)",
+   "Zeitlin Oshkosh forums (wheelpant speed gains)",
+   "DXF geometry (this repository)"
+  ]
  },
  "construction_and_handling": {
   "construction": "glass-fibre/foam composite (Rutan-type), corrosion/fatigue resistant",

@@ -5,4 +5,4 @@ Tunit = 1.0 s
 g = 9.81
 rho = 1.225
 #  mass   x   y   z   Ixx   Iyy   Izz  Ixy  Ixz  Iyz
-929.864358 2.499601 -0.000159 1.100032 4.079201e2 1.003202e3 1.325711e3 1.299346e-1 4.915361e1 -1.196407e-2  ! whole aircraft (about its CoG)
+929.864358 2.499620 -0.000158 1.100472 4.073398e2 1.002276e3 1.325976e3 1.282556e-1 4.921279e1 -1.281940e-2  ! whole aircraft (about its CoG)
