@@ -2,7 +2,7 @@
 
 Stdlib only. Run with the OpenVSP Python interpreter:
 
-    & "C:\\OpenVSP-3.51.2-win64\\.venv\\Scripts\\python.exe" digitize_dxf.py
+    & "python" digitize_dxf.py
 
 Outputs COZY3V_digitized.json next to this file. A labelled preview PNG is
 produced separately by render_dxf_preview.py (needs Pillow, different

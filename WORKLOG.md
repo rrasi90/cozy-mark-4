@@ -6,11 +6,11 @@
 
 درخواست: مدل‌سازی COZY Mark IV با OpenVSP، مطالعهٔ بهبود عملکرد و مستندسازی کارها. در این مرحله فقط اتصال، تولید هندسه و سازگاری عددی پارامترها آزمایش شد. PDF و DXF هنوز استخراج یا با مدل تطبیق داده نشده‌اند. هیچ تحلیل VSPAERO، CFD، پایداری یا بهینه‌سازی اجرا نشده است.
 
-پوشهٔ `C:\Star\cozy` از قبل Git بدون commit داشت؛ `git init` آن را دوباره مقداردهی و `git branch -m master main` شاخه را تغییر داد. پروژه با عنوان `cozy mark 4` مستند شد، ولی ریپازیتوری جداگانه یا آنلاین ایجاد نشد. remote و commit وجود ندارد. فایل‌های ورودی PDF و DXF تغییر نکردند.
+پوشهٔ `.` از قبل Git بدون commit داشت؛ `git init` آن را دوباره مقداردهی و `git branch -m master main` شاخه را تغییر داد. پروژه با عنوان `cozy mark 4` مستند شد، ولی ریپازیتوری جداگانه یا آنلاین ایجاد نشد. remote و commit وجود ندارد. فایل‌های ورودی PDF و DXF تغییر نکردند.
 
 ### توالی واقعی آزمون‌ها و خطاها
 
-1. محل نصب `C:\OpenVSP-3.51.2-win64` و Python محیط مجازی همان نصب شناسایی شد. `GetVSPVersion()` مقدار `OpenVSP 3.51.2` برگرداند. این اتصال API است؛ رابط گرافیکی باز یا کنترل نشده است.
+1. محل نصب `<OpenVSP install>` و Python محیط مجازی همان نصب شناسایی شد. `GetVSPVersion()` مقدار `OpenVSP 3.51.2` برگرداند. این اتصال API است؛ رابط گرافیکی باز یا کنترل نشده است.
 2. اسکریپت اولیه اجرا شد و فایل VSP ساخت، اما چهار خطای API کد ۴ داشت: یک `Design/Diameter` روی بدنه و سه `WingGeom/Aspect` روی سطوح بال. برنامهٔ اولیه این خطاها را متوقف نمی‌کرد.
 3. بازخوانی مدل اولیه ۱۶ هندسه نشان داد. تلاش‌های دسترسی به خطاها با `vsp.GetNumTotalErrors()` و `vsp.ErrorMgrSingleton_getInstance()` ناموفق و دارای `AttributeError` بودند. خواندن مستقیم ابعاد موفق شد؛ دهانه‌های واقعی با ورودی‌ها متفاوت بودند.
 4. جستجوی واگذارشده به عامل کمکی به‌علت محدودیت سرویس انجام نشد؛ منبع محلی API مستقیماً بررسی شد. تلاش `vsp.ErrorMgrSingleton()` هم شکست خورد؛ API صحیح از منبع نصب‌شده مشخص شد: `vsp.ErrorMgrSingleton.getInstance()`.
@@ -44,8 +44,8 @@
 از PowerShell در مسیر پروژه:
 
 ```powershell
-& "C:\OpenVSP-3.51.2-win64\.venv\Scripts\python.exe" "C:\Star\cozy\Cozy_MKIV_OpenVSP_Baseline.py"
-& "C:\OpenVSP-3.51.2-win64\.venv\Scripts\python.exe" -m py_compile "C:\Star\cozy\Cozy_MKIV_OpenVSP_Baseline.py"
+& "python" "Cozy_MKIV_OpenVSP_Baseline.py"
+& "python" -m py_compile "Cozy_MKIV_OpenVSP_Baseline.py"
 ```
 
 خروجی اجرای نهایی: `PASS: 13 pre-save and 13 post-reload checks`. تلرانس کنترل‌ها: `rel_tol=1e-8` و `abs_tol=1e-8`. کنترل‌ها شامل تعداد/نام یکتای اجزا، دهانه/مساحت/نسبت منظری محاسبه‌شدهٔ سه سطح، طول و بیشترین بعد مقطع بدنه است؛ آزمون نسبت منظری کنترل مستقل آیرودینامیکی نیست.
@@ -200,12 +200,12 @@
 ### فرمان‌های قابل تکرار
 
 ```powershell
-$py = "C:\OpenVSP-3.51.2-win64\.venv\Scripts\python.exe"
-& $py -X utf8 "C:\Star\cozy\digitize_dxf.py"
-& $py -X utf8 "C:\Star\cozy\render_dxf_preview.py"
-& $py -X utf8 "C:\Star\cozy\measure_dxf.py"
-& $py -X utf8 "C:\Star\cozy\Cozy_MKIV_OpenVSP_Baseline.py"
-& $py -X utf8 "C:\Star\cozy\verify_geometry.py"
+$py = "python"
+& $py -X utf8 "digitize_dxf.py"
+& $py -X utf8 "render_dxf_preview.py"
+& $py -X utf8 "measure_dxf.py"
+& $py -X utf8 "Cozy_MKIV_OpenVSP_Baseline.py"
+& $py -X utf8 "verify_geometry.py"
 ```
 
 ترتیب اجرا مهم است: `measure_dxf.py` محدودیت‌های مدل را از `Cozy_MKIV_Baseline.validation.json` می‌خواند، پس باید بعد از اجرای مدل پایه اجرا شود و `verify_geometry.py` باید آخرین باشد.

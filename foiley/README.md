@@ -2,7 +2,7 @@
 
 A complete, solid-modelled Foiley project of the COZY Mark IV four-place
 composite canard pusher (Lycoming O-360), built from the DXF-digitised design
-work in `C:\Star\cozy` (`cozy_design_spec.json`, `body_loft.json`,
+work in this repository (`cozy_design_spec.json`, `body_loft.json`,
 `canopy_loft.json`, `airfoil/*.dat`) and cross-checked against
 cozyaircraft.com / cozybuilders.org builder data.
 
@@ -36,8 +36,8 @@ height 2.42 m (7.93 ft) — published: 16.9 ft / 28.1 ft / 7.9 ft.
 * `T1-VLM2-60.0m/s` — viscous alpha polar (−4°…14°, 5276 unknowns) with
   auto-generated 2D polars for all seven foils. CLα ≈ 0.079/deg,
   CL(α=0°) = 0.279, Cm(α=0°) = −0.097 (Foiley reference S = 10.675 m²,
-  MAC = 1.558 m). Agrees with the OpenVSP/VSPAERO baseline in
-  `C:\Star\cozy` within ~10 % after reference conversion.
+  MAC = 1.558 m). Agrees with the independent pre-Foiley VLM baseline
+  computed during development within ~10 % after reference conversion.
 * `T9-VLM2` — elevator-trimmed glide at gross weight, elevator travel
   −15°…+30°: trimmed at 55–95 m/s, elevator +22.5°…+11.7°, best L/D 18.6
   at 70 m/s (CL 0.284, CD 0.0153).
@@ -63,6 +63,8 @@ python build_cozy_mk4.py                       # rewrites cozy_mark4.foiley, CG-
 foiley plane export cozy_mark4.foiley --avl cozy_mark4.avl --mass cozy_mark4.mass --stl cozy_mark4.stl --xml cozy_mark4.xml
 ```
 
-`build_cozy_mk4.py` reads the source data from `C:\Star\cozy` (override with
-`--src`). The `.dat` files next to `cozy_mark4.avl` are the airfoil files the
-AVL export references; `airfoil/` holds the original Lednicer sources.
+`build_cozy_mk4.py` reads the source data from the repository root
+(override with `--src`); the Foiley binary is found via `--foiley`,
+`$FOILEY_EXE`, or `foiley` on PATH. The `.dat` files next to
+`cozy_mark4.avl` are the airfoil files the AVL export references;
+`airfoil/` holds the original Lednicer sources.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the COZY Mark IV (4-place canard pusher) as a *volumetric* Foiley project.
 
-Source geometry: C:\\Star\\cozy (DXF-digitised loft + corrected design spec,
+Source geometry: this repository (DXF-digitised loft + corrected design spec,
 see cozy_design_spec.json there), cross-checked against cozyaircraft.com /
 cozybuilders.org (Catto 68 in 3-blade pusher prop, 500x5 main wheels with
 wheelpants and airfoil-section gear struts, retractable nose gear modelled
@@ -24,7 +24,7 @@ Everything is a closed solid in the .foiley project:
     empty 1050 lb, CG trimmed to FS 98.41 in (2.4996 m) by moving one
     aft-systems ballast (iterated against `foiley plane info`).
 
-Usage:  python build_cozy_mk4.py [--src C:\\Star\\cozy] [--foiley path/to/foiley.exe]
+Usage:  python build_cozy_mk4.py [--src path/to/cozy-repo] [--foiley path/to/foiley]
 Output: cozy_mark4.foiley next to this script.
 """
 import argparse, json, math, re, subprocess
@@ -439,7 +439,7 @@ def build(src: Path, ballast_x: float):
                              "3-blade pusher prop. Fully volumetric: triangulated "
                              "fuselage/cowl/spinner loft, prop blades, landing gear with "
                              "wheelpants; thick wings on Eppler 1230 / Roncz R1145MS. "
-                             "Built from C:\\Star\\cozy DXF loft; see README.md."),
+                             "Built from the DXF loft in this repository; see README.md."),
              "wings": wings, "fuses": fuses, "point_masses": points}
     return {"format": 2, "name": "COZY Mark IV", "foils": foils,
             "foil_polars": [], "planes": [plane], "plane_polars": []}
@@ -471,21 +471,17 @@ def main():
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--src", default="",
-                    help="cozy source repo (default: parent of this folder, else C:\\Star\\cozy)")
+                    help="cozy source repo (default: parent of this folder)")
     ap.add_argument("--foiley", default="",
-                    help="foiley.exe for CG iteration (default: auto-detect, else skip)")
+                    help="foiley CLI binary for CG iteration "
+                         "(default: $FOILEY_EXE, else `foiley` on PATH, else skip)")
     ap.add_argument("--out", default=str(here / "cozy_mark4.foiley"))
     args = ap.parse_args()
-    src = Path(args.src) if args.src else next(
-        (p for p in (here.parent, Path(r"C:\Star\cozy"))
-         if (p / "cozy_design_spec.json").exists()),
-        Path(r"C:\Star\cozy"))
+    src = Path(args.src) if args.src else here.parent
 
-    foiley = Path(args.foiley) if args.foiley else next(
-        (p for p in (here / ".." / ".." / "bin" / "foiley-2.0.0-x86_64-pc-windows-msvc" / "foiley.exe",
-                     Path(r"C:\Star\Foiley\bin\foiley-2.0.0-x86_64-pc-windows-msvc\foiley.exe"))
-         if p.exists()),
-        Path(r"C:\Star\Foiley\bin\foiley-2.0.0-x86_64-pc-windows-msvc\foiley.exe")
+    import os, shutil
+    foiley = Path(args.foiley or os.environ.get("FOILEY_EXE")
+                  or shutil.which("foiley") or shutil.which("foiley.exe") or "")
     ballast_x = 3.6
     out = Path(args.out)
     for attempt in range(6):

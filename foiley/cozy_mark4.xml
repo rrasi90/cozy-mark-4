@@ -7,7 +7,7 @@
     </Units>
     <Plane>
         <Name>COZY Mark IV</Name>
-        <Description>4-place composite canard pusher, Lycoming O-360, Catto 68in 3-blade pusher prop. Fully volumetric: triangulated fuselage/cowl/spinner loft, prop blades, landing gear with wheelpants; thick wings on Eppler 1230 / Roncz R1145MS. Built from C:\Star\cozy DXF loft; see README.md.</Description>
+        <Description>4-place composite canard pusher, Lycoming O-360, Catto 68in 3-blade pusher prop. Fully volumetric: triangulated fuselage/cowl/spinner loft, prop blades, landing gear with wheelpants; thick wings on Eppler 1230 / Roncz R1145MS. Built from . DXF loft; see README.md.</Description>
         <Inertia>
             <Point_Mass><Tag>Lycoming O-360 engine</Tag><Mass>95</Mass><coordinates>3.87096,0,1.18872</coordinates></Point_Mass>
             <Point_Mass><Tag>Fuel 52 US gal (both strakes, lumped)</Tag><Mass>141.5</Mass><coordinates>2.19456,0,1.1490960000000001</coordinates></Point_Mass>
