@@ -1,0 +1,781 @@
+[
+ {
+  "own_units": true,
+  "system": "m-kg-s-N-Pa",
+  "units": {
+   "angle": "rad",
+   "density": "kg/m\u00b3",
+   "energy": "J",
+   "force": "N",
+   "length": "m",
+   "mass": "kg",
+   "pressure": "Pa",
+   "temperature": "K",
+   "temperature_difference": "K",
+   "thermal_expansion": "K\u207b\u00b9",
+   "time": "s"
+  }
+ },
+ {
+  "coordinate_unit": "m",
+  "elements": {
+   "hex8": 4320
+  },
+  "nodes": 5292,
+  "replaced": {
+   "elements": 0,
+   "nodes": 0
+  },
+  "results_stale": [],
+  "sets": [],
+  "skipped_sections": []
+ },
+ {
+  "name": "GFRP-solid-pilot"
+ },
+ {
+  "name": "wing"
+ },
+ {
+  "name": "wing"
+ },
+ {
+  "name": "root"
+ },
+ {
+  "name": "clamp"
+ },
+ {
+  "name": "lift_s00"
+ },
+ {
+  "name": "L_lift_s00"
+ },
+ {
+  "name": "lift_s01"
+ },
+ {
+  "name": "L_lift_s01"
+ },
+ {
+  "name": "lift_s02"
+ },
+ {
+  "name": "L_lift_s02"
+ },
+ {
+  "name": "lift_s03"
+ },
+ {
+  "name": "L_lift_s03"
+ },
+ {
+  "name": "lift_s04"
+ },
+ {
+  "name": "L_lift_s04"
+ },
+ {
+  "name": "lift_s05"
+ },
+ {
+  "name": "L_lift_s05"
+ },
+ {
+  "name": "lift_s06"
+ },
+ {
+  "name": "L_lift_s06"
+ },
+ {
+  "name": "lift_s07"
+ },
+ {
+  "name": "L_lift_s07"
+ },
+ {
+  "name": "lift_s08"
+ },
+ {
+  "name": "L_lift_s08"
+ },
+ {
+  "name": "lift_s09"
+ },
+ {
+  "name": "L_lift_s09"
+ },
+ {
+  "name": "lift_s10"
+ },
+ {
+  "name": "L_lift_s10"
+ },
+ {
+  "name": "lift_s11"
+ },
+ {
+  "name": "L_lift_s11"
+ },
+ {
+  "name": "lift_s12"
+ },
+ {
+  "name": "L_lift_s12"
+ },
+ {
+  "name": "lift_s13"
+ },
+ {
+  "name": "L_lift_s13"
+ },
+ {
+  "name": "lift_s14"
+ },
+ {
+  "name": "L_lift_s14"
+ },
+ {
+  "name": "lift_s15"
+ },
+ {
+  "name": "L_lift_s15"
+ },
+ {
+  "name": "lift_s16"
+ },
+ {
+  "name": "L_lift_s16"
+ },
+ {
+  "name": "lift_s17"
+ },
+ {
+  "name": "L_lift_s17"
+ },
+ {
+  "name": "lift_s18"
+ },
+ {
+  "name": "L_lift_s18"
+ },
+ {
+  "name": "lift_s19"
+ },
+ {
+  "name": "L_lift_s19"
+ },
+ {
+  "name": "Bend"
+ },
+ {
+  "boundary_conditions": {
+   "clamp": [
+    "Bend"
+   ]
+  },
+  "loads": {
+   "L_lift_s00": [
+    "Bend"
+   ],
+   "L_lift_s01": [
+    "Bend"
+   ],
+   "L_lift_s02": [
+    "Bend"
+   ],
+   "L_lift_s03": [
+    "Bend"
+   ],
+   "L_lift_s04": [
+    "Bend"
+   ],
+   "L_lift_s05": [
+    "Bend"
+   ],
+   "L_lift_s06": [
+    "Bend"
+   ],
+   "L_lift_s07": [
+    "Bend"
+   ],
+   "L_lift_s08": [
+    "Bend"
+   ],
+   "L_lift_s09": [
+    "Bend"
+   ],
+   "L_lift_s10": [
+    "Bend"
+   ],
+   "L_lift_s11": [
+    "Bend"
+   ],
+   "L_lift_s12": [
+    "Bend"
+   ],
+   "L_lift_s13": [
+    "Bend"
+   ],
+   "L_lift_s14": [
+    "Bend"
+   ],
+   "L_lift_s15": [
+    "Bend"
+   ],
+   "L_lift_s16": [
+    "Bend"
+   ],
+   "L_lift_s17": [
+    "Bend"
+   ],
+   "L_lift_s18": [
+    "Bend"
+   ],
+   "L_lift_s19": [
+    "Bend"
+   ]
+  },
+  "steps": [
+   {
+    "name": "Bend",
+    "procedure": "static"
+   }
+  ]
+ },
+ {
+  "diagnostics": [],
+  "errors": 0,
+  "progress": {
+   "next": {
+    "command": "solve.run",
+    "detail": null,
+    "stage": "solve",
+    "status": "next"
+   },
+   "stages": [
+    {
+     "command": "geometry.open",
+     "label": "Geometry",
+     "place": "Geometry \u203a Open Design",
+     "stage": "geometry",
+     "status": "done"
+    },
+    {
+     "command": "mesh.seed.edge",
+     "label": "Seeds & partitions",
+     "place": "Mesh \u203a Seed Edges",
+     "stage": "prepare",
+     "status": "optional"
+    },
+    {
+     "command": "mesh.tet.generate",
+     "label": "Mesh",
+     "place": "Mesh \u203a Tet Mesh",
+     "stage": "mesh",
+     "status": "done"
+    },
+    {
+     "command": "model.material.create",
+     "label": "Material",
+     "place": "Properties \u203a Material",
+     "stage": "material",
+     "status": "done"
+    },
+    {
+     "command": "model.set.create",
+     "label": "Sets",
+     "place": "Properties \u203a Set",
+     "stage": "sets",
+     "status": "done"
+    },
+    {
+     "command": "model.section.create",
+     "label": "Section",
+     "place": "Properties \u203a Section",
+     "stage": "section",
+     "status": "done"
+    },
+    {
+     "command": "model.boundary_condition.create",
+     "label": "Boundary conditions",
+     "place": "Loads & BCs \u203a Boundary Condition",
+     "stage": "boundary_conditions",
+     "status": "done"
+    },
+    {
+     "command": "model.load.create",
+     "label": "Loads",
+     "place": "Loads & BCs \u203a Load",
+     "stage": "loads",
+     "status": "done"
+    },
+    {
+     "command": "model.step.create",
+     "label": "Step",
+     "place": "Steps \u203a Step",
+     "stage": "step",
+     "status": "done"
+    },
+    {
+     "command": "solve.run",
+     "label": "Solve",
+     "place": "Solve \u203a Solve",
+     "stage": "solve",
+     "status": "next"
+    },
+    {
+     "command": "results.contour",
+     "detail": "Needs a solved step \u2014 Solve \u203a Solve",
+     "label": "Results",
+     "place": "Results \u203a Contours",
+     "stage": "results",
+     "status": "blocked"
+    }
+   ]
+  },
+  "ready": true,
+  "warnings": 0
+ },
+ {
+  "applied_total": [
+   0.0,
+   0.0,
+   12038.674117147695
+  ],
+  "dofs": 15876,
+  "equations": 15120,
+  "factor_entries": 6899274,
+  "max_displacement": {
+   "node": 5284,
+   "value": 0.006429755678443511
+  },
+  "max_temperature": null,
+  "max_von_mises": {
+   "node": 1854,
+   "value": 2705603.8409787794
+  },
+  "reaction_total": [
+   0.0,
+   0.0,
+   -12038.674117524755
+  ],
+  "reference_points": [],
+  "step": "Bend",
+  "units": {
+   "force": "N",
+   "length": "m",
+   "pressure": "Pa"
+  },
+  "warnings": []
+ },
+ {
+  "max_von_mises": {
+   "node": 5122,
+   "value": 14466.361666446206
+  },
+  "nodes": [
+   {
+    "displacement": [
+     0.00016196761455419305,
+     0.00011779740869923893,
+     0.006151990606107353
+    ],
+    "node": 5122,
+    "principal": [
+     8752.589075533528,
+     3612.3307323207073,
+     -7581.948110520777
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     2888.675447048727,
+     -6834.625603216131,
+     8728.921853500862,
+     -2792.664349672043,
+     -269.4040888014051,
+     272.90184171090186
+    ],
+    "temperature": null,
+    "von_mises": 14466.361666446206
+   },
+   {
+    "displacement": [
+     0.00015955837747334774,
+     0.0001085389082399804,
+     0.006152097820102227
+    ],
+    "node": 5123,
+    "principal": [
+     7747.420867007899,
+     3863.037998144991,
+     -1581.832955270887
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     3482.149335358942,
+     -1151.1260948462536,
+     7697.602669369315,
+     -1456.7093427663087,
+     -460.13442134497086,
+     -195.95208415062714
+    ],
+    "temperature": null,
+    "von_mises": 8116.958385127118
+   },
+   {
+    "displacement": [
+     0.00015269745294883825,
+     8.208621137411792e-05,
+     0.00615240065613724
+    ],
+    "node": 5124,
+    "principal": [
+     7330.166530918972,
+     2806.740940814306,
+     -2033.140130945481
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     1812.6435474805385,
+     -726.493890036321,
+     7017.61768334358,
+     -1877.1737599553292,
+     -688.0043491201809,
+     -1531.029767983493
+    ],
+    "temperature": null,
+    "von_mises": 8110.405030024938
+   },
+   {
+    "displacement": [
+     0.00014242832693394416,
+     4.2504598733216074e-05,
+     0.006152853417643889
+    ],
+    "node": 5125,
+    "principal": [
+     5287.252940799393,
+     1575.0407717291484,
+     -1628.1451761377941
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     927.804600989143,
+     418.5595280496714,
+     3887.7844073519336,
+     -928.8598125062605,
+     -1140.7445931199536,
+     -2510.7384568042917
+    ],
+    "temperature": null,
+    "von_mises": 5994.316079443252
+   },
+   {
+    "displacement": [
+     0.0001303143733367943,
+     -4.195969915936669e-06,
+     0.0061533833204611334
+    ],
+    "node": 5126,
+    "principal": [
+     2834.2332361014724,
+     -3.463086530079636,
+     -3497.2091957318094
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     280.8881709450055,
+     -577.0070859049125,
+     -370.32013120050954,
+     137.66083072074755,
+     -1389.0344551785388,
+     -2812.263803681321
+    ],
+    "temperature": null,
+    "von_mises": 5492.993062195591
+   },
+   {
+    "displacement": [
+     0.00011819970214660068,
+     -5.089896410793888e-05,
+     0.006153910415335504
+    ],
+    "node": 5127,
+    "principal": [
+     1406.543956931091,
+     -1936.3055720007524,
+     -6049.740543967713
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     -434.0092890564749,
+     -1542.3951989627874,
+     -4603.097671018111,
+     1215.2098317573434,
+     -1256.35007986433,
+     -2496.0819018828806
+    ],
+    "temperature": null,
+    "von_mises": 6468.816305941311
+   },
+   {
+    "displacement": [
+     0.00010793054044956355,
+     -9.048013425488503e-05,
+     0.006154354302972808
+    ],
+    "node": 5128,
+    "principal": [
+     1646.4426700107747,
+     -3106.303080409263,
+     -7999.138556006354
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     -1467.4973578014333,
+     -324.0934536496033,
+     -7667.408154953806,
+     2151.786292211969,
+     -815.8424408311744,
+     -1534.0812858922204
+    ],
+    "temperature": null,
+    "von_mises": 8353.612043514207
+   },
+   {
+    "displacement": [
+     0.00010106954929107887,
+     -0.0001169301602640014,
+     0.00615464967570461
+    ],
+    "node": 5129,
+    "principal": [
+     1337.5896269949426,
+     -3826.0300874909644,
+     -8223.731661388916
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     -3114.0293828621366,
+     590.5140388798907,
+     -8188.656777902693,
+     1802.4441600924429,
+     -417.5319116072826,
+     -235.74703656977363
+    ],
+    "temperature": null,
+    "von_mises": 8289.198165944475
+   },
+   {
+    "displacement": [
+     9.866028003356969e-05,
+     -0.00012619902404653754,
+     0.006154753418643609
+    ],
+    "node": 5130,
+    "principal": [
+     4972.45365203744,
+     -4300.4652625313865,
+     -9027.999976608879
+    ],
+    "reaction": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "reaction_moment": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "stress": [
+     -3179.7317090118286,
+     3824.760904919463,
+     -9001.04078301046,
+     3058.161653648772,
+     -304.04466886714727,
+     195.27385130593666
+    ],
+    "temperature": null,
+    "von_mises": 12335.90919788347
+   }
+  ],
+  "step": "Bend",
+  "units": {
+   "displacement": "m",
+   "principal": "Pa",
+   "reaction": "N",
+   "reaction_moment": "N\u00b7m",
+   "rotation": "rad",
+   "stress": "Pa",
+   "value": "Pa",
+   "von_mises": "Pa"
+  }
+ },
+ {
+  "about": [
+   2.232,
+   0.518,
+   1.149
+  ],
+  "applied": [
+   0.0,
+   0.0,
+   12038.674117147695
+  ],
+  "sets": [
+   {
+    "force": [
+     5.629868340406574e-07,
+     -8.5218275103216e-08,
+     -12038.674117524755
+    ],
+    "moment": [
+     -18074.37344693967,
+     12477.712716892363,
+     -1.603313414477725e-06
+    ],
+    "nodes": 252,
+    "set": "root"
+   }
+  ],
+  "stale": false,
+  "step": "Bend",
+  "total": {
+   "force": [
+    5.629868340406574e-07,
+    -8.5218275103216e-08,
+    -12038.674117524755
+   ],
+   "moment": [
+    -18074.37344693967,
+    12477.712716892363,
+    -1.603313414477725e-06
+   ],
+   "nodes": 5292
+  },
+  "units": {
+   "force": "N",
+   "length": "m",
+   "moment": "N\u00b7m"
+  }
+ }
+]
