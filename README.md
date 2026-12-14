@@ -173,6 +173,7 @@ foiley plane export foiley\cozy_mark4.foiley --avl foiley\cozy_mark4.avl --mass 
 │   ├── cozy_mark4.stl/.avl/.mass/.xml   خروجی‌ها
 │   ├── analysis_*.json           نتایج تست‌های پروازی (T1–T9)
 │   └── COMPARISON_vs_flight_data.md     ممیزی تطابق با دادهٔ پروازی
+├── structures/                   تست‌های سازه‌ای کامپوزیت و بارهای حدی (FEA جداگانه از Foiley)
 ├── versions/                     نسخه‌های پیشرفتهٔ v2 به بعد
 │   ├── README.md                 روش نسخه‌بندی و جدول وضعیت نسخه‌ها
 │   ├── TEMPLATE/                 قالب پوشهٔ نسخهٔ جدید
