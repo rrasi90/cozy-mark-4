@@ -167,6 +167,7 @@ foiley plane export foiley\cozy_mark4.foiley --avl foiley\cozy_mark4.avl --mass 
 ├── build_aircraft_html.py        نمایشگر تعاملی HTML مدل
 ├── cozy_mark4_view.html          خروجی نمایشگر
 ├── WORKLOG.md                    وقایع، خطاها و تصمیم‌های پروژه
+├── PLAN.md                       برنامهٔ کاری تکمیل داده‌ها با Foiley + FieldCraft و نقشهٔ راه فازی
 ├── foiley/                       مدل حجمی Foiley و نتایج تحلیل
 │   ├── cozy_mark4.foiley         پروژهٔ کامل (هندسه + جرم + قطب‌ها)
 │   ├── build_cozy_mk4.py         سازندهٔ پروژه از روی داده‌های نقشه
