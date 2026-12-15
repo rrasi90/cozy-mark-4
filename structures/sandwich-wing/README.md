@@ -39,12 +39,37 @@
 3. کیس‌های بار اضافی: پیچش (الویتور/ایلرون)، بار منفی ‎−1.52g‎، و بارهای گاست.
 4. جایگزینی خواص فرضی با کوپن‌های ASTM از layup واقعی (بستهٔ T1 در `PLAN.md`).
 
-## اجرای مجدد
+## Iteration 2 — thin skins (2 mm), orthotropic, convergence
+
+اسکین واقعی نازک (۲ میلی‌متر در هر طرف، به‌صورت کسر از ضخامت موضعی هر ایستگاه) + مادهٔ ارتوتروپیک + دو تراکم مش. فایل‌ها: `make_thin_sandwich_mesh.py`، `run_thin.py`، خروجی‌های `thin_coarse_*` و `thin_fine_*`.
+
+**تعیین محورهای ماده (پروب تک‌المان):** با یک هگز منفرد و ‏E=[100,10,1] GPa، کشش در سه جهت سراسری دقیقاً ‏Eهای 100/10/1 را برگرداند ← محورهای ماده در این مش سراسری‌اند: ‏1=X (وتر)، 2=Y (دهانه)، 3=Z (ضخامت). (تلاش اول با نگاشت ‏span روی محور ۳، خیز را 1.86× اشتباه داد و با پروب اصلاح شد.)
+
+| کیس | خیز نوک ربع‌وتر | تنش اسکین ریشه (پروب بالا) | بیشینهٔ von Mises کلی | ‏λ₁ باکلینگ |
+|:--|:--|:--|:--|:--|
+| توپر (پایلوت) | 6.15 mm | — | 2.7 MPa | — |
+| ساندویچ ضخیم (۴٪) | 22.9 mm | 3.7 MPa | 65.9 MPa ‏(موضعی بار) | 117 |
+| نازک ایزوتروپیک (2 mm، coarse) | 79.7 mm | 19.6 MPa | 99.2 MPa | 87.2 |
+| نازک ارتوتروپیک (coarse) | 86.4 mm | 32.7 MPa | 38.3 MPa | 78.6 |
+| نازک ارتوتروپیک (fine) | 92.9 mm | 35.5 MPa | 42.1 MPa | 48.4 |
+
+- همگرایی (coarse→fine): خیز ‎+7.6٪‎، تنش ریشه ‎+8.6٪‎ — هنوز کاملاً همگرا نیست؛ باند عدم‌قطعیت فعلی ~‎10٪‎.
+- باکلینگ با ریزترشدن مش از 79 به 48 افت کرد (مود موضعی اسکین بهتر گرفته می‌شود) — هنوز ‎≫1‎ است، ولی روند کاهشی ادامه دارد؛ اسکین 2mm واقعی و مود wrinkling موضعی نیازمند مطالعهٔ اختصاصی است.
+- تنش اسکین ریشه در بار حدی ‎3.8g حدود ‎33–36 MPa‎ است (مرتبهٔ سازگار با تیر ساندویچی و بسیار پایین‌تر از مقاومت GFRP) — با فرضیات مادهٔ فعلی.
+
+![Thin-skin fine von Mises](thin_fine_vm.png)
+
+## اجرای مجدد (iteration 2)
 
 ```powershell
-python make_sandwich_mesh.py
+python make_sandwich_mesh.py                      # iteration 1 (thick skins)
 python run_fieldcraft.py --fieldcraft <path-to-fieldcraft-cli>
-fieldcraft-cli snapshot fieldcraft_script.json --out sandwich_vm.png --field von_mises
+python make_thin_sandwich_mesh.py --tag coarse --span-stations 21 --chordwise 28
+python make_thin_sandwich_mesh.py --tag fine --span-stations 31 --chordwise 36
+python run_thin.py --tag coarse --skin-mode iso --fieldcraft <path-to-fieldcraft-cli>
+python run_thin.py --tag coarse --skin-mode ortho --fieldcraft <path-to-fieldcraft-cli>
+python run_thin.py --tag fine --skin-mode ortho --fieldcraft <path-to-fieldcraft-cli>
+fieldcraft-cli snapshot fieldcraft_script_thin_fine_ortho.json --out thin_fine_vm.png --field von_mises
 ```
 
 ## فایل‌ها
