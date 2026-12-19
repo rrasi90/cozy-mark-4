@@ -1,0 +1,25 @@
+{
+ "package": "P1",
+ "engine": "Lycoming O-360, 180 hp SL (NA) — P(h,RPM)=180*(RPM/2700)^3*sigma^1.1",
+ "prop_surrogate": "eta(J)=0.85*exp(-((J-0.95)/0.70)^2) clip [0.35,0.85]; SURROGATE until QMIL blade run",
+ "published_climb_gross_fpm": 1200,
+ "checks_SL_gross2050": {
+  "80": {
+   "hp_required": 42.8,
+   "CL": 0.823,
+   "CD": 0.0701,
+   "eta_prop_SL_WOT": 0.593,
+   "J": 0.53,
+   "climb_fpm_est": 1027
+  },
+  "95": {
+   "hp_required": 45.6,
+   "CL": 0.584,
+   "CD": 0.0445,
+   "eta_prop_SL_WOT": 0.689,
+   "J": 0.629,
+   "climb_fpm_est": 1261
+  }
+ },
+ "caveat": "Required-power here uses nominal CDmin from A4-calibrated polar (ref frame); climb estimate is first-order, to be recomputed in P3 with full polar."
+}

@@ -1,0 +1,40 @@
+﻿key,quantity,value,unit,conditions,source_id,tier,tolerance
+cruise_75pct_speed,سرعت کروز ۷۵٪ توان,220.0,mph,ارتفاع 8000 ft (شرایط مرجع سازنده),manufacturer_specs,manufacturer,±3 mph
+cruise_75pct_speed_kt,سرعت کروز ۷۵٪ (kt),191.2,kt TAS?,تبدیل mph→kt؛ IAS/TAS نامشخص در منبع,manufacturer_specs,manufacturer,±3 kt
+cruise_40pct_speed,سرعت کروز ۴۰٪ توان,185,mph,ارتفاع 12000 ft,manufacturer_specs,manufacturer,±3 mph
+min_speed,حداقل سرعت منتشرشده,64.0,mph,شرایط مرجع سازنده,manufacturer_specs,manufacturer,±2 mph
+takeoff_solo,مسافت برخاست تکی,1200,ft,شرایط مرجع سازنده (زمین تا 50 ft نامشخص),manufacturer_specs,manufacturer,±10%
+takeoff_gross,مسافت برخاست ناخالص,1700,ft,همان,manufacturer_specs,manufacturer,±10%
+landing_solo,مسافت فرود تکی,1000,ft,همان,manufacturer_specs,manufacturer,±10%
+landing_gross,مسافت فرود ناخالص,1300,ft,همان,manufacturer_specs,manufacturer,±10%
+climb_solo,نرخ صعود تکی,2000,fpm,شرایط مرجع سازنده,manufacturer_specs,manufacturer,±10%
+climb_gross,نرخ صعود ناخالص,1200,fpm,همان,manufacturer_specs,manufacturer,±15%
+range_75,برد در ۷۵٪,1000,mi,۵۲ گالن، رزرو نامشخص در منبع,manufacturer_specs,manufacturer,±8%
+range_40,برد در ۴۰٪,1300,mi,۵۲ گالن، رزرو نامشخص در منبع,manufacturer_specs,manufacturer,±8%
+service_ceiling,سقف پرواز,20000,ft,شرایط مرجع سازنده,manufacturer_specs,manufacturer,±1000 ft
+va_manual,سرعت مانور (پلاکارد دفترچه),140,KIAS,دفترچه مالک ص 36,owners_manual_limitations,primary,پلاکارد — بدون تلرانس
+va_newsletter86,سرعت مانور احتیاطی (Newsletter #86),120,KIAS,راهنمای احتیاطی در برابر گاست,newsletter_86,primary,راهنما — مقدار محافظه‌کارانه
+vge_max,حداکثر سرعت با ارابه پایین,160,KIAS,پلاکارد دفترچه,owners_manual_limitations,primary,پلاکارد
+vlo_max,حداکثر سرعت بازکردن ارابه,140,KIAS,پلاکارد دفترچه,owners_manual_limitations,primary,پلاکارد
+load_limit_pos,حد بار مثبت,3.8,g,Normal category,owners_manual_limitations,primary,پلاکارد
+load_limit_neg,حد بار منفی,-1.52,g,Normal category,owners_manual_limitations,primary,پلاکارد
+neutral_point,نقطه خنثی,105.4,FS in,پس از کوتاه‌سازی کانارد + وینگلت پایین,newsletter_44,primary,±1 in (هدف بستن بایاس D7: ±2 in)
+cg_range_flight,محدوده CG پروازی,97.5–102.1,FS in,برنامه تست پروازی,newsletter_44,primary,—
+min_speed_uk_test,حداقل سرعت تست PFA (استیک عقب کامل),60–64,KIAS,وزن تا 1800 lb، bobbing کانارد,newsletter_84,primary,باند 60–64
+glide_angle,زاویه گلاید موتور خاموش,3.7,deg,ارزیابی Sport Aviation,sport_aviation_article,primary,±0.2 deg → L/D 15.5±0.9
+glide_ld,نسبت L/D گلاید,15.5,—,از زاویه 3.7°,sport_aviation_article,primary,±5%
+vne,Vne,195,KIAS,جایگزینی ثانویه — پلاکارد هواپیمای مشخص ملاک است,secondary_compilations,secondary,±5 kt؛ نیازمند تأیید دفترچه
+vno,Vno,170,KIAS,ثانویه,secondary_compilations,secondary,±5 kt
+vs1,Vs1,64,KIAS,ثانویه,secondary_compilations,secondary,±2 kt
+vx,Vx,80,KIAS,ثانویه,secondary_compilations,secondary,±3 kt
+vy,Vy,95,KIAS,ثانویه,secondary_compilations,secondary,±3 kt
+best_glide_speed,سرعت بهترین گلاید,90,KIAS,ثانویه,secondary_compilations,secondary,±5 kt
+approach_speed,سرعت تقرب,80-85,KIAS,ثانویه,secondary_compilations,secondary,باند 80–85
+fuel_burn_typical,مصرف معمول کروز,9.5,gal/h,ثانویه، شرایط ترکیبی,secondary_compilations,secondary,±10%
+range_with_reserves,برد با رزرو (ثانویه),870,nm,ثانویه؛ تعریف رزرو نامشخص,secondary_compilations,secondary,تعریف رزرو در P4 مشخص شود
+rotation_speed,سرعت چرخش برخاست,70,kt,گزارش سازندگان، وابسته به CG,builder_reports,secondary,±3 kt
+fuel_economy_170,مصرف اقتصادی در 170 mph,5.8,gal/h,گزارش سازنده (دیتای COMPARISON),builder_reports,secondary,±0.4 gal/h — هدف P4: ±10%
+wheelpant_gain,سود سرعت شلوارک چرخ,8–12,kt,داده سازندگان,builder_reports,secondary,باند
+empty_weight,وزن خالی,1050.0,lb,اسپک سازنده,manufacturer_specs,manufacturer,±10 lb (وابسته به هواپیما)
+gross_weight,وزن ناخالص,2050.0,lb,اسپک سازنده,manufacturer_specs,manufacturer,—
+fuel_full,وزن سوخت کامل,312,lb,۵۲ گالن × 6 lb/gal,manufacturer_specs,manufacturer,—
