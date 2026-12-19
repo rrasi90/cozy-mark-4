@@ -1,0 +1,15 @@
+weight_case,altitude_ft,Vy_kt,ROC_at_Vy_fpm,ROC_at_80kt_fpm,ROC_at_95kt_fpm
+gross,0,118,1206,880,1078
+gross,4000,120,968,645,837
+gross,8000,122,744,417,606
+gross,12000,124,532,192,383
+gross,16000,126,329,0,163
+gross,20000,130,134,0,0
+gross_service_ceiling,21000,,100,,
+solo~mid,0,116,1821,1480,1697
+solo~mid,4000,116,1526,1202,1406
+solo~mid,8000,118,1252,940,1134
+solo~mid,12000,118,998,690,877
+solo~mid,16000,120,761,449,633
+solo~mid,20000,122,536,213,398
+solo~mid_service_ceiling,26000,,100,,

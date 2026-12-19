@@ -1,0 +1,49 @@
+{
+ "package": "P3+P4",
+ "published": {
+  "climb_gross_fpm": 1200,
+  "climb_solo_fpm": 2000,
+  "cruise75_8000ft": "220 mph ~191 kt",
+  "range75_mi": 1000,
+  "range40_mi": 1300,
+  "economy_170mph_ff_gph": 5.8,
+  "service_ceiling_ft": 20000
+ },
+ "assumptions": {
+  "BSFC_lb_hp_h": 0.46,
+  "reserve": "30 min hold at condition + 10% contingency",
+  "polar": "nominal CDmin=0.0187 (Foiley-ref) + induced; full-polar upgrade in D4"
+ },
+ "results": {
+  "cruise75pct_191kt_8000ft": {
+   "shaft_hp": 166.9,
+   "eta": 0.82,
+   "ff_gph": 12.79,
+   "fuel_gal_for_dist": 66.98,
+   "time_h": 5.24,
+   "range_nm_no_reserve": 776,
+   "range_nm_with_reserve": 671,
+   "reserve_gal_assumed": 7.0
+  },
+  "economy_170mph_12000ft": {
+   "shaft_hp": 85.5,
+   "eta": 0.83,
+   "ff_gph": 6.55,
+   "fuel_gal_for_dist": 44.27,
+   "time_h": 6.76,
+   "range_nm_no_reserve": 1175,
+   "range_nm_with_reserve": 1093,
+   "reserve_gal_assumed": 3.6
+  },
+  "economy_144kt_model": {
+   "shaft_hp": 86.6,
+   "eta": 0.83,
+   "ff_gph": 6.64,
+   "fuel_gal_for_dist": 46.12,
+   "time_h": 6.94,
+   "range_nm_no_reserve": 1127,
+   "range_nm_with_reserve": 1048,
+   "reserve_gal_assumed": 3.7
+  }
+ }
+}

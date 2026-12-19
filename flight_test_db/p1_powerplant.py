@@ -41,11 +41,11 @@ def shaft_hp(rpm, h_ft):
     return P_SL_HP * (rpm / RPM_MAX) ** 3 * sigma ** 1.1
 
 def prop_eta(V_ms, rpm):
-    # Gaussian efficiency hill (surrogate): peak 0.85 near J=0.95,
-    # ~0.62 at climb J~0.53, ~0.49 at J~0.40. Width 0.70 (fixed-pitch-like).
+    # Gaussian efficiency hill (surrogate): peak 0.85 near J=1.10,
+    # ~0.63 at climb J~0.53. Width 0.85 (fixed-pitch-like, fast-cruise band).
     n = rpm / 60.0
     J = V_ms / (n * D_PROP)
-    eta = ETA_MAX * math.exp(-(((J - J_OPT) / 0.70) ** 2))
+    eta = ETA_MAX * math.exp(-(((J - 1.10) / 0.85) ** 2))
     return max(0.35, min(ETA_MAX, eta)), J
 
 rows = []

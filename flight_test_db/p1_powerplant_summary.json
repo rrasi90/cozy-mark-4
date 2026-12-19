@@ -8,17 +8,17 @@
    "hp_required": 42.8,
    "CL": 0.823,
    "CD": 0.0701,
-   "eta_prop_SL_WOT": 0.593,
+   "eta_prop_SL_WOT": 0.542,
    "J": 0.53,
-   "climb_fpm_est": 1027
+   "climb_fpm_est": 880
   },
   "95": {
    "hp_required": 45.6,
    "CL": 0.584,
    "CD": 0.0445,
-   "eta_prop_SL_WOT": 0.689,
+   "eta_prop_SL_WOT": 0.625,
    "J": 0.629,
-   "climb_fpm_est": 1261
+   "climb_fpm_est": 1077
   }
  },
  "caveat": "Required-power here uses nominal CDmin from A4-calibrated polar (ref frame); climb estimate is first-order, to be recomputed in P3 with full polar."
