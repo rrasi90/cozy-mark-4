@@ -1,0 +1,45 @@
+{
+  "reference_geometry": {
+    "S_ref_m2": 10.675,
+    "S_ref_ft2": 114.9,
+    "b_ref_m": 8.5725,
+    "b_ref_ft": 28.125,
+    "c_ref_mac_m": 1.558,
+    "c_ref_mac_ft": 5.112,
+    "aspect_ratio": 6.88,
+    "x_mac_le_ft": 5.384,
+    "note": "Foiley reference includes carry-through (S=10.675 m2, MAC=1.558 m). Exposed wing area is 88.55 ft2 (8.23 m2). Always state reference when comparing coefficients."
+  },
+  "cg_envelope": {
+    "approved_forward_x_ft": 8.083,
+    "approved_aft_x_ft": 8.5,
+    "approved_forward_fs_in": 97.0,
+    "approved_aft_fs_in": 102.0,
+    "cases": [
+      {
+        "id": "forward_cg_2front",
+        "description": "حالت جلو (۲ سرنشین جلو + ۲۵ گالن)",
+        "total_weight_lb": 1750.0,
+        "cg_fs_in": 97.8,
+        "cg_x_ft": 8.15,
+        "cg_z_ft": 3.85
+      },
+      {
+        "id": "cruise_nominal",
+        "description": "کروز نامینال (۳ سرنشین + ۴۰ گالن)",
+        "total_weight_lb": 1950.0,
+        "cg_fs_in": 98.41,
+        "cg_x_ft": 8.201,
+        "cg_z_ft": 3.85
+      },
+      {
+        "id": "aft_cg_gross",
+        "description": "حداکثر وزن / عقب (۴ سرنشین + ۵۲ گالن)",
+        "total_weight_lb": 2050.0,
+        "cg_fs_in": 101.2,
+        "cg_x_ft": 8.433,
+        "cg_z_ft": 3.85
+      }
+    ]
+  }
+}

@@ -7,12 +7,12 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
   :root {
-    --bg: #0b1017;
-    --panel: rgba(15, 22, 32, 0.88);
-    --card: rgba(24, 34, 48, 0.82);
-    --border: rgba(120, 155, 195, 0.22);
-    --text: #eaf1f8;
-    --muted: #8ea6be;
+    --bg: #000000;
+    --panel: rgba(8, 8, 10, 0.92);
+    --card: rgba(18, 18, 22, 0.88);
+    --border: rgba(150, 160, 175, 0.20);
+    --text: #f2f4f7;
+    --muted: #9aa3ad;
     --accent: #38bdf8;
     --accent-2: #f97316;
     --ok: #22c55e;
@@ -20,7 +20,7 @@
   * { box-sizing: border-box; }
   html, body {
     margin: 0; height: 100%; overflow: hidden;
-    background: radial-gradient(circle at 45% 40%, #192535 0%, #0b1017 75%);
+    background: #000000;
     font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
     color: var(--text);
   }
@@ -177,10 +177,12 @@
 
   <!-- Top Mode Bar -->
   <div id="topbar">
-    <button class="pill active" data-mode="studio">استودیویی (PBR)</button>
+    <button class="pill active" data-mode="studio">تونل باد (مشکی)</button>
     <button class="pill" data-mode="cad">مهندسی (مات)</button>
     <button class="pill" data-mode="xray">اشعه ایکس (داخلی)</button>
     <div class="sep"></div>
+    <button class="pill active" id="btnTunnel">تونل باد</button>
+    <button class="pill" id="btnFlow">جریان هوا و دود</button>
     <button class="pill" id="btnAero">نقشه لیفت Cl(y)</button>
     <button class="pill" id="btnWire">مش‌بندی</button>
     <button class="pill active" id="btnProp">چرخش ملخ</button>
@@ -267,6 +269,13 @@
         <div class="section-title">مشخصات مهندسی پروژه</div>
         <div class="spec-grid" id="specGrid"></div>
       </div>
+
+      <!-- جزئیات تکمیلی از فایل‌های جدید -->
+      <div class="section">
+        <div class="section-title">جزئیات تکمیلی (داده‌های جدید پروژه)</div>
+        <div class="spec-grid" id="extraGrid"></div>
+        <div id="extraNote" style="font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:6px"></div>
+      </div>
     </div>
   </aside>
 
@@ -300,7 +309,8 @@ const DATA = __AIRCRAFT_DATA__;
 // ---------------------------------------------------------------------------
 const viewport = document.getElementById('viewport');
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x0d141e, 0.0085);
+scene.background = new THREE.Color(0x000000);
+scene.fog = new THREE.FogExp2(0x000000, 0.0075);
 
 const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.1, 400);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -339,22 +349,157 @@ const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.95);
 rimLight.position.set(-14, 12, -16);
 scene.add(rimLight);
 
-// Studio Floor + Engineering Grid (ground datum Z = 0 -> three y = 0)
+// ---------------------------------------------------------------------------
+// Wind Tunnel Environment (تم مشکی واقع‌گرایانه)
+// لولهٔ تست بزرگ، کف تاریک تونل، دیواره‌ها، پایهٔ استینگ و پروانهٔ جریان
+// ---------------------------------------------------------------------------
+const tunnelGroup = new THREE.Group();
+scene.add(tunnelGroup);
+
+// کف تونل (تاریک، براقِ ملایم برای بازتاب نور)
 const floorGeo = new THREE.CircleGeometry(46, 72);
 const floorMat = new THREE.MeshStandardMaterial({
-  color: 0x111924, roughness: 0.88, metalness: 0.05,
+  color: 0x050507, roughness: 0.62, metalness: 0.25,
 });
 const floor = new THREE.Mesh(floorGeo, floorMat);
 floor.rotation.x = -Math.PI / 2;
 floor.position.set(8.4, -0.005, 0);
 floor.receiveShadow = true;
-scene.add(floor);
+tunnelGroup.add(floor);
 
-const grid = new THREE.GridHelper(48, 48, 0x2c4664, 0x1a2c40);
+// شبکهٔ کف تونل (خطوط راهنمای مهندسی)
+const grid = new THREE.GridHelper(48, 48, 0x232830, 0x111318);
 grid.position.set(8.4, 0.0, 0);
 grid.material.transparent = true;
-grid.material.opacity = 0.55;
-scene.add(grid);
+grid.material.opacity = 0.5;
+tunnelGroup.add(grid);
+
+// دیواره‌های جانبی و سقف بخش تست (بستهٔ بزرگ مشکی با لبه‌های فلزی)
+const tunnelMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0.85, metalness: 0.15, side: THREE.DoubleSide });
+const railMat = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.35, metalness: 0.85 });
+
+// سقف
+const ceil = new THREE.Mesh(new THREE.BoxGeometry(56, 0.25, 34), tunnelMat);
+ceil.position.set(8.4, 13.5, 0);
+tunnelGroup.add(ceil);
+// دیواره چپ و راست
+for (const sgn of [1, -1]) {
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(56, 13.5, 0.25), tunnelMat);
+  wall.position.set(8.4, 6.75, sgn * 17);
+  tunnelGroup.add(wall);
+  // ریل فلزی روی دیواره
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(56, 0.18, 0.18), railMat);
+  rail.position.set(8.4, 9.5, sgn * 16.8);
+  tunnelGroup.add(rail);
+  const rail2 = rail.clone(); rail2.position.y = 3.2;
+  tunnelGroup.add(rail2);
+}
+// قاب ورودی (debell) در ابتدای تونل — حلقهٔ بزرگ فلزی
+const inletRing = new THREE.Mesh(
+  new THREE.TorusGeometry(11.5, 0.35, 12, 64),
+  new THREE.MeshStandardMaterial({ color: 0x3a4048, roughness: 0.3, metalness: 0.9 })
+);
+inletRing.position.set(-16, 6.4, 0);
+inletRing.rotation.y = Math.PI / 2;
+tunnelGroup.add(inletRing);
+// حلقهٔ خروجی
+const outletRing = inletRing.clone();
+outletRing.position.x = 34;
+tunnelGroup.add(outletRing);
+
+// پرتوهای نور سقفی تونل (نوارهای روشن واقعی)
+const stripMat = new THREE.MeshBasicMaterial({ color: 0xdfe8f2 });
+for (let i = 0; i < 5; i++) {
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(30, 0.06, 0.5), stripMat);
+  strip.position.set(2 + i * 6.5, 13.35, 0);
+  tunnelGroup.add(strip);
+}
+
+// پایهٔ استینگ (نگهدارندهٔ هواپیما در تونل) — ستون مرکزی زیر بدنه + بازو
+const sting = new THREE.Group();
+const stingMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.35, metalness: 0.85 });
+const post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 3.4, 20), stingMat);
+post.position.set(8.4, 1.7, 0);
+post.castShadow = true;
+sting.add(post);
+const arm = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.3, 0.5), stingMat);
+arm.position.set(8.4, 3.35, 0);
+arm.castShadow = true;
+sting.add(arm);
+const baseDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.7, 0.18, 28), stingMat);
+baseDisc.position.set(8.4, 0.09, 0);
+sting.add(baseDisc);
+tunnelGroup.add(sting);
+
+// ---------------------------------------------------------------------------
+// جریان هوا: خطوط جریان (streamlines) + ذرات دود که از دماغه به عقب می‌روند
+// ---------------------------------------------------------------------------
+const flowGroup = new THREE.Group();
+flowGroup.visible = false;
+scene.add(flowGroup);
+
+// خطوط جریان ساده: از جلو (x منفی) روی بال/کانارد/بدنه عبور می‌کنند
+const flowLines = [];
+const flowMat = new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.5 });
+function addStreamline(y0, z0, lift) {
+  const pts = [];
+  for (let x = -14; x <= 26; x += 1.0) {
+    let zz = z0;
+    // انحراف رو به بالا روی بال (گردش) و واماندگی ملایم پشت بدنه
+    const wingX = 12.0, canX = 2.2;
+    zz += lift * Math.exp(-Math.pow((x - wingX) / 3.2, 2));
+    zz += lift * 0.55 * Math.exp(-Math.pow((x - canX) / 1.6, 2));
+    if (x > 17) zz -= (x - 17) * 0.03; // downwash
+    pts.push(new THREE.Vector3(x, zz, y0));
+  }
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  const line = new THREE.Line(geo, flowMat);
+  flowGroup.add(line);
+  flowLines.push(line);
+}
+for (const [y0, z0, lift] of [
+  [-10, 6.6, 0.5], [-6, 6.4, 0.7], [-3, 6.2, 0.9], [3, 6.2, 0.9], [6, 6.4, 0.7], [10, 6.6, 0.5],
+  [-8, 4.4, 0.6], [-4, 4.2, 0.8], [0, 4.6, 0.6], [4, 4.2, 0.8], [8, 4.4, 0.6],
+  [-5, 2.6, 0.3], [5, 2.6, 0.3],
+]) addStreamline(y0, z0, lift);
+
+// ذرات دود (Points) که در جهت +X حرکت می‌کنند و اطراف هواپیما منحرف می‌شوند
+const N_SMOKE = 900;
+const smokePos = new Float32Array(N_SMOKE * 3);
+const smokeSeed = [];
+for (let i = 0; i < N_SMOKE; i++) {
+  smokeSeed.push({
+    y: (Math.random() - 0.5) * 26,
+    z: 0.6 + Math.random() * 11,
+    x: -14 + Math.random() * 40,
+    s: 0.7 + Math.random() * 0.6,
+  });
+}
+const smokeGeo = new THREE.BufferGeometry();
+smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePos, 3));
+const smokeMat = new THREE.PointsMaterial({
+  color: 0xbae6fd, size: 0.14, transparent: true, opacity: 0.75,
+  depthWrite: false, blending: THREE.AdditiveBlending,
+});
+const smoke = new THREE.Points(smokeGeo, smokeMat);
+flowGroup.add(smoke);
+
+function updateSmoke(dt) {
+  for (let i = 0; i < N_SMOKE; i++) {
+    const p = smokeSeed[i];
+    p.x += dt * 9.0 * p.s;
+    if (p.x > 26) { p.x = -14; p.y = (Math.random() - 0.5) * 26; p.z = 0.6 + Math.random() * 11; }
+    let zz = p.z;
+    // اطراف بدنه/بال: ذرات نزدیک مسیر هواپیما به بالا/بیرون رانده می‌شوند
+    const nearBody = Math.abs(p.y) < 13 && p.x > 0 && p.x < 17 && zz > 1.2 && zz < 8.5;
+    if (nearBody) {
+      const d = Math.hypot(p.y * 0.4, zz - 4.2);
+      zz += Math.max(0, (2.6 - d)) * 0.55 * Math.exp(-Math.pow((p.x - 11) / 4, 2));
+    }
+    smokePos[i * 3] = p.x; smokePos[i * 3 + 1] = zz; smokePos[i * 3 + 2] = p.y;
+  }
+  smokeGeo.getAttribute('position').needsUpdate = true;
+}
 
 // ---------------------------------------------------------------------------
 // Material Library (Studio PBR / CAD Matte / X-Ray)
@@ -716,6 +861,19 @@ function applyMode(mode) {
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => applyMode(b.dataset.mode)));
 document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => goCamera(b.dataset.cam)));
 
+// تونل باد و جریان هوا
+let tunnelOn = true, flowOn = false;
+document.getElementById('btnTunnel').addEventListener('click', (e) => {
+  tunnelOn = !tunnelOn;
+  tunnelGroup.visible = tunnelOn;
+  e.target.classList.toggle('active', tunnelOn);
+});
+document.getElementById('btnFlow').addEventListener('click', (e) => {
+  flowOn = !flowOn;
+  flowGroup.visible = flowOn;
+  e.target.classList.toggle('active', flowOn);
+});
+
 document.getElementById('btnWire').addEventListener('click', (e) => {
   wireframeOn = !wireframeOn;
   e.target.classList.toggle('active', wireframeOn);
@@ -986,6 +1144,36 @@ document.getElementById('specGrid').innerHTML = specs
   .map(([k, v]) => `<div class="spec-item"><div class="spec-k">${k}</div><div class="spec-v">${v}</div></div>`)
   .join('');
 
+// جزئیات تکمیلی از فایل‌های جدید پروژه (اینرسی، ملخ BEMT، کالیبراسیون، باد عرضی)
+const ex = DATA.meta.extra || {};
+const exItems = [];
+if (ex.inertia && ex.inertia.Iyy) {
+  const I = ex.inertia;
+  exItems.push(['Iyy پیچ (نامی Foiley)', `${I.Iyy.foiley_nominal.toFixed(0)} kg·m²`]);
+  exItems.push(['باند Iyy (مونت‌کارلو p5–p95)', `${I.Iyy.mc_p5.toFixed(0)}–${I.Iyy.mc_p95.toFixed(0)}`]);
+  exItems.push(['Izz یاو', `${I.Izz.foiley_nominal.toFixed(0)} kg·m²`]);
+  exItems.push(['Ixx رول', `${I.Ixx.foiley_nominal.toFixed(0)} kg·m²`]);
+}
+if (ex.prop && ex.prop.eta_climb != null) {
+  exItems.push(['η ملخ در کلایم (BEMT)', `${ex.prop.eta_climb.toFixed(2)}`]);
+  exItems.push(['η ملخ در کروز (BEMT)', `${ex.prop.eta_cruise.toFixed(2)}`]);
+}
+if (ex.cg3 && ex.cg3.err_pct != null) {
+  exItems.push(['خطای نشاندهنده سرعت', `${ex.cg3.err_pct.toFixed(1)}%`]);
+}
+if (ex.crosswind && ex.crosswind.placard_takeoff_kt != null) {
+  exItems.push(['باد عرضی برخاست/فرود', `${ex.crosswind.placard_takeoff_kt} / ${ex.crosswind.placard_landing_kt} kt`]);
+  exItems.push(['باد عرضی نمایشی', `${ex.crosswind.demonstrated_takeoff_component_kt} / ${ex.crosswind.demonstrated_landing_component_kt} kt`]);
+}
+if (ex.mass_kg_p5_p95 && ex.mass_kg_p5_p95.length === 2) {
+  exItems.push(['جرم کل (باند ۹۰٪)', `${ex.mass_kg_p5_p95[0].toFixed(0)}–${ex.mass_kg_p5_p95[1].toFixed(0)} kg`]);
+}
+document.getElementById('extraGrid').innerHTML = exItems
+  .map(([k, v]) => `<div class="spec-item"><div class="spec-k">${k}</div><div class="spec-v">${v}</div></div>`)
+  .join('');
+document.getElementById('extraNote').textContent =
+  'منبع: phase_completion/remaining_phases_summary.json — اینرسی از مونت‌کارلو روی جرم‌های پروژه (Swing Test واقعی هنوز دروازه است)، η ملخ از BEMT روی تیغهٔ QMIL فوایل، باد عرضی و خطای سرعت از دفترچهٔ مالک N83MZ؛ گیت‌های باز (OpenVSP/RANS/FEA) صریحاً در خلاصه ثبت شده‌اند.';
+
 // ---------------------------------------------------------------------------
 // Animation Loop & Resize
 // ---------------------------------------------------------------------------
@@ -1016,6 +1204,8 @@ function animate() {
       item.pivot.quaternion.setFromAxisAngle(item.axis, propAngle);
     }
   }
+
+  if (flowOn) updateSmoke(dt);
 
   controls.update();
   renderer.render(scene, camera);

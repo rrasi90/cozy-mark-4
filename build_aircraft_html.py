@@ -826,6 +826,41 @@ def build_aircraft_data():
             ],
         }
     meta["vspaero"] = vspaero_meta
+
+    # ------------------------------------------------------------------
+    # 11. جزئیات تکمیلی از فایل‌های جدید (اینرسی مونت‌کارلو، ملخ BEMT، باد عرضی، کالیبراسیون)
+    # ------------------------------------------------------------------
+    extra = {}
+    rem_path = HERE / "phase_completion" / "remaining_phases_summary.json"
+    if rem_path.is_file():
+        try:
+            rem = json.loads(rem_path.read_text(encoding="utf-8"))
+            c2 = rem.get("C2_inertia_monte_carlo", {})
+            c3 = rem.get("C3_airspeed_calibration", {})
+            p1 = rem.get("P1_propeller_BEMT_QMIL", {})
+            extra["inertia"] = c2.get("inertia", {})
+            extra["mass_kg_p5_p95"] = c2.get("mass_kg_p5_p95", [])
+            extra["cg3"] = {
+                "err_pct": c3.get("indicated_error_pct"),
+                "ratio_true": c3.get("ratio_true"),
+                "note": c3.get("band_kt", ""),
+            }
+            extra["prop"] = {
+                "eta_climb": (p1.get("checks") or {}).get("eta_climb_95kt_SL"),
+                "eta_cruise": (p1.get("checks") or {}).get("eta_cruise_191kt_eq"),
+                "method": p1.get("method", ""),
+            }
+            extra["crosswind"] = rem.get("H5_crosswind", {})
+        except Exception:
+            pass
+    # نتایج فازهای قبلی (P3/P4 با نقشه BSFC)
+    p34_path = HERE / "flight_test_db" / "p3_p4_summary.json"
+    if p34_path.is_file():
+        try:
+            extra["perf_legacy"] = json.loads(p34_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    meta["extra"] = extra
     return {"meshes": meshes, "meta": meta}
 
 
