@@ -53,6 +53,8 @@ def main():
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for fn in filenames:
             p = Path(dirpath) / fn
+            if p.resolve() in (OUT.resolve(), INDEX_OUT.resolve()):
+                continue
             files.append(p)
     files.sort(key=lambda p: str(p.relative_to(ROOT)).lower())
 
@@ -143,6 +145,9 @@ def main():
     total_chars = sum(len(t) for _, _, t, _ in all_docs)
 
     # ---------- نوشتن فایل واحد ----------
+    # خودِ فایل خروجی و فایل فهرست را هرگز اسکن نکن (جلوگیری از تکثیر)
+    OUT.write_text("", encoding="utf-8")
+    INDEX_OUT.write_text("", encoding="utf-8")
     with OUT.open('w', encoding='utf-8') as f:
         f.write('# COZY Mark IV — همه متون پروژه در یک فایل (برای خواندن سریع هوش مصنوعی)\n\n')
         f.write('> این فایل با اسکریپت `build_ai_singlefile.py` از همه فایل‌های متنی، PDF و HTML پروژه ساخته شده است. '

@@ -1,0 +1,217 @@
+{
+ "date": "2026-12-20",
+ "C2_inertia_monte_carlo": {
+  "method": "4000ومونت‌کارلو: جرم‌های نقطه‌ای build_cozy_mk4.py با ±10٪ یکنواخت، موقعیت ±3cm؛ جرم بقیه یکپارچه در CG مدل؛ نرمال‌سازی به I مبنای Foiley (.mass). Swing Test واقعی هنوز دروازهٔ فاز ۱ است (سخت‌افزار).",
+  "n_trials": 4000,
+  "named_point_masses": 7,
+  "mass_kg_p5_p95": [
+   957.5,
+   1019.9
+  ],
+  "cgx_m_p5_p95": [
+   2.4412,
+   2.5024
+  ],
+  "inertia": {
+   "Ixx": {
+    "foiley_nominal": 407.34,
+    "mc_median": 401.44,
+    "mc_p5": 224.4,
+    "mc_p95": 609.82,
+    "rel_band_pct": 48.0
+   },
+   "Iyy": {
+    "foiley_nominal": 1002.28,
+    "mc_median": 1002.22,
+    "mc_p5": 951.04,
+    "mc_p95": 1055.29,
+    "rel_band_pct": 5.2
+   },
+   "Izz": {
+    "foiley_nominal": 1325.98,
+    "mc_median": 1325.83,
+    "mc_p5": 1258.11,
+    "mc_p95": 1396.81,
+    "rel_band_pct": 5.2
+   },
+   "Ixz": {
+    "foiley_nominal": 49.21,
+    "mc_median": 49.02,
+    "mc_p5": 31.97,
+    "mc_p95": 67.0,
+    "rel_band_pct": 35.7
+   }
+  }
+ },
+ "C3_airspeed_calibration": {
+  "single_point_POH_Rev07": "8500ft, 2600rpm: 144 KIAS = 167.5 KTAS (LOP)",
+  "sigma_8500ft": 0.7739,
+  "ratio_TAS_KIAS_ISA": 1.1367,
+  "ratio_true": 1.1632,
+  "indicated_error_pct": -2.28,
+  "band_kt": "±2 kt (هدف پلن) — فقط یک نقطه! کالیبراسیون چندسرعته GPS هنوز لازم است؛ تعمیم خطا به همهٔ سرعت‌ها فرض است و صریحاً برچسب محدود دارد."
+ },
+ "P1_propeller_BEMT_QMIL": {
+  "design_point": "Foiley QMIL: 3-blade, R=0.8636m, V=98 m/s, 2600rpm, T=1100N هدف؛ eta طراحی Foiley=0.934",
+  "method": "هندسهٔ تیغه (24 ایستگاه chord/beta) قفل؛ BEMT با Cl/Cd از پولار E1230 روی شبکهٔ V×RPM×h + مقیاس چگالی. جانشین: پروفایل تیغه Catto با CAUI/Eppler واقعی خوانده نشده؛ eta گزارش‌شده باند ±0.06 دارد.",
+  "checks": {
+   "eta_climb_95kt_SL": 0.787,
+   "eta_cruise_191kt_eq": 0.9
+  }
+ },
+ "P3_climb": [
+  {
+   "weight": "gross",
+   "altitude_ft": 0,
+   "Vy_kt": 116,
+   "ROC_fpm": 1614,
+   "ROC_95kt": 1547,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 4000,
+   "Vy_kt": 116,
+   "ROC_fpm": 1324,
+   "ROC_95kt": 1248,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 8000,
+   "Vy_kt": 116,
+   "ROC_fpm": 1052,
+   "ROC_95kt": 966,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 12000,
+   "Vy_kt": 116,
+   "ROC_fpm": 795,
+   "ROC_95kt": 696,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 16000,
+   "Vy_kt": 116,
+   "ROC_fpm": 548,
+   "ROC_95kt": 435,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 20000,
+   "Vy_kt": 116,
+   "ROC_fpm": 309,
+   "ROC_95kt": 178,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "gross_service_ceiling",
+   "altitude_ft": 24000,
+   "Vy_kt": "",
+   "ROC_fpm": 100,
+   "ROC_95kt": "",
+   "eta_at_Vy": ""
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 0,
+   "Vy_kt": 116,
+   "ROC_fpm": 2370,
+   "ROC_95kt": 2325,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 4000,
+   "Vy_kt": 116,
+   "ROC_fpm": 2007,
+   "ROC_95kt": 1957,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 8000,
+   "Vy_kt": 116,
+   "ROC_fpm": 1673,
+   "ROC_95kt": 1616,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 12000,
+   "Vy_kt": 116,
+   "ROC_fpm": 1363,
+   "ROC_95kt": 1297,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 16000,
+   "Vy_kt": 116,
+   "ROC_fpm": 1075,
+   "ROC_95kt": 997,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 20000,
+   "Vy_kt": 116,
+   "ROC_fpm": 803,
+   "ROC_95kt": 712,
+   "eta_at_Vy": 0.871
+  },
+  {
+   "weight": "solo_mid_service_ceiling",
+   "altitude_ft": 26000,
+   "Vy_kt": "",
+   "ROC_fpm": 100,
+   "ROC_95kt": "",
+   "eta_at_Vy": ""
+  }
+ ],
+ "P4_range_BSFCmap": {
+  "cruise75pct_191kt_8000ft": {
+   "shaft_hp": 151.8,
+   "eta": 0.9,
+   "bsfc": 0.546,
+   "ff_gph": 13.81,
+   "range_no_reserve_nm": 719,
+   "range_with_reserve_nm": 614
+  },
+  "economy_148kt_12000ft": {
+   "shaft_hp": 79.1,
+   "eta": 0.9,
+   "bsfc": 0.458,
+   "ff_gph": 6.04,
+   "range_no_reserve_nm": 1274,
+   "range_with_reserve_nm": 1193
+  },
+  "manual_N83MZ_166kt_8500ft_LOP": {
+   "shaft_hp": 100.7,
+   "eta": 0.9,
+   "bsfc": 0.481,
+   "ff_gph": 8.07,
+   "range_no_reserve_nm": 1044,
+   "range_with_reserve_nm": 955
+  }
+ },
+ "H5_crosswind": {
+  "placard_takeoff_kt": 15,
+  "placard_landing_kt": 20,
+  "demonstrated_takeoff_component_kt": 18,
+  "demonstrated_landing_component_kt": 28,
+  "gusty_winds_demonstrated_kt": 45,
+  "taxi_crosswind_comfortable_kt_Rev07": 40,
+  "source": "N83MZ Owners Manual Rev07 (و Rev05 p37/p27): پلاکاردها + رفتار نمایشی؛ دادهٔ مدل قبلی (نامشخص) با این مقادیر واقعی جایگزین شد"
+ },
+ "open_gates_not_faked": {
+  "C4_VSPAERO": "OpenVSP 3.51.2 روی این ماشین نیست (C:\\OpenVSP-3.51.2-win64 یافت نشد) — پس از نصب، اسکریپت تک‌فرمان اجرا شود.",
+  "D5_RANS": "اثبات CFD جدایش هنوز لازم است؛ شاخص VLM قبلی اثبات نیست.",
+  "S3_S4_S6_FEA": "باینری FieldCraft روی این ماشین نیست؛ تحلیل قبلی مقدماتی می‌ماند.",
+  "T1_T2_T4_GVT": "فیزیکی — قابل اجرا اینجا نیستند."
+ }
+}

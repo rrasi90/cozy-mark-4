@@ -1,0 +1,5 @@
+quantity,unit,value,source,uncertainty_band
+"Ixx/Iyy/Izz/Ixz","kg·m²","Foiley .mass + MC باند (p5–p95)","سازنده مدل + CMA؟ — swing test نیست","monte carlo ±10%"
+"KIAS→KTAS خطای نشاندهنده","%","-2.3% در 144 KIAS@8500ft","دفترچه N83MZ Rev07 ص11","±2 kt (تک‌نقطه)"
+"η ملخ در کلایم/کروز","—","0.79 / 0.90","Foiley QMIL+BEMT (این اجرا)","±0.06"
+"باد عرضی برخاست/فرود","kt","15 / 20 (پلاکارد)","دفترچه Rev07/Rev05","مقدار پلاکارد"

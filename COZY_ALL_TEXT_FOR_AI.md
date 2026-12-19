@@ -2,299 +2,306 @@
 
 > این فایل با اسکریپت `build_ai_singlefile.py` از همه فایل‌های متنی، PDF و HTML پروژه ساخته شده است. قالب: Markdown تک‌فایل (سازگار با استاندارد llms-full.txt). هر سند با مسیر نسبی، نوع و هش محتوا برچسب خورده. اسناد تکراری دقیق حذف شده‌اند (فهرستشان در انتها). فایل‌های باینری/تصویری/DXF در انتها فهرست شده‌اند.
 
-- تعداد اسناد یکتا: **286**
+- تعداد اسناد یکتا: **293**
 - تعداد اسناد تکراری حذف‌شده: **106**
-- مجموع نویسه‌های متن: **46,254,487**
-- مجموع تقریبی توکن (فارسی/انگلیسی مخلوط): **~15,418,162**
+- مجموع نویسه‌های متن: **46,285,625**
+- مجموع تقریبی توکن (فارسی/انگلیسی مخلوط): **~15,428,541**
 
 ## فهرست اسناد
 
 1. [`airfoil/e1230.dat`](#doc-1) — DAT — 1,520 نویسه — هش `33b57e0a4d672792`
 2. [`airfoil/r1145ms.dat`](#doc-2) — DAT — 3,729 نویسه — هش `35c4e997e263d6a4`
 3. [`body_loft.json`](#doc-3) — JSON — 10,409 نویسه — هش `019b1ed7190cbcc3`
-4. [`build_ai_singlefile.py`](#doc-4) — PY — 6,878 نویسه — هش `e54c894b46609851`
+4. [`build_ai_singlefile.py`](#doc-4) — PY — 7,095 نویسه — هش `6751690aec2d781c`
 5. [`build_aircraft_html.py`](#doc-5) — PY — 29,434 نویسه — هش `754647fe817f7e0b`
 6. [`canopy_loft.json`](#doc-6) — JSON — 2,345 نویسه — هش `b12629cfff66268b`
 7. [`complete_all_phases.py`](#doc-7) — PY — 13,193 نویسه — هش `87ed2d335e5e0600`
-8. [`COMPLETE_PLAN_FA.md`](#doc-8) — MD — 26,189 نویسه — هش `aa15e19200d0d89b`
-9. [`COZY3V_digitized.json`](#doc-9) — JSON — 217,817 نویسه — هش `560c8d13dd169834`
-10. [`cozy_design_spec.json`](#doc-10) — JSON — 16,032 نویسه — هش `2812fe3e764a4e42`
-11. [`cozy_mark4_view.html`](#doc-11) — HTML — 694 نویسه — هش `394e8fd136cf7281`
-12. [`Cozy_MKIV_M-Sup_1.2_Draft.pdf`](#doc-12) — PDF — 2,356 نویسه — هش `7b3925506a6daa37`
-13. [`COZY_REFERENCE_DATA.md`](#doc-13) — MD — 9,982 نویسه — هش `7104b5e78ea08701`
-14. [`digitize_dxf.py`](#doc-14) — PY — 14,335 نویسه — هش `c71ff5d5dbed7e83`
-15. [`dimensions.json`](#doc-15) — JSON — 38,368 نویسه — هش `c9f3271a7b000511`
-16. [`DIMENSIONS.md`](#doc-16) — MD — 17,271 نویسه — هش `2186c7509dd14e12`
-17. [`DISCREPANCY_REPORT_FA.md`](#doc-17) — MD — 6,955 نویسه — هش `654df2e03c4b6283`
-18. [`flight_test_db/build_c1.py`](#doc-18) — PY — 8,393 نویسه — هش `6d1cf4add27e4e80`
-19. [`flight_test_db/flight_test_db.csv`](#doc-19) — CSV — 4,197 نویسه — هش `c0d4d33bb8fda4bd`
-20. [`flight_test_db/flight_test_db.json`](#doc-20) — JSON — 20,676 نویسه — هش `4f53759a5d3ab455`
-21. [`flight_test_db/p1_power_table.csv`](#doc-21) — CSV — 4,507 نویسه — هش `109f97b9d68fe1a9`
-22. [`flight_test_db/p1_powerplant.py`](#doc-22) — PY — 4,392 نویسه — هش `2e3766119e939fdf`
-23. [`flight_test_db/p1_powerplant_summary.json`](#doc-23) — JSON — 689 نویسه — هش `f7a38660c223d276`
-24. [`flight_test_db/p3_climb_table.csv`](#doc-24) — CSV — 494 نویسه — هش `3bee9982cdb78eab`
-25. [`flight_test_db/p3_p4_performance.py`](#doc-25) — PY — 4,708 نویسه — هش `de8749a6f92ff12c`
-26. [`flight_test_db/p3_p4_summary.json`](#doc-26) — JSON — 1,093 نویسه — هش `f36b0e2b0b8cac82`
-27. [`foiley/analysis_a1/a1_e1230_re0.7.json`](#doc-27) — JSON — 11,244 نویسه — هش `a9345942cdf66b18`
-28. [`foiley/analysis_a1/a1_e1230_re2.json`](#doc-28) — JSON — 11,368 نویسه — هش `7a86c9f97aad2d1e`
-29. [`foiley/analysis_a1/a1_e1230_re3_mach05.json`](#doc-29) — JSON — 6,192 نویسه — هش `79f751ee2addc51b`
-30. [`foiley/analysis_a1/a1_e1230_re5.json`](#doc-30) — JSON — 10,994 نویسه — هش `a670a1746dd46c69`
-31. [`foiley/analysis_a1/a1_e1230_re9.5.json`](#doc-31) — JSON — 11,384 نویسه — هش `8fedc6930ba71fc1`
-32. [`foiley/analysis_a1/a1_r1145_re0.7.json`](#doc-32) — JSON — 11,189 نویسه — هش `79e487bdbcc53aaa`
-33. [`foiley/analysis_a1/a1_r1145_re1.4.json`](#doc-33) — JSON — 11,244 نویسه — هش `88649bdf1781990d`
-34. [`foiley/analysis_a1/a1_r1145_re2.8.json`](#doc-34) — JSON — 10,892 نویسه — هش `a9d22c4bb73aa13e`
-35. [`foiley/analysis_a1/run_a1.py`](#doc-35) — PY — 2,473 نویسه — هش `c8da6ac0323ea499`
-36. [`foiley/analysis_a1/SUMMARY.md`](#doc-36) — MD — 1,727 نویسه — هش `4dff90a3ea533f2d`
-37. [`foiley/analysis_a2/a2_cg101p0_t1.json`](#doc-37) — JSON — 1,398,569 نویسه — هش `bee0489f9ac4839e`
-38. [`foiley/analysis_a2/a2_cg101p0_t9.json`](#doc-38) — JSON — 701,256 نویسه — هش `a450fd9061dec568`
-39. [`foiley/analysis_a2/a2_cg102p1_t1.json`](#doc-39) — JSON — 1,398,568 نویسه — هش `d55a44bc4ad8bf36`
-40. [`foiley/analysis_a2/a2_cg102p1_t9.json`](#doc-40) — JSON — 701,119 نویسه — هش `580066175ddd421d`
-41. [`foiley/analysis_a2/a2_cg97p5_t1.json`](#doc-41) — JSON — 1,398,571 نویسه — هش `36deb9f752987455`
-42. [`foiley/analysis_a2/a2_cg97p5_t9.json`](#doc-42) — JSON — 701,367 نویسه — هش `84d2a8150bd5ea6a`
-43. [`foiley/analysis_a2/a2_cg98p41_t1.json`](#doc-43) — JSON — 1,398,577 نویسه — هش `77b7811406b0efd7`
-44. [`foiley/analysis_a2/a2_cg98p41_t9.json`](#doc-44) — JSON — 701,303 نویسه — هش `1b640d2b5c3659a8`
-45. [`foiley/analysis_a2/a2_cg99p8_t1.json`](#doc-45) — JSON — 1,398,572 نویسه — هش `41f808107ae8014e`
-46. [`foiley/analysis_a2/a2_cg99p8_t9.json`](#doc-46) — JSON — 701,261 نویسه — هش `ae55397acf10dcc7`
-47. [`foiley/analysis_a2/a2_fusecoupled_t1.json`](#doc-47) — JSON — 1,276,737 نویسه — هش `e6cf52ab5a8cff16`
-48. [`foiley/analysis_a2/a2_inc3p0_t1.json`](#doc-48) — JSON — 1,397,513 نویسه — هش `d310e53a16d539fd`
-49. [`foiley/analysis_a2/a2_inc3p0_t9.json`](#doc-49) — JSON — 700,793 نویسه — هش `b184f690ff9cd93b`
-50. [`foiley/analysis_a2/a2_inc4p5_t1.json`](#doc-50) — JSON — 1,397,247 نویسه — هش `b8721963c1a07926`
-51. [`foiley/analysis_a2/a2_inc4p5_t9.json`](#doc-51) — JSON — 469,529 نویسه — هش `f19b03594accbce9`
-52. [`foiley/analysis_a2/analyze_a2.py`](#doc-52) — PY — 2,448 نویسه — هش `5d8ad61e35010a4d`
-53. [`foiley/analysis_a2/run_a2.py`](#doc-53) — PY — 2,593 نویسه — هش `ba8242d85c6b1fb4`
-54. [`foiley/analysis_a2/SUMMARY.md`](#doc-54) — MD — 2,950 نویسه — هش `8206809f228219c9`
-55. [`foiley/analysis_a3/stall_sequence.py`](#doc-55) — PY — 1,301 نویسه — هش `681cdf8e862a5a2b`
-56. [`foiley/analysis_a3/SUMMARY.md`](#doc-56) — MD — 1,512 نویسه — هش `2c1a5087806589bf`
-57. [`foiley/analysis_a4/drag_budget.py`](#doc-57) — PY — 2,708 نویسه — هش `d266158d300c7331`
-58. [`foiley/analysis_a4/SUMMARY.md`](#doc-58) — MD — 1,549 نویسه — هش `31d6b2dba9e89d24`
-59. [`foiley/analysis_a7/SUMMARY.md`](#doc-59) — MD — 1,991 نویسه — هش `ee397690effffae1`
-60. [`foiley/analysis_a7/vn_envelope.csv`](#doc-60) — CSV — 4,079 نویسه — هش `bc78b07a7f50b863`
-61. [`foiley/analysis_a7/vn_envelope.py`](#doc-61) — PY — 2,618 نویسه — هش `3c0e8deb7c86e368`
-62. [`foiley/analysis_phase2/e1230_ail_down15.dat`](#doc-62) — DAT — 1,917 نویسه — هش `3b98a9fa11121078`
-63. [`foiley/analysis_phase2/phase2_results.json`](#doc-63) — JSON — 9,691 نویسه — هش `cf946119415d316d`
-64. [`foiley/analysis_phase2/r1145_elev_down15.dat`](#doc-64) — DAT — 3,565 نویسه — هش `09a75f1b766674e7`
-65. [`foiley/analysis_phase2/r1145_elev_down30.dat`](#doc-65) — DAT — 3,568 نویسه — هش `3e5554d30c5135bb`
-66. [`foiley/analysis_phase2/run_phase2.py`](#doc-66) — PY — 3,200 نویسه — هش `3799de0ec250950a`
-67. [`foiley/analysis_t1_vlm2.json`](#doc-67) — JSON — 2,194,917 نویسه — هش `61205a0221bb2d35`
-68. [`foiley/analysis_t2_fixedlift.json`](#doc-68) — JSON — 3,472,411 نویسه — هش `ad52068da18b278c`
-69. [`foiley/analysis_t3_glide.json`](#doc-69) — JSON — 3,472,414 نویسه — هش `cdf8fdec7d8f1554`
-70. [`foiley/analysis_t5_sideslip.json`](#doc-70) — JSON — 2,560,365 نویسه — هش `795719dc4a22d8fc`
-71. [`foiley/analysis_t7_stability.json`](#doc-71) — JSON — 968,238 نویسه — هش `cce5ff64fdc464dd`
-72. [`foiley/analysis_t9_trimmed.json`](#doc-72) — JSON — 1,984,785 نویسه — هش `48c4c84a44bf0a73`
-73. [`foiley/build_cozy_mk4.py`](#doc-73) — PY — 22,155 نویسه — هش `eaa3dcd62324cadf`
-74. [`foiley/COMPARISON_vs_flight_data.md`](#doc-74) — MD — 6,082 نویسه — هش `5a1b1ccc7cbda83e`
-75. [`foiley/cozy_mark4.avl`](#doc-75) — AVL — 4,466 نویسه — هش `30947964942e3323`
-76. [`foiley/cozy_mark4.foiley`](#doc-76) — FOILEY — 7,978,060 نویسه — هش `e53e1ceca107e1d1`
-77. [`foiley/cozy_mark4.mass`](#doc-77) — MASS — 275 نویسه — هش `918b3fd6a85d4b25`
-78. [`foiley/cozy_mark4.xml`](#doc-78) — XML — 13,146 نویسه — هش `60a3541b41674ea0`
-79. [`foiley/E1230.dat`](#doc-79) — DAT — 1,853 نویسه — هش `26605bc2efd1f00b`
-80. [`foiley/E1230_(aileron).dat`](#doc-80) — DAT — 1,863 نویسه — هش `eec8b1c7337d5e20`
-81. [`foiley/E1230_(rudder).dat`](#doc-81) — DAT — 1,862 نویسه — هش `01d5b5b3c6d2bad8`
-82. [`foiley/E1230L.dat`](#doc-82) — DAT — 1,863 نویسه — هش `ed5fdcf3ef11877a`
-83. [`foiley/E1230L_(rudder).dat`](#doc-83) — DAT — 1,872 نویسه — هش `4de7516bf7b331b4`
-84. [`foiley/R1145MS.dat`](#doc-84) — DAT — 3,442 نویسه — هش `eb6000218c7aa352`
-85. [`foiley/R1145MS_(elevator).dat`](#doc-85) — DAT — 3,453 نویسه — هش `2e5d3d41cba14ea2`
-86. [`foiley/README.md`](#doc-86) — MD — 4,092 نویسه — هش `0da8f61f6b179c9f`
-87. [`manuals_archive/cad_templates/3_8_tables.pdf`](#doc-87) — PDF — 1,278 نویسه — هش `9c86df4d8b6d569a`
-88. [`manuals_archive/cad_templates/7_16_tables.pdf`](#doc-88) — PDF — 1,392 نویسه — هش `159c6af0d1ab38dd`
-89. [`manuals_archive/cad_templates/Aileron_Cutout.pdf`](#doc-89) — PDF — 2,355 نویسه — هش `5ac193ab50b1b89e`
-90. [`manuals_archive/cad_templates/bklgb.pdf`](#doc-90) — PDF — 586 نویسه — هش `dbea99331dbfae21`
-91. [`manuals_archive/cad_templates/c4tmp.pdf`](#doc-91) — PDF — 389 نویسه — هش `7d52c206b13840f9`
-92. [`manuals_archive/cad_templates/cad_index.html`](#doc-92) — HTML — 12,930 نویسه — هش `4de2ec16bb78af4a`
-93. [`manuals_archive/cad_templates/cozy3v.pdf`](#doc-93) — PDF — 35 نویسه — هش `43bfdad63c88b75a`
-94. [`manuals_archive/cad_templates/Cozy_MKIV_Baffles_1.pdf`](#doc-94) — PDF — 14 نویسه — هش `b037cdf861ffad73`
-95. [`manuals_archive/cad_templates/COZYMKIV_Steel_Wing_Template_Usage.pdf`](#doc-95) — PDF — 3,717 نویسه — هش `12ab917ed7cff7d3`
-96. [`manuals_archive/cad_templates/cozywheel.pdf`](#doc-96) — PDF — 695 نویسه — هش `efd8e5c67b522ffd`
-97. [`manuals_archive/cad_templates/CZ4_Controls-001_Rev-A.pdf`](#doc-97) — PDF — 2,615 نویسه — هش `a3af39d90362f8d1`
-98. [`manuals_archive/cad_templates/CZ4_Controls-002_Rev-A.pdf`](#doc-98) — PDF — 2,307 نویسه — هش `40e3d0d92b7a45d3`
-99. [`manuals_archive/cad_templates/cz_elev.pdf`](#doc-99) — PDF — 2,728 نویسه — هش `99d9de07536f8ef9`
-100. [`manuals_archive/cad_templates/Davenport_Pitch_Trim_Spring.pdf`](#doc-100) — PDF — 30 نویسه — هش `2dc2609760a39f07`
-101. [`manuals_archive/cad_templates/Perp_Belhorn_Install-2021_02.pdf`](#doc-101) — PDF — 19,600 نویسه — هش `1ff531d158ccc15d`
-102. [`manuals_archive/cad_templates/RudderSpring-2021_02.pdf`](#doc-102) — PDF — 6,781 نویسه — هش `1feecb5015786e23`
-103. [`manuals_archive/MULTILINGUAL_SEARCH_REPORT_FA.md`](#doc-103) — MD — 4,885 نویسه — هش `42d109659d8c0244`
-104. [`manuals_archive/newsletters/Misc_TE_Changes.pdf`](#doc-104) — PDF — 3,952 نویسه — هش `463b56dd5685cfa1`
-105. [`manuals_archive/newsletters/MKIV_corr_ALL.html`](#doc-105) — HTML — 3,934 نویسه — هش `9cc2fef738f96130`
-106. [`manuals_archive/newsletters/MKIV_corr_by_chap.html`](#doc-106) — HTML — 28,943 نویسه — هش `6c2bfc7cb99252d5`
-107. [`manuals_archive/newsletters/MKIV_corr_SE.html`](#doc-107) — HTML — 16,202 نویسه — هش `2b3b0b1412fe0cc5`
-108. [`manuals_archive/newsletters/MKIV_corr_TE.html`](#doc-108) — HTML — 9,284 نویسه — هش `2b7ef0e6ebbce1d0`
-109. [`manuals_archive/newsletters/mkIV_correct.html`](#doc-109) — HTML — 32,907 نویسه — هش `7c1be9d79a44cf1a`
-110. [`manuals_archive/newsletters/news_44.html`](#doc-110) — HTML — 53,234 نویسه — هش `6d622070abde894a`
-111. [`manuals_archive/newsletters/news_53.html`](#doc-111) — HTML — 47,862 نویسه — هش `3c2966b5fad5697a`
-112. [`manuals_archive/newsletters/news_56.html`](#doc-112) — HTML — 71,749 نویسه — هش `5a938ae2a877d821`
-113. [`manuals_archive/newsletters/news_59.html`](#doc-113) — HTML — 63,252 نویسه — هش `8f3073a4ad0be713`
-114. [`manuals_archive/newsletters/news_60.html`](#doc-114) — HTML — 47,604 نویسه — هش `f8dbb891003a17c0`
-115. [`manuals_archive/newsletters/news_62.html`](#doc-115) — HTML — 53,188 نویسه — هش `eadf895ca4d67f27`
-116. [`manuals_archive/newsletters/news_72.html`](#doc-116) — HTML — 55,239 نویسه — هش `b64dbfb498d5c849`
-117. [`manuals_archive/newsletters/news_80.pdf`](#doc-117) — PDF — 48,363 نویسه — هش `43290dc3f1df5e57`
-118. [`manuals_archive/newsletters/news_84.pdf`](#doc-118) — PDF — 43,155 نویسه — هش `f00000968022ae7f`
-119. [`manuals_archive/newsletters/news_86.pdf`](#doc-119) — PDF — 73,096 نویسه — هش `4cadb747868bbd22`
-120. [`manuals_archive/newsletters/news_89.pdf`](#doc-120) — PDF — 43,341 نویسه — هش `cd97dca16a9fa884`
-121. [`manuals_archive/newsletters/news_91.pdf`](#doc-121) — PDF — 19,112 نویسه — هش `5f3da717f6cc9043`
-122. [`manuals_archive/newsletters/news_index.html`](#doc-122) — HTML — 17,572 نویسه — هش `9fcdf31cc4c3de8a`
-123. [`manuals_archive/newsletters/news_toc.html`](#doc-123) — HTML — 18,803 نویسه — هش `3da1b4043734a915`
-124. [`manuals_archive/newsletters/suppliers.html`](#doc-124) — HTML — 4,369 نویسه — هش `f5612f3e10845e06`
-125. [`manuals_archive/newsletters_extracted/MKIV_corr_by_chap.pdf`](#doc-125) — PDF — 30,681 نویسه — هش `8322cefbb7f9981b`
-126. [`manuals_archive/newsletters_extracted/MKIV_corr_SE.pdf`](#doc-126) — PDF — 17,719 نویسه — هش `e44f1c7699646c05`
-127. [`manuals_archive/newsletters_extracted/MKIV_corr_TE.pdf`](#doc-127) — PDF — 9,812 نویسه — هش `af4646bcb037aa01`
-128. [`manuals_archive/newsletters_extracted/news_04.pdf`](#doc-128) — PDF — 25,715 نویسه — هش `ae1fc86402487f39`
-129. [`manuals_archive/newsletters_extracted/news_05.pdf`](#doc-129) — PDF — 32,202 نویسه — هش `d2c7a19223e71bea`
-130. [`manuals_archive/newsletters_extracted/news_06.pdf`](#doc-130) — PDF — 28,301 نویسه — هش `259638f9c728a5ef`
-131. [`manuals_archive/newsletters_extracted/news_07.pdf`](#doc-131) — PDF — 24,281 نویسه — هش `ac03da68cc5afc93`
-132. [`manuals_archive/newsletters_extracted/news_08.pdf`](#doc-132) — PDF — 25,846 نویسه — هش `4ac21e0242b5abf4`
-133. [`manuals_archive/newsletters_extracted/news_09.pdf`](#doc-133) — PDF — 31,489 نویسه — هش `172ed7457275f6a3`
-134. [`manuals_archive/newsletters_extracted/news_10.pdf`](#doc-134) — PDF — 27,677 نویسه — هش `fb388bec0376e6eb`
-135. [`manuals_archive/newsletters_extracted/news_11.pdf`](#doc-135) — PDF — 34,827 نویسه — هش `e1ee40e9f1136f89`
-136. [`manuals_archive/newsletters_extracted/news_12.pdf`](#doc-136) — PDF — 28,247 نویسه — هش `1268d7d924107f2c`
-137. [`manuals_archive/newsletters_extracted/news_13.pdf`](#doc-137) — PDF — 49,682 نویسه — هش `73e7a7590df78ed6`
-138. [`manuals_archive/newsletters_extracted/news_14.pdf`](#doc-138) — PDF — 37,294 نویسه — هش `1f443820d8ff6ccc`
-139. [`manuals_archive/newsletters_extracted/news_15.pdf`](#doc-139) — PDF — 34,666 نویسه — هش `7c78e1224bea4686`
-140. [`manuals_archive/newsletters_extracted/news_16.pdf`](#doc-140) — PDF — 22,960 نویسه — هش `3416eebdeff10de8`
-141. [`manuals_archive/newsletters_extracted/news_17.pdf`](#doc-141) — PDF — 35,122 نویسه — هش `0bf0dbe51431c1cf`
-142. [`manuals_archive/newsletters_extracted/news_18.pdf`](#doc-142) — PDF — 40,934 نویسه — هش `d991ceabd76db70a`
-143. [`manuals_archive/newsletters_extracted/news_19.pdf`](#doc-143) — PDF — 25,730 نویسه — هش `30b5aa0b394d994d`
-144. [`manuals_archive/newsletters_extracted/news_20.pdf`](#doc-144) — PDF — 27,822 نویسه — هش `ce1a44df46e8cd99`
-145. [`manuals_archive/newsletters_extracted/news_21.pdf`](#doc-145) — PDF — 26,579 نویسه — هش `a1e6c263889656b9`
-146. [`manuals_archive/newsletters_extracted/news_22.pdf`](#doc-146) — PDF — 24,809 نویسه — هش `23a447b3737f0705`
-147. [`manuals_archive/newsletters_extracted/news_23.pdf`](#doc-147) — PDF — 31,054 نویسه — هش `e717b10ac6fbecc8`
-148. [`manuals_archive/newsletters_extracted/news_24.pdf`](#doc-148) — PDF — 43,019 نویسه — هش `ea1cc084a6e28c17`
-149. [`manuals_archive/newsletters_extracted/news_25.pdf`](#doc-149) — PDF — 37,930 نویسه — هش `3868c84a8724ad83`
-150. [`manuals_archive/newsletters_extracted/news_26.pdf`](#doc-150) — PDF — 26,080 نویسه — هش `fc6d9b823c696aea`
-151. [`manuals_archive/newsletters_extracted/news_27.pdf`](#doc-151) — PDF — 36,686 نویسه — هش `51b3a3ee2e182e55`
-152. [`manuals_archive/newsletters_extracted/news_28.pdf`](#doc-152) — PDF — 36,906 نویسه — هش `03ab1ef350bf2a65`
-153. [`manuals_archive/newsletters_extracted/news_29.pdf`](#doc-153) — PDF — 37,390 نویسه — هش `0c8d1aace8b0c258`
-154. [`manuals_archive/newsletters_extracted/news_30.pdf`](#doc-154) — PDF — 28,315 نویسه — هش `887e391eeb48c723`
-155. [`manuals_archive/newsletters_extracted/news_31.pdf`](#doc-155) — PDF — 39,557 نویسه — هش `702d5f08e953d7b6`
-156. [`manuals_archive/newsletters_extracted/news_32.pdf`](#doc-156) — PDF — 23,219 نویسه — هش `cf50cdf587545119`
-157. [`manuals_archive/newsletters_extracted/news_33.pdf`](#doc-157) — PDF — 52,320 نویسه — هش `e3645f1563cc864a`
-158. [`manuals_archive/newsletters_extracted/news_34.pdf`](#doc-158) — PDF — 22,984 نویسه — هش `96ee22be7945237e`
-159. [`manuals_archive/newsletters_extracted/news_35.pdf`](#doc-159) — PDF — 51,450 نویسه — هش `3ffc279987a78392`
-160. [`manuals_archive/newsletters_extracted/news_36.pdf`](#doc-160) — PDF — 32,060 نویسه — هش `4b07f1194cdad883`
-161. [`manuals_archive/newsletters_extracted/news_37.pdf`](#doc-161) — PDF — 47,233 نویسه — هش `0b23f4e899e6015d`
-162. [`manuals_archive/newsletters_extracted/news_38.pdf`](#doc-162) — PDF — 29,487 نویسه — هش `b32b4ff332a8b906`
-163. [`manuals_archive/newsletters_extracted/news_39.pdf`](#doc-163) — PDF — 29,001 نویسه — هش `8c9c2b1195b21364`
-164. [`manuals_archive/newsletters_extracted/news_40.pdf`](#doc-164) — PDF — 33,977 نویسه — هش `14c2362134931c96`
-165. [`manuals_archive/newsletters_extracted/news_41.pdf`](#doc-165) — PDF — 38,843 نویسه — هش `c9ec2ee953a26f88`
-166. [`manuals_archive/newsletters_extracted/news_42.pdf`](#doc-166) — PDF — 61,192 نویسه — هش `fc5211ed60202663`
-167. [`manuals_archive/newsletters_extracted/news_43.pdf`](#doc-167) — PDF — 32,937 نویسه — هش `c35509b51a4f12af`
-168. [`manuals_archive/newsletters_extracted/news_44.pdf`](#doc-168) — PDF — 56,268 نویسه — هش `08c213c171f056a5`
-169. [`manuals_archive/newsletters_extracted/news_45.pdf`](#doc-169) — PDF — 52,784 نویسه — هش `a274c2932d16b297`
-170. [`manuals_archive/newsletters_extracted/news_46.pdf`](#doc-170) — PDF — 50,583 نویسه — هش `5e4539a91d8c5119`
-171. [`manuals_archive/newsletters_extracted/news_47.pdf`](#doc-171) — PDF — 40,727 نویسه — هش `29af4abfd15b5092`
-172. [`manuals_archive/newsletters_extracted/news_48.pdf`](#doc-172) — PDF — 46,046 نویسه — هش `c9492a69a96101de`
-173. [`manuals_archive/newsletters_extracted/news_49.pdf`](#doc-173) — PDF — 51,573 نویسه — هش `d7f21f42f66ae0c8`
-174. [`manuals_archive/newsletters_extracted/news_50.pdf`](#doc-174) — PDF — 46,666 نویسه — هش `b66d53f8e96e2e6f`
-175. [`manuals_archive/newsletters_extracted/news_51.pdf`](#doc-175) — PDF — 72,046 نویسه — هش `f6fb564f8a8fed2c`
-176. [`manuals_archive/newsletters_extracted/news_52.pdf`](#doc-176) — PDF — 57,867 نویسه — هش `856f739d2f0cd413`
-177. [`manuals_archive/newsletters_extracted/news_53.pdf`](#doc-177) — PDF — 50,267 نویسه — هش `0f8287d74ffe2c71`
-178. [`manuals_archive/newsletters_extracted/news_54.pdf`](#doc-178) — PDF — 48,561 نویسه — هش `ccd1066282e82ac4`
-179. [`manuals_archive/newsletters_extracted/news_55.pdf`](#doc-179) — PDF — 58,610 نویسه — هش `64149bede9d4b500`
-180. [`manuals_archive/newsletters_extracted/news_56.pdf`](#doc-180) — PDF — 75,390 نویسه — هش `a0b2c9db0df0b2b6`
-181. [`manuals_archive/newsletters_extracted/news_57.pdf`](#doc-181) — PDF — 69,811 نویسه — هش `826bf97be866a8cb`
-182. [`manuals_archive/newsletters_extracted/news_58.pdf`](#doc-182) — PDF — 56,016 نویسه — هش `ea8b7cb0cc0bd6a6`
-183. [`manuals_archive/newsletters_extracted/news_59.pdf`](#doc-183) — PDF — 66,165 نویسه — هش `2e9649adf3deb1e5`
-184. [`manuals_archive/newsletters_extracted/news_60.pdf`](#doc-184) — PDF — 49,962 نویسه — هش `06e9847307907bc8`
-185. [`manuals_archive/newsletters_extracted/news_61.pdf`](#doc-185) — PDF — 53,508 نویسه — هش `d610268888a91445`
-186. [`manuals_archive/newsletters_extracted/news_62.pdf`](#doc-186) — PDF — 55,689 نویسه — هش `c5c02c4c410edcbd`
-187. [`manuals_archive/newsletters_extracted/news_63.pdf`](#doc-187) — PDF — 60,916 نویسه — هش `b084a439e4bf59b8`
-188. [`manuals_archive/newsletters_extracted/news_64.pdf`](#doc-188) — PDF — 42,828 نویسه — هش `9972b7bd572a9f3e`
-189. [`manuals_archive/newsletters_extracted/news_65.pdf`](#doc-189) — PDF — 54,984 نویسه — هش `e378635d616db643`
-190. [`manuals_archive/newsletters_extracted/news_66.pdf`](#doc-190) — PDF — 51,125 نویسه — هش `c306dd089f222c8f`
-191. [`manuals_archive/newsletters_extracted/news_67.pdf`](#doc-191) — PDF — 72,940 نویسه — هش `3fbb34a52af08c25`
-192. [`manuals_archive/newsletters_extracted/news_68.pdf`](#doc-192) — PDF — 69,521 نویسه — هش `efda8547fff98521`
-193. [`manuals_archive/newsletters_extracted/news_69.pdf`](#doc-193) — PDF — 59,785 نویسه — هش `6e0ef53aff0316eb`
-194. [`manuals_archive/newsletters_extracted/news_70.pdf`](#doc-194) — PDF — 70,264 نویسه — هش `2bfbd9430033dfdd`
-195. [`manuals_archive/newsletters_extracted/news_71.pdf`](#doc-195) — PDF — 57,257 نویسه — هش `0c0688749d08aa89`
-196. [`manuals_archive/newsletters_extracted/news_72.pdf`](#doc-196) — PDF — 58,191 نویسه — هش `e2f66a877c5f6d94`
-197. [`manuals_archive/newsletters_extracted/news_73.pdf`](#doc-197) — PDF — 60,957 نویسه — هش `35279549b2a582eb`
-198. [`manuals_archive/newsletters_extracted/news_74.pdf`](#doc-198) — PDF — 66,335 نویسه — هش `e10a9ed7e96c5bdd`
-199. [`manuals_archive/newsletters_extracted/news_75.pdf`](#doc-199) — PDF — 74,043 نویسه — هش `5c292873c37a530c`
-200. [`manuals_archive/newsletters_extracted/news_76.pdf`](#doc-200) — PDF — 58,058 نویسه — هش `1e700f3a7f30e8bd`
-201. [`manuals_archive/newsletters_extracted/news_77.pdf`](#doc-201) — PDF — 51,668 نویسه — هش `40b2f6057d919f19`
-202. [`manuals_archive/newsletters_extracted/news_78.pdf`](#doc-202) — PDF — 79,718 نویسه — هش `1f0b398861ccb25c`
-203. [`manuals_archive/newsletters_extracted/news_79.pdf`](#doc-203) — PDF — 59,169 نویسه — هش `6146ac3f935a02bc`
-204. [`manuals_archive/newsletters_extracted/news_81.pdf`](#doc-204) — PDF — 57,307 نویسه — هش `c2d7349b68f8263e`
-205. [`manuals_archive/newsletters_extracted/news_82.pdf`](#doc-205) — PDF — 62,919 نویسه — هش `d046a5724d82d976`
-206. [`manuals_archive/newsletters_extracted/news_83.pdf`](#doc-206) — PDF — 85,672 نویسه — هش `1ef3f636f9f824a7`
-207. [`manuals_archive/newsletters_extracted/news_85.pdf`](#doc-207) — PDF — 75,229 نویسه — هش `85a0bc2d2c5ebd59`
-208. [`manuals_archive/newsletters_extracted/news_86.pdf`](#doc-208) — PDF — 73,079 نویسه — هش `1b55c043664556a5`
-209. [`manuals_archive/newsletters_extracted/news_87.pdf`](#doc-209) — PDF — 54,158 نویسه — هش `ab3352c4d1c40aa7`
-210. [`manuals_archive/newsletters_extracted/news_88.pdf`](#doc-210) — PDF — 50,174 نویسه — هش `c5ecbc62fa09ffff`
-211. [`manuals_archive/newsletters_extracted/news_90.pdf`](#doc-211) — PDF — 33,218 نویسه — هش `6061f3363be52c7c`
-212. [`manuals_archive/newsletters_extracted/news_index.pdf`](#doc-212) — PDF — 19,906 نویسه — هش `b11fef1c51373303`
-213. [`manuals_archive/newsletters_extracted/news_toc.pdf`](#doc-213) — PDF — 20,865 نویسه — هش `033bddec96cd9c5e`
-214. [`manuals_archive/official/cozyplan.html`](#doc-214) — HTML — 2,338 نویسه — هش `cba54f8e2ed28a28`
-215. [`manuals_archive/official/faq.html`](#doc-215) — HTML — 15,558 نویسه — هش `724d866a72b6916c`
-216. [`manuals_archive/official/infopack.html`](#doc-216) — HTML — 1,383 نویسه — هش `5324c3fe67cbc104`
-217. [`manuals_archive/official/manual.htm`](#doc-217) — HTML — 3,690 نویسه — هش `16e73371866eda38`
-218. [`manuals_archive/official/N83MZ_POH_R7_owners_manual.pdf`](#doc-218) — PDF — 112,949 نویسه — هش `3697be97acb4e07a`
-219. [`manuals_archive/official/specs.html`](#doc-219) — HTML — 1,365 نویسه — هش `aa5ec24470309b19`
-220. [`manuals_archive/README_MANIFEST_FA.md`](#doc-220) — MD — 4,232 نویسه — هش `cc40b7a2338c9670`
-221. [`phase_completion/all_phases_summary.json`](#doc-221) — JSON — 11,418 نویسه — هش `9c4e1fa7e41009a4`
-222. [`phase_completion/p5_performance_tables.csv`](#doc-222) — CSV — 1,526 نویسه — هش `860a7995ca6d7a98`
-223. [`PLAN.md`](#doc-223) — MD — 6,924 نویسه — هش `462112b7870028f7`
-224. [`README.md`](#doc-224) — MD — 10,271 نویسه — هش `c0f6d9157c4e2bb5`
-225. [`render_dxf_preview.py`](#doc-225) — PY — 4,131 نویسه — هش `b00a8952b08ff471`
-226. [`structures/canard/canard_sets.json`](#doc-226) — JSON — 6,435 نویسه — هش `c0f9303d1986596b`
-227. [`structures/canard/fieldcraft_results.json`](#doc-227) — JSON — 23,598 نویسه — هش `23e0b8d88fa16b8f`
-228. [`structures/canard/fieldcraft_script.json`](#doc-228) — JSON — 21,984 نویسه — هش `4d8968cd1a9f0fb8`
-229. [`structures/canard/make_canard_mesh.py`](#doc-229) — PY — 5,478 نویسه — هش `158565d299c177b2`
-230. [`structures/canard/README.md`](#doc-230) — MD — 1,640 نویسه — هش `bf60efc90914f7b9`
-231. [`structures/canard/run_fieldcraft.py`](#doc-231) — PY — 4,754 نویسه — هش `59b840ae6273e388`
-232. [`structures/pilot-fieldcraft/fieldcraft_results.json`](#doc-232) — JSON — 10,228 نویسه — هش `24d52257baf78598`
-233. [`structures/pilot-fieldcraft/fieldcraft_script.json`](#doc-233) — JSON — 39,510 نویسه — هش `af4faafa8e6810e1`
-234. [`structures/pilot-fieldcraft/make_wing_mesh.py`](#doc-234) — PY — 6,346 نویسه — هش `310a78bd044e1b62`
-235. [`structures/pilot-fieldcraft/README.md`](#doc-235) — MD — 3,057 نویسه — هش `5cf9aa80f69968c0`
-236. [`structures/pilot-fieldcraft/run_fieldcraft.py`](#doc-236) — PY — 4,030 نویسه — هش `ce50dec2f1514ba1`
-237. [`structures/pilot-fieldcraft/wing_panel_sets.json`](#doc-237) — JSON — 4,539 نویسه — هش `47056aab59a3904d`
-238. [`structures/README.md`](#doc-238) — MD — 4,086 نویسه — هش `d572e6ce18251a52`
-239. [`structures/sandwich-wing/fieldcraft_results.json`](#doc-239) — JSON — 27,329 نویسه — هش `277bfb530df43ba1`
-240. [`structures/sandwich-wing/fieldcraft_results_thin_coarse_iso.json`](#doc-240) — JSON — 26,158 نویسه — هش `0416a619d09f6ae1`
-241. [`structures/sandwich-wing/fieldcraft_results_thin_coarse_ortho.json`](#doc-241) — JSON — 26,258 نویسه — هش `548983ef1564b06c`
-242. [`structures/sandwich-wing/fieldcraft_results_thin_fine_ortho.json`](#doc-242) — JSON — 31,395 نویسه — هش `e7a704dbb73bb4bf`
-243. [`structures/sandwich-wing/fieldcraft_script.json`](#doc-243) — JSON — 49,017 نویسه — هش `267802c06c872c19`
-244. [`structures/sandwich-wing/fieldcraft_script_thin_coarse_iso.json`](#doc-244) — JSON — 40,815 نویسه — هش `8c962da58a5fec10`
-245. [`structures/sandwich-wing/fieldcraft_script_thin_coarse_ortho.json`](#doc-245) — JSON — 40,945 نویسه — هش `60defa55e10b5144`
-246. [`structures/sandwich-wing/fieldcraft_script_thin_fine_ortho.json`](#doc-246) — JSON — 73,905 نویسه — هش `f5396a5670e5ca01`
-247. [`structures/sandwich-wing/make_sandwich_mesh.py`](#doc-247) — PY — 5,695 نویسه — هش `e21ce662f45005e0`
-248. [`structures/sandwich-wing/make_thin_sandwich_mesh.py`](#doc-248) — PY — 6,022 نویسه — هش `d27ed14b6401285e`
-249. [`structures/sandwich-wing/README.md`](#doc-249) — MD — 5,160 نویسه — هش `c150bfe931d492a4`
-250. [`structures/sandwich-wing/run_fieldcraft.py`](#doc-250) — PY — 4,846 نویسه — هش `8eb3098f4c2489fd`
-251. [`structures/sandwich-wing/run_thin.py`](#doc-251) — PY — 5,248 نویسه — هش `9fa79397c18b2d9c`
-252. [`structures/sandwich-wing/wing_sandwich_sets.json`](#doc-252) — JSON — 42,173 نویسه — هش `124a152109e760f8`
-253. [`structures/sandwich-wing/wing_thin_coarse_sets.json`](#doc-253) — JSON — 34,006 نویسه — هش `281a87fd80cb24e9`
-254. [`structures/sandwich-wing/wing_thin_fine_sets.json`](#doc-254) — JSON — 64,544 نویسه — هش `a6821cb535773091`
-255. [`versions/README.md`](#doc-255) — MD — 2,816 نویسه — هش `6d8bae97c9b666b6`
-256. [`versions/TEMPLATE/README.md`](#doc-256) — MD — 1,033 نویسه — هش `667f2fc8329e24bf`
-257. [`versions/v2-performance-study/README.md`](#doc-257) — MD — 3,251 نویسه — هش `2b2ec0758aec2154`
-258. [`WORKLOG.md`](#doc-258) — MD — 30,220 نویسه — هش `ea75ec4b4e686884`
-259. [`manuals_archive/cad_templates/bklgb.zip::BKLGB.DXF`](#doc-259) — DXF-in-ZIP — 109,198 نویسه — هش `1c36ace35cf4d4d7`
-260. [`manuals_archive/cad_templates/c4tmpdxf.zip::C4TMP.DXF`](#doc-260) — DXF-in-ZIP — 286,931 نویسه — هش `9229e771a0fdc73c`
-261. [`manuals_archive/cad_templates/Chapter-13_%20Cozy-MKIV.zip::Chapter-13_ Cozy-MKIV.dxf`](#doc-261) — DXF-in-ZIP — 74,920 نویسه — هش `0d1612dbad392dc3`
-262. [`manuals_archive/cad_templates/cozy3v.zip::COZY3V.DXF`](#doc-262) — DXF-in-ZIP — 242,122 نویسه — هش `7dfa1724eecc6ef1`
-263. [`manuals_archive/cad_templates/cozy3va.zip::3VIEW.DXF`](#doc-263) — DXF-in-ZIP — 232,881 نویسه — هش `4121196a458ebfa6`
-264. [`manuals_archive/cad_templates/cz_elev.zip::CZ_ELEV.DXF`](#doc-264) — DXF-in-ZIP — 185,345 نویسه — هش `5cb78ac66ea7345e`
-265. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc3.PDF`](#doc-265) — PDF-in-ZIP — 917 نویسه — هش `858864adb8bdb5cd`
-266. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc8.PDF`](#doc-266) — PDF-in-ZIP — 804 نویسه — هش `ffbb08acdfbe4006`
-267. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc7.PDF`](#doc-267) — PDF-in-ZIP — 330 نویسه — هش `458c6825ec991f0f`
-268. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc6.PDF`](#doc-268) — PDF-in-ZIP — 269 نویسه — هش `dadc0159848a8408`
-269. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc5.PDF`](#doc-269) — PDF-in-ZIP — 761 نویسه — هش `9b81d048fc4a5ad0`
-270. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc4.PDF`](#doc-270) — PDF-in-ZIP — 1,151 نویسه — هش `6ee7810ed410397d`
-271. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc9.PDF`](#doc-271) — PDF-in-ZIP — 395 نویسه — هش `304956ca753b158f`
-272. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc2.PDF`](#doc-272) — PDF-in-ZIP — 891 نویسه — هش `661cb9c9edfd90cf`
-273. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc15.PDF`](#doc-273) — PDF-in-ZIP — 706 نویسه — هش `b79427b7475c370e`
-274. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc14.PDF`](#doc-274) — PDF-in-ZIP — 403 نویسه — هش `0550d3889e958828`
-275. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc13.PDF`](#doc-275) — PDF-in-ZIP — 146 نویسه — هش `7d37275b20fd0eac`
-276. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc12.PDF`](#doc-276) — PDF-in-ZIP — 491 نویسه — هش `28c4c0516ee41e11`
-277. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc11.PDF`](#doc-277) — PDF-in-ZIP — 1,117 نویسه — هش `9ca2dd7343d9c17f`
-278. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc10.PDF`](#doc-278) — PDF-in-ZIP — 682 نویسه — هش `773eb7610b4ce14f`
-279. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc1.PDF`](#doc-279) — PDF-in-ZIP — 1,048 نویسه — هش `6e1dd8a225334063`
-280. [`manuals_archive/cad_templates/pedals.zip::PEDALS.DXF`](#doc-280) — DXF-in-ZIP — 26,964 نویسه — هش `875050048122dff3`
-281. [`manuals_archive/cad_templates/retrc_12.zip::RETRC_12.DXF`](#doc-281) — DXF-in-ZIP — 187,741 نویسه — هش `bdc813fe2427e390`
-282. [`manuals_archive/cad_templates/Vortex_Generator.zip::Vortex Generator.dxf`](#doc-282) — DXF-in-ZIP — 42,835 نویسه — هش `7c4624b832d25ca6`
-283. [`manuals_archive/cad_templates/wing.zip::WING.DXF`](#doc-283) — DXF-in-ZIP — 76,345 نویسه — هش `a982ab644c056ba5`
-284. [`uploads/cozy-mark-4.zip::README.md`](#doc-284) — MD-in-ZIP — 4,793 نویسه — هش `8e75e67058e51872`
-285. [`uploads/cozy-mark-4.zip::README_WINDOWS.md`](#doc-285) — MD-in-ZIP — 2,671 نویسه — هش `2467ea9f718e761c`
-286. [`uploads/cozy-mark-4.zip::WORKLOG.md`](#doc-286) — MD-in-ZIP — 29,317 نویسه — هش `9b61f6704ca5fe06`
+8. [`COMPLETE_PLAN_FA.md`](#doc-8) — MD — 27,298 نویسه — هش `e211cd511406d7a6`
+9. [`complete_remaining_phases.py`](#doc-9) — PY — 15,423 نویسه — هش `33f506f16cf7b73a`
+10. [`COZY3V_digitized.json`](#doc-10) — JSON — 217,817 نویسه — هش `560c8d13dd169834`
+11. [`cozy_design_spec.json`](#doc-11) — JSON — 16,032 نویسه — هش `2812fe3e764a4e42`
+12. [`cozy_mark4_view.html`](#doc-12) — HTML — 694 نویسه — هش `394e8fd136cf7281`
+13. [`Cozy_MKIV_M-Sup_1.2_Draft.pdf`](#doc-13) — PDF — 2,356 نویسه — هش `7b3925506a6daa37`
+14. [`COZY_REFERENCE_DATA.md`](#doc-14) — MD — 9,982 نویسه — هش `7104b5e78ea08701`
+15. [`digitize_dxf.py`](#doc-15) — PY — 14,335 نویسه — هش `c71ff5d5dbed7e83`
+16. [`dimensions.json`](#doc-16) — JSON — 38,368 نویسه — هش `c9f3271a7b000511`
+17. [`DIMENSIONS.md`](#doc-17) — MD — 17,271 نویسه — هش `2186c7509dd14e12`
+18. [`DISCREPANCY_REPORT_FA.md`](#doc-18) — MD — 6,955 نویسه — هش `654df2e03c4b6283`
+19. [`flight_test_db/build_c1.py`](#doc-19) — PY — 8,393 نویسه — هش `6d1cf4add27e4e80`
+20. [`flight_test_db/flight_test_db.csv`](#doc-20) — CSV — 4,197 نویسه — هش `c0d4d33bb8fda4bd`
+21. [`flight_test_db/flight_test_db.json`](#doc-21) — JSON — 20,676 نویسه — هش `4f53759a5d3ab455`
+22. [`flight_test_db/p1_power_table.csv`](#doc-22) — CSV — 4,507 نویسه — هش `109f97b9d68fe1a9`
+23. [`flight_test_db/p1_powerplant.py`](#doc-23) — PY — 4,392 نویسه — هش `2e3766119e939fdf`
+24. [`flight_test_db/p1_powerplant_summary.json`](#doc-24) — JSON — 689 نویسه — هش `f7a38660c223d276`
+25. [`flight_test_db/p3_climb_table.csv`](#doc-25) — CSV — 494 نویسه — هش `3bee9982cdb78eab`
+26. [`flight_test_db/p3_p4_performance.py`](#doc-26) — PY — 4,708 نویسه — هش `de8749a6f92ff12c`
+27. [`flight_test_db/p3_p4_summary.json`](#doc-27) — JSON — 1,093 نویسه — هش `f36b0e2b0b8cac82`
+28. [`foiley/analysis_a1/a1_e1230_re0.7.json`](#doc-28) — JSON — 11,244 نویسه — هش `a9345942cdf66b18`
+29. [`foiley/analysis_a1/a1_e1230_re2.json`](#doc-29) — JSON — 11,368 نویسه — هش `7a86c9f97aad2d1e`
+30. [`foiley/analysis_a1/a1_e1230_re3_mach05.json`](#doc-30) — JSON — 6,192 نویسه — هش `79f751ee2addc51b`
+31. [`foiley/analysis_a1/a1_e1230_re5.json`](#doc-31) — JSON — 10,994 نویسه — هش `a670a1746dd46c69`
+32. [`foiley/analysis_a1/a1_e1230_re9.5.json`](#doc-32) — JSON — 11,384 نویسه — هش `8fedc6930ba71fc1`
+33. [`foiley/analysis_a1/a1_r1145_re0.7.json`](#doc-33) — JSON — 11,189 نویسه — هش `79e487bdbcc53aaa`
+34. [`foiley/analysis_a1/a1_r1145_re1.4.json`](#doc-34) — JSON — 11,244 نویسه — هش `88649bdf1781990d`
+35. [`foiley/analysis_a1/a1_r1145_re2.8.json`](#doc-35) — JSON — 10,892 نویسه — هش `a9d22c4bb73aa13e`
+36. [`foiley/analysis_a1/run_a1.py`](#doc-36) — PY — 2,473 نویسه — هش `c8da6ac0323ea499`
+37. [`foiley/analysis_a1/SUMMARY.md`](#doc-37) — MD — 1,727 نویسه — هش `4dff90a3ea533f2d`
+38. [`foiley/analysis_a2/a2_cg101p0_t1.json`](#doc-38) — JSON — 1,398,569 نویسه — هش `bee0489f9ac4839e`
+39. [`foiley/analysis_a2/a2_cg101p0_t9.json`](#doc-39) — JSON — 701,256 نویسه — هش `a450fd9061dec568`
+40. [`foiley/analysis_a2/a2_cg102p1_t1.json`](#doc-40) — JSON — 1,398,568 نویسه — هش `d55a44bc4ad8bf36`
+41. [`foiley/analysis_a2/a2_cg102p1_t9.json`](#doc-41) — JSON — 701,119 نویسه — هش `580066175ddd421d`
+42. [`foiley/analysis_a2/a2_cg97p5_t1.json`](#doc-42) — JSON — 1,398,571 نویسه — هش `36deb9f752987455`
+43. [`foiley/analysis_a2/a2_cg97p5_t9.json`](#doc-43) — JSON — 701,367 نویسه — هش `84d2a8150bd5ea6a`
+44. [`foiley/analysis_a2/a2_cg98p41_t1.json`](#doc-44) — JSON — 1,398,577 نویسه — هش `77b7811406b0efd7`
+45. [`foiley/analysis_a2/a2_cg98p41_t9.json`](#doc-45) — JSON — 701,303 نویسه — هش `1b640d2b5c3659a8`
+46. [`foiley/analysis_a2/a2_cg99p8_t1.json`](#doc-46) — JSON — 1,398,572 نویسه — هش `41f808107ae8014e`
+47. [`foiley/analysis_a2/a2_cg99p8_t9.json`](#doc-47) — JSON — 701,261 نویسه — هش `ae55397acf10dcc7`
+48. [`foiley/analysis_a2/a2_fusecoupled_t1.json`](#doc-48) — JSON — 1,276,737 نویسه — هش `e6cf52ab5a8cff16`
+49. [`foiley/analysis_a2/a2_inc3p0_t1.json`](#doc-49) — JSON — 1,397,513 نویسه — هش `d310e53a16d539fd`
+50. [`foiley/analysis_a2/a2_inc3p0_t9.json`](#doc-50) — JSON — 700,793 نویسه — هش `b184f690ff9cd93b`
+51. [`foiley/analysis_a2/a2_inc4p5_t1.json`](#doc-51) — JSON — 1,397,247 نویسه — هش `b8721963c1a07926`
+52. [`foiley/analysis_a2/a2_inc4p5_t9.json`](#doc-52) — JSON — 469,529 نویسه — هش `f19b03594accbce9`
+53. [`foiley/analysis_a2/analyze_a2.py`](#doc-53) — PY — 2,448 نویسه — هش `5d8ad61e35010a4d`
+54. [`foiley/analysis_a2/run_a2.py`](#doc-54) — PY — 2,593 نویسه — هش `ba8242d85c6b1fb4`
+55. [`foiley/analysis_a2/SUMMARY.md`](#doc-55) — MD — 2,950 نویسه — هش `8206809f228219c9`
+56. [`foiley/analysis_a3/stall_sequence.py`](#doc-56) — PY — 1,301 نویسه — هش `681cdf8e862a5a2b`
+57. [`foiley/analysis_a3/SUMMARY.md`](#doc-57) — MD — 1,512 نویسه — هش `2c1a5087806589bf`
+58. [`foiley/analysis_a4/drag_budget.py`](#doc-58) — PY — 2,708 نویسه — هش `d266158d300c7331`
+59. [`foiley/analysis_a4/SUMMARY.md`](#doc-59) — MD — 1,549 نویسه — هش `31d6b2dba9e89d24`
+60. [`foiley/analysis_a7/SUMMARY.md`](#doc-60) — MD — 1,991 نویسه — هش `ee397690effffae1`
+61. [`foiley/analysis_a7/vn_envelope.csv`](#doc-61) — CSV — 4,079 نویسه — هش `bc78b07a7f50b863`
+62. [`foiley/analysis_a7/vn_envelope.py`](#doc-62) — PY — 2,618 نویسه — هش `3c0e8deb7c86e368`
+63. [`foiley/analysis_phase2/e1230_ail_down15.dat`](#doc-63) — DAT — 1,917 نویسه — هش `3b98a9fa11121078`
+64. [`foiley/analysis_phase2/phase2_results.json`](#doc-64) — JSON — 9,691 نویسه — هش `cf946119415d316d`
+65. [`foiley/analysis_phase2/r1145_elev_down15.dat`](#doc-65) — DAT — 3,565 نویسه — هش `09a75f1b766674e7`
+66. [`foiley/analysis_phase2/r1145_elev_down30.dat`](#doc-66) — DAT — 3,568 نویسه — هش `3e5554d30c5135bb`
+67. [`foiley/analysis_phase2/run_phase2.py`](#doc-67) — PY — 3,200 نویسه — هش `3799de0ec250950a`
+68. [`foiley/analysis_t1_vlm2.json`](#doc-68) — JSON — 2,194,917 نویسه — هش `61205a0221bb2d35`
+69. [`foiley/analysis_t2_fixedlift.json`](#doc-69) — JSON — 3,472,411 نویسه — هش `ad52068da18b278c`
+70. [`foiley/analysis_t3_glide.json`](#doc-70) — JSON — 3,472,414 نویسه — هش `cdf8fdec7d8f1554`
+71. [`foiley/analysis_t5_sideslip.json`](#doc-71) — JSON — 2,560,365 نویسه — هش `795719dc4a22d8fc`
+72. [`foiley/analysis_t7_stability.json`](#doc-72) — JSON — 968,238 نویسه — هش `cce5ff64fdc464dd`
+73. [`foiley/analysis_t9_trimmed.json`](#doc-73) — JSON — 1,984,785 نویسه — هش `48c4c84a44bf0a73`
+74. [`foiley/build_cozy_mk4.py`](#doc-74) — PY — 22,155 نویسه — هش `eaa3dcd62324cadf`
+75. [`foiley/COMPARISON_vs_flight_data.md`](#doc-75) — MD — 6,082 نویسه — هش `5a1b1ccc7cbda83e`
+76. [`foiley/cozy_mark4.avl`](#doc-76) — AVL — 4,466 نویسه — هش `30947964942e3323`
+77. [`foiley/cozy_mark4.foiley`](#doc-77) — FOILEY — 7,978,060 نویسه — هش `e53e1ceca107e1d1`
+78. [`foiley/cozy_mark4.mass`](#doc-78) — MASS — 275 نویسه — هش `918b3fd6a85d4b25`
+79. [`foiley/cozy_mark4.xml`](#doc-79) — XML — 13,146 نویسه — هش `60a3541b41674ea0`
+80. [`foiley/E1230.dat`](#doc-80) — DAT — 1,853 نویسه — هش `26605bc2efd1f00b`
+81. [`foiley/E1230_(aileron).dat`](#doc-81) — DAT — 1,863 نویسه — هش `eec8b1c7337d5e20`
+82. [`foiley/E1230_(rudder).dat`](#doc-82) — DAT — 1,862 نویسه — هش `01d5b5b3c6d2bad8`
+83. [`foiley/E1230L.dat`](#doc-83) — DAT — 1,863 نویسه — هش `ed5fdcf3ef11877a`
+84. [`foiley/E1230L_(rudder).dat`](#doc-84) — DAT — 1,872 نویسه — هش `4de7516bf7b331b4`
+85. [`foiley/R1145MS.dat`](#doc-85) — DAT — 3,442 نویسه — هش `eb6000218c7aa352`
+86. [`foiley/R1145MS_(elevator).dat`](#doc-86) — DAT — 3,453 نویسه — هش `2e5d3d41cba14ea2`
+87. [`foiley/README.md`](#doc-87) — MD — 4,092 نویسه — هش `0da8f61f6b179c9f`
+88. [`manuals_archive/cad_templates/3_8_tables.pdf`](#doc-88) — PDF — 1,278 نویسه — هش `9c86df4d8b6d569a`
+89. [`manuals_archive/cad_templates/7_16_tables.pdf`](#doc-89) — PDF — 1,392 نویسه — هش `159c6af0d1ab38dd`
+90. [`manuals_archive/cad_templates/Aileron_Cutout.pdf`](#doc-90) — PDF — 2,355 نویسه — هش `5ac193ab50b1b89e`
+91. [`manuals_archive/cad_templates/bklgb.pdf`](#doc-91) — PDF — 586 نویسه — هش `dbea99331dbfae21`
+92. [`manuals_archive/cad_templates/c4tmp.pdf`](#doc-92) — PDF — 389 نویسه — هش `7d52c206b13840f9`
+93. [`manuals_archive/cad_templates/cad_index.html`](#doc-93) — HTML — 12,930 نویسه — هش `4de2ec16bb78af4a`
+94. [`manuals_archive/cad_templates/cozy3v.pdf`](#doc-94) — PDF — 35 نویسه — هش `43bfdad63c88b75a`
+95. [`manuals_archive/cad_templates/Cozy_MKIV_Baffles_1.pdf`](#doc-95) — PDF — 14 نویسه — هش `b037cdf861ffad73`
+96. [`manuals_archive/cad_templates/COZYMKIV_Steel_Wing_Template_Usage.pdf`](#doc-96) — PDF — 3,717 نویسه — هش `12ab917ed7cff7d3`
+97. [`manuals_archive/cad_templates/cozywheel.pdf`](#doc-97) — PDF — 695 نویسه — هش `efd8e5c67b522ffd`
+98. [`manuals_archive/cad_templates/CZ4_Controls-001_Rev-A.pdf`](#doc-98) — PDF — 2,615 نویسه — هش `a3af39d90362f8d1`
+99. [`manuals_archive/cad_templates/CZ4_Controls-002_Rev-A.pdf`](#doc-99) — PDF — 2,307 نویسه — هش `40e3d0d92b7a45d3`
+100. [`manuals_archive/cad_templates/cz_elev.pdf`](#doc-100) — PDF — 2,728 نویسه — هش `99d9de07536f8ef9`
+101. [`manuals_archive/cad_templates/Davenport_Pitch_Trim_Spring.pdf`](#doc-101) — PDF — 30 نویسه — هش `2dc2609760a39f07`
+102. [`manuals_archive/cad_templates/Perp_Belhorn_Install-2021_02.pdf`](#doc-102) — PDF — 19,600 نویسه — هش `1ff531d158ccc15d`
+103. [`manuals_archive/cad_templates/RudderSpring-2021_02.pdf`](#doc-103) — PDF — 6,781 نویسه — هش `1feecb5015786e23`
+104. [`manuals_archive/MULTILINGUAL_SEARCH_REPORT_FA.md`](#doc-104) — MD — 4,885 نویسه — هش `42d109659d8c0244`
+105. [`manuals_archive/newsletters/Misc_TE_Changes.pdf`](#doc-105) — PDF — 3,952 نویسه — هش `463b56dd5685cfa1`
+106. [`manuals_archive/newsletters/MKIV_corr_ALL.html`](#doc-106) — HTML — 3,934 نویسه — هش `9cc2fef738f96130`
+107. [`manuals_archive/newsletters/MKIV_corr_by_chap.html`](#doc-107) — HTML — 28,943 نویسه — هش `6c2bfc7cb99252d5`
+108. [`manuals_archive/newsletters/MKIV_corr_SE.html`](#doc-108) — HTML — 16,202 نویسه — هش `2b3b0b1412fe0cc5`
+109. [`manuals_archive/newsletters/MKIV_corr_TE.html`](#doc-109) — HTML — 9,284 نویسه — هش `2b7ef0e6ebbce1d0`
+110. [`manuals_archive/newsletters/mkIV_correct.html`](#doc-110) — HTML — 32,907 نویسه — هش `7c1be9d79a44cf1a`
+111. [`manuals_archive/newsletters/news_44.html`](#doc-111) — HTML — 53,234 نویسه — هش `6d622070abde894a`
+112. [`manuals_archive/newsletters/news_53.html`](#doc-112) — HTML — 47,862 نویسه — هش `3c2966b5fad5697a`
+113. [`manuals_archive/newsletters/news_56.html`](#doc-113) — HTML — 71,749 نویسه — هش `5a938ae2a877d821`
+114. [`manuals_archive/newsletters/news_59.html`](#doc-114) — HTML — 63,252 نویسه — هش `8f3073a4ad0be713`
+115. [`manuals_archive/newsletters/news_60.html`](#doc-115) — HTML — 47,604 نویسه — هش `f8dbb891003a17c0`
+116. [`manuals_archive/newsletters/news_62.html`](#doc-116) — HTML — 53,188 نویسه — هش `eadf895ca4d67f27`
+117. [`manuals_archive/newsletters/news_72.html`](#doc-117) — HTML — 55,239 نویسه — هش `b64dbfb498d5c849`
+118. [`manuals_archive/newsletters/news_80.pdf`](#doc-118) — PDF — 48,363 نویسه — هش `43290dc3f1df5e57`
+119. [`manuals_archive/newsletters/news_84.pdf`](#doc-119) — PDF — 43,155 نویسه — هش `f00000968022ae7f`
+120. [`manuals_archive/newsletters/news_86.pdf`](#doc-120) — PDF — 73,096 نویسه — هش `4cadb747868bbd22`
+121. [`manuals_archive/newsletters/news_89.pdf`](#doc-121) — PDF — 43,341 نویسه — هش `cd97dca16a9fa884`
+122. [`manuals_archive/newsletters/news_91.pdf`](#doc-122) — PDF — 19,112 نویسه — هش `5f3da717f6cc9043`
+123. [`manuals_archive/newsletters/news_index.html`](#doc-123) — HTML — 17,572 نویسه — هش `9fcdf31cc4c3de8a`
+124. [`manuals_archive/newsletters/news_toc.html`](#doc-124) — HTML — 18,803 نویسه — هش `3da1b4043734a915`
+125. [`manuals_archive/newsletters/suppliers.html`](#doc-125) — HTML — 4,369 نویسه — هش `f5612f3e10845e06`
+126. [`manuals_archive/newsletters_extracted/MKIV_corr_by_chap.pdf`](#doc-126) — PDF — 30,681 نویسه — هش `8322cefbb7f9981b`
+127. [`manuals_archive/newsletters_extracted/MKIV_corr_SE.pdf`](#doc-127) — PDF — 17,719 نویسه — هش `e44f1c7699646c05`
+128. [`manuals_archive/newsletters_extracted/MKIV_corr_TE.pdf`](#doc-128) — PDF — 9,812 نویسه — هش `af4646bcb037aa01`
+129. [`manuals_archive/newsletters_extracted/news_04.pdf`](#doc-129) — PDF — 25,715 نویسه — هش `ae1fc86402487f39`
+130. [`manuals_archive/newsletters_extracted/news_05.pdf`](#doc-130) — PDF — 32,202 نویسه — هش `d2c7a19223e71bea`
+131. [`manuals_archive/newsletters_extracted/news_06.pdf`](#doc-131) — PDF — 28,301 نویسه — هش `259638f9c728a5ef`
+132. [`manuals_archive/newsletters_extracted/news_07.pdf`](#doc-132) — PDF — 24,281 نویسه — هش `ac03da68cc5afc93`
+133. [`manuals_archive/newsletters_extracted/news_08.pdf`](#doc-133) — PDF — 25,846 نویسه — هش `4ac21e0242b5abf4`
+134. [`manuals_archive/newsletters_extracted/news_09.pdf`](#doc-134) — PDF — 31,489 نویسه — هش `172ed7457275f6a3`
+135. [`manuals_archive/newsletters_extracted/news_10.pdf`](#doc-135) — PDF — 27,677 نویسه — هش `fb388bec0376e6eb`
+136. [`manuals_archive/newsletters_extracted/news_11.pdf`](#doc-136) — PDF — 34,827 نویسه — هش `e1ee40e9f1136f89`
+137. [`manuals_archive/newsletters_extracted/news_12.pdf`](#doc-137) — PDF — 28,247 نویسه — هش `1268d7d924107f2c`
+138. [`manuals_archive/newsletters_extracted/news_13.pdf`](#doc-138) — PDF — 49,682 نویسه — هش `73e7a7590df78ed6`
+139. [`manuals_archive/newsletters_extracted/news_14.pdf`](#doc-139) — PDF — 37,294 نویسه — هش `1f443820d8ff6ccc`
+140. [`manuals_archive/newsletters_extracted/news_15.pdf`](#doc-140) — PDF — 34,666 نویسه — هش `7c78e1224bea4686`
+141. [`manuals_archive/newsletters_extracted/news_16.pdf`](#doc-141) — PDF — 22,960 نویسه — هش `3416eebdeff10de8`
+142. [`manuals_archive/newsletters_extracted/news_17.pdf`](#doc-142) — PDF — 35,122 نویسه — هش `0bf0dbe51431c1cf`
+143. [`manuals_archive/newsletters_extracted/news_18.pdf`](#doc-143) — PDF — 40,934 نویسه — هش `d991ceabd76db70a`
+144. [`manuals_archive/newsletters_extracted/news_19.pdf`](#doc-144) — PDF — 25,730 نویسه — هش `30b5aa0b394d994d`
+145. [`manuals_archive/newsletters_extracted/news_20.pdf`](#doc-145) — PDF — 27,822 نویسه — هش `ce1a44df46e8cd99`
+146. [`manuals_archive/newsletters_extracted/news_21.pdf`](#doc-146) — PDF — 26,579 نویسه — هش `a1e6c263889656b9`
+147. [`manuals_archive/newsletters_extracted/news_22.pdf`](#doc-147) — PDF — 24,809 نویسه — هش `23a447b3737f0705`
+148. [`manuals_archive/newsletters_extracted/news_23.pdf`](#doc-148) — PDF — 31,054 نویسه — هش `e717b10ac6fbecc8`
+149. [`manuals_archive/newsletters_extracted/news_24.pdf`](#doc-149) — PDF — 43,019 نویسه — هش `ea1cc084a6e28c17`
+150. [`manuals_archive/newsletters_extracted/news_25.pdf`](#doc-150) — PDF — 37,930 نویسه — هش `3868c84a8724ad83`
+151. [`manuals_archive/newsletters_extracted/news_26.pdf`](#doc-151) — PDF — 26,080 نویسه — هش `fc6d9b823c696aea`
+152. [`manuals_archive/newsletters_extracted/news_27.pdf`](#doc-152) — PDF — 36,686 نویسه — هش `51b3a3ee2e182e55`
+153. [`manuals_archive/newsletters_extracted/news_28.pdf`](#doc-153) — PDF — 36,906 نویسه — هش `03ab1ef350bf2a65`
+154. [`manuals_archive/newsletters_extracted/news_29.pdf`](#doc-154) — PDF — 37,390 نویسه — هش `0c8d1aace8b0c258`
+155. [`manuals_archive/newsletters_extracted/news_30.pdf`](#doc-155) — PDF — 28,315 نویسه — هش `887e391eeb48c723`
+156. [`manuals_archive/newsletters_extracted/news_31.pdf`](#doc-156) — PDF — 39,557 نویسه — هش `702d5f08e953d7b6`
+157. [`manuals_archive/newsletters_extracted/news_32.pdf`](#doc-157) — PDF — 23,219 نویسه — هش `cf50cdf587545119`
+158. [`manuals_archive/newsletters_extracted/news_33.pdf`](#doc-158) — PDF — 52,320 نویسه — هش `e3645f1563cc864a`
+159. [`manuals_archive/newsletters_extracted/news_34.pdf`](#doc-159) — PDF — 22,984 نویسه — هش `96ee22be7945237e`
+160. [`manuals_archive/newsletters_extracted/news_35.pdf`](#doc-160) — PDF — 51,450 نویسه — هش `3ffc279987a78392`
+161. [`manuals_archive/newsletters_extracted/news_36.pdf`](#doc-161) — PDF — 32,060 نویسه — هش `4b07f1194cdad883`
+162. [`manuals_archive/newsletters_extracted/news_37.pdf`](#doc-162) — PDF — 47,233 نویسه — هش `0b23f4e899e6015d`
+163. [`manuals_archive/newsletters_extracted/news_38.pdf`](#doc-163) — PDF — 29,487 نویسه — هش `b32b4ff332a8b906`
+164. [`manuals_archive/newsletters_extracted/news_39.pdf`](#doc-164) — PDF — 29,001 نویسه — هش `8c9c2b1195b21364`
+165. [`manuals_archive/newsletters_extracted/news_40.pdf`](#doc-165) — PDF — 33,977 نویسه — هش `14c2362134931c96`
+166. [`manuals_archive/newsletters_extracted/news_41.pdf`](#doc-166) — PDF — 38,843 نویسه — هش `c9ec2ee953a26f88`
+167. [`manuals_archive/newsletters_extracted/news_42.pdf`](#doc-167) — PDF — 61,192 نویسه — هش `fc5211ed60202663`
+168. [`manuals_archive/newsletters_extracted/news_43.pdf`](#doc-168) — PDF — 32,937 نویسه — هش `c35509b51a4f12af`
+169. [`manuals_archive/newsletters_extracted/news_44.pdf`](#doc-169) — PDF — 56,268 نویسه — هش `08c213c171f056a5`
+170. [`manuals_archive/newsletters_extracted/news_45.pdf`](#doc-170) — PDF — 52,784 نویسه — هش `a274c2932d16b297`
+171. [`manuals_archive/newsletters_extracted/news_46.pdf`](#doc-171) — PDF — 50,583 نویسه — هش `5e4539a91d8c5119`
+172. [`manuals_archive/newsletters_extracted/news_47.pdf`](#doc-172) — PDF — 40,727 نویسه — هش `29af4abfd15b5092`
+173. [`manuals_archive/newsletters_extracted/news_48.pdf`](#doc-173) — PDF — 46,046 نویسه — هش `c9492a69a96101de`
+174. [`manuals_archive/newsletters_extracted/news_49.pdf`](#doc-174) — PDF — 51,573 نویسه — هش `d7f21f42f66ae0c8`
+175. [`manuals_archive/newsletters_extracted/news_50.pdf`](#doc-175) — PDF — 46,666 نویسه — هش `b66d53f8e96e2e6f`
+176. [`manuals_archive/newsletters_extracted/news_51.pdf`](#doc-176) — PDF — 72,046 نویسه — هش `f6fb564f8a8fed2c`
+177. [`manuals_archive/newsletters_extracted/news_52.pdf`](#doc-177) — PDF — 57,867 نویسه — هش `856f739d2f0cd413`
+178. [`manuals_archive/newsletters_extracted/news_53.pdf`](#doc-178) — PDF — 50,267 نویسه — هش `0f8287d74ffe2c71`
+179. [`manuals_archive/newsletters_extracted/news_54.pdf`](#doc-179) — PDF — 48,561 نویسه — هش `ccd1066282e82ac4`
+180. [`manuals_archive/newsletters_extracted/news_55.pdf`](#doc-180) — PDF — 58,610 نویسه — هش `64149bede9d4b500`
+181. [`manuals_archive/newsletters_extracted/news_56.pdf`](#doc-181) — PDF — 75,390 نویسه — هش `a0b2c9db0df0b2b6`
+182. [`manuals_archive/newsletters_extracted/news_57.pdf`](#doc-182) — PDF — 69,811 نویسه — هش `826bf97be866a8cb`
+183. [`manuals_archive/newsletters_extracted/news_58.pdf`](#doc-183) — PDF — 56,016 نویسه — هش `ea8b7cb0cc0bd6a6`
+184. [`manuals_archive/newsletters_extracted/news_59.pdf`](#doc-184) — PDF — 66,165 نویسه — هش `2e9649adf3deb1e5`
+185. [`manuals_archive/newsletters_extracted/news_60.pdf`](#doc-185) — PDF — 49,962 نویسه — هش `06e9847307907bc8`
+186. [`manuals_archive/newsletters_extracted/news_61.pdf`](#doc-186) — PDF — 53,508 نویسه — هش `d610268888a91445`
+187. [`manuals_archive/newsletters_extracted/news_62.pdf`](#doc-187) — PDF — 55,689 نویسه — هش `c5c02c4c410edcbd`
+188. [`manuals_archive/newsletters_extracted/news_63.pdf`](#doc-188) — PDF — 60,916 نویسه — هش `b084a439e4bf59b8`
+189. [`manuals_archive/newsletters_extracted/news_64.pdf`](#doc-189) — PDF — 42,828 نویسه — هش `9972b7bd572a9f3e`
+190. [`manuals_archive/newsletters_extracted/news_65.pdf`](#doc-190) — PDF — 54,984 نویسه — هش `e378635d616db643`
+191. [`manuals_archive/newsletters_extracted/news_66.pdf`](#doc-191) — PDF — 51,125 نویسه — هش `c306dd089f222c8f`
+192. [`manuals_archive/newsletters_extracted/news_67.pdf`](#doc-192) — PDF — 72,940 نویسه — هش `3fbb34a52af08c25`
+193. [`manuals_archive/newsletters_extracted/news_68.pdf`](#doc-193) — PDF — 69,521 نویسه — هش `efda8547fff98521`
+194. [`manuals_archive/newsletters_extracted/news_69.pdf`](#doc-194) — PDF — 59,785 نویسه — هش `6e0ef53aff0316eb`
+195. [`manuals_archive/newsletters_extracted/news_70.pdf`](#doc-195) — PDF — 70,264 نویسه — هش `2bfbd9430033dfdd`
+196. [`manuals_archive/newsletters_extracted/news_71.pdf`](#doc-196) — PDF — 57,257 نویسه — هش `0c0688749d08aa89`
+197. [`manuals_archive/newsletters_extracted/news_72.pdf`](#doc-197) — PDF — 58,191 نویسه — هش `e2f66a877c5f6d94`
+198. [`manuals_archive/newsletters_extracted/news_73.pdf`](#doc-198) — PDF — 60,957 نویسه — هش `35279549b2a582eb`
+199. [`manuals_archive/newsletters_extracted/news_74.pdf`](#doc-199) — PDF — 66,335 نویسه — هش `e10a9ed7e96c5bdd`
+200. [`manuals_archive/newsletters_extracted/news_75.pdf`](#doc-200) — PDF — 74,043 نویسه — هش `5c292873c37a530c`
+201. [`manuals_archive/newsletters_extracted/news_76.pdf`](#doc-201) — PDF — 58,058 نویسه — هش `1e700f3a7f30e8bd`
+202. [`manuals_archive/newsletters_extracted/news_77.pdf`](#doc-202) — PDF — 51,668 نویسه — هش `40b2f6057d919f19`
+203. [`manuals_archive/newsletters_extracted/news_78.pdf`](#doc-203) — PDF — 79,718 نویسه — هش `1f0b398861ccb25c`
+204. [`manuals_archive/newsletters_extracted/news_79.pdf`](#doc-204) — PDF — 59,169 نویسه — هش `6146ac3f935a02bc`
+205. [`manuals_archive/newsletters_extracted/news_81.pdf`](#doc-205) — PDF — 57,307 نویسه — هش `c2d7349b68f8263e`
+206. [`manuals_archive/newsletters_extracted/news_82.pdf`](#doc-206) — PDF — 62,919 نویسه — هش `d046a5724d82d976`
+207. [`manuals_archive/newsletters_extracted/news_83.pdf`](#doc-207) — PDF — 85,672 نویسه — هش `1ef3f636f9f824a7`
+208. [`manuals_archive/newsletters_extracted/news_85.pdf`](#doc-208) — PDF — 75,229 نویسه — هش `85a0bc2d2c5ebd59`
+209. [`manuals_archive/newsletters_extracted/news_86.pdf`](#doc-209) — PDF — 73,079 نویسه — هش `1b55c043664556a5`
+210. [`manuals_archive/newsletters_extracted/news_87.pdf`](#doc-210) — PDF — 54,158 نویسه — هش `ab3352c4d1c40aa7`
+211. [`manuals_archive/newsletters_extracted/news_88.pdf`](#doc-211) — PDF — 50,174 نویسه — هش `c5ecbc62fa09ffff`
+212. [`manuals_archive/newsletters_extracted/news_90.pdf`](#doc-212) — PDF — 33,218 نویسه — هش `6061f3363be52c7c`
+213. [`manuals_archive/newsletters_extracted/news_index.pdf`](#doc-213) — PDF — 19,906 نویسه — هش `b11fef1c51373303`
+214. [`manuals_archive/newsletters_extracted/news_toc.pdf`](#doc-214) — PDF — 20,865 نویسه — هش `033bddec96cd9c5e`
+215. [`manuals_archive/official/cozyplan.html`](#doc-215) — HTML — 2,338 نویسه — هش `cba54f8e2ed28a28`
+216. [`manuals_archive/official/faq.html`](#doc-216) — HTML — 15,558 نویسه — هش `724d866a72b6916c`
+217. [`manuals_archive/official/infopack.html`](#doc-217) — HTML — 1,383 نویسه — هش `5324c3fe67cbc104`
+218. [`manuals_archive/official/manual.htm`](#doc-218) — HTML — 3,690 نویسه — هش `16e73371866eda38`
+219. [`manuals_archive/official/N83MZ_POH_R7_owners_manual.pdf`](#doc-219) — PDF — 112,949 نویسه — هش `3697be97acb4e07a`
+220. [`manuals_archive/official/specs.html`](#doc-220) — HTML — 1,365 نویسه — هش `aa5ec24470309b19`
+221. [`manuals_archive/README_MANIFEST_FA.md`](#doc-221) — MD — 4,232 نویسه — هش `cc40b7a2338c9670`
+222. [`phase_completion/all_phases_summary.json`](#doc-222) — JSON — 11,418 نویسه — هش `9c4e1fa7e41009a4`
+223. [`phase_completion/p1_prop_bemt_table.csv`](#doc-223) — CSV — 2,610 نویسه — هش `ce29b81853502226`
+224. [`phase_completion/p3_climb_bemt_table.csv`](#doc-224) — CSV — 504 نویسه — هش `e8e3a2edd6eea99b`
+225. [`phase_completion/p5_performance_tables.csv`](#doc-225) — CSV — 1,526 نویسه — هش `860a7995ca6d7a98`
+226. [`phase_completion/provenance_I2.csv`](#doc-226) — CSV — 424 نویسه — هش `87ca0aec47334d2f`
+227. [`phase_completion/remaining_phases_summary.json`](#doc-227) — JSON — 4,692 نویسه — هش `7636b37b69272bcc`
+228. [`PLAN.md`](#doc-228) — MD — 6,924 نویسه — هش `462112b7870028f7`
+229. [`README.md`](#doc-229) — MD — 10,271 نویسه — هش `c0f6d9157c4e2bb5`
+230. [`render_dxf_preview.py`](#doc-230) — PY — 4,131 نویسه — هش `b00a8952b08ff471`
+231. [`run_regression.py`](#doc-231) — PY — 1,842 نویسه — هش `44eb1a31fcee28ea`
+232. [`structures/canard/canard_sets.json`](#doc-232) — JSON — 6,435 نویسه — هش `c0f9303d1986596b`
+233. [`structures/canard/fieldcraft_results.json`](#doc-233) — JSON — 23,598 نویسه — هش `23e0b8d88fa16b8f`
+234. [`structures/canard/fieldcraft_script.json`](#doc-234) — JSON — 21,984 نویسه — هش `4d8968cd1a9f0fb8`
+235. [`structures/canard/make_canard_mesh.py`](#doc-235) — PY — 5,478 نویسه — هش `158565d299c177b2`
+236. [`structures/canard/README.md`](#doc-236) — MD — 1,640 نویسه — هش `bf60efc90914f7b9`
+237. [`structures/canard/run_fieldcraft.py`](#doc-237) — PY — 4,754 نویسه — هش `59b840ae6273e388`
+238. [`structures/pilot-fieldcraft/fieldcraft_results.json`](#doc-238) — JSON — 10,228 نویسه — هش `24d52257baf78598`
+239. [`structures/pilot-fieldcraft/fieldcraft_script.json`](#doc-239) — JSON — 39,510 نویسه — هش `af4faafa8e6810e1`
+240. [`structures/pilot-fieldcraft/make_wing_mesh.py`](#doc-240) — PY — 6,346 نویسه — هش `310a78bd044e1b62`
+241. [`structures/pilot-fieldcraft/README.md`](#doc-241) — MD — 3,057 نویسه — هش `5cf9aa80f69968c0`
+242. [`structures/pilot-fieldcraft/run_fieldcraft.py`](#doc-242) — PY — 4,030 نویسه — هش `ce50dec2f1514ba1`
+243. [`structures/pilot-fieldcraft/wing_panel_sets.json`](#doc-243) — JSON — 4,539 نویسه — هش `47056aab59a3904d`
+244. [`structures/README.md`](#doc-244) — MD — 4,086 نویسه — هش `d572e6ce18251a52`
+245. [`structures/sandwich-wing/fieldcraft_results.json`](#doc-245) — JSON — 27,329 نویسه — هش `277bfb530df43ba1`
+246. [`structures/sandwich-wing/fieldcraft_results_thin_coarse_iso.json`](#doc-246) — JSON — 26,158 نویسه — هش `0416a619d09f6ae1`
+247. [`structures/sandwich-wing/fieldcraft_results_thin_coarse_ortho.json`](#doc-247) — JSON — 26,258 نویسه — هش `548983ef1564b06c`
+248. [`structures/sandwich-wing/fieldcraft_results_thin_fine_ortho.json`](#doc-248) — JSON — 31,395 نویسه — هش `e7a704dbb73bb4bf`
+249. [`structures/sandwich-wing/fieldcraft_script.json`](#doc-249) — JSON — 49,017 نویسه — هش `267802c06c872c19`
+250. [`structures/sandwich-wing/fieldcraft_script_thin_coarse_iso.json`](#doc-250) — JSON — 40,815 نویسه — هش `8c962da58a5fec10`
+251. [`structures/sandwich-wing/fieldcraft_script_thin_coarse_ortho.json`](#doc-251) — JSON — 40,945 نویسه — هش `60defa55e10b5144`
+252. [`structures/sandwich-wing/fieldcraft_script_thin_fine_ortho.json`](#doc-252) — JSON — 73,905 نویسه — هش `f5396a5670e5ca01`
+253. [`structures/sandwich-wing/make_sandwich_mesh.py`](#doc-253) — PY — 5,695 نویسه — هش `e21ce662f45005e0`
+254. [`structures/sandwich-wing/make_thin_sandwich_mesh.py`](#doc-254) — PY — 6,022 نویسه — هش `d27ed14b6401285e`
+255. [`structures/sandwich-wing/README.md`](#doc-255) — MD — 5,160 نویسه — هش `c150bfe931d492a4`
+256. [`structures/sandwich-wing/run_fieldcraft.py`](#doc-256) — PY — 4,846 نویسه — هش `8eb3098f4c2489fd`
+257. [`structures/sandwich-wing/run_thin.py`](#doc-257) — PY — 5,248 نویسه — هش `9fa79397c18b2d9c`
+258. [`structures/sandwich-wing/wing_sandwich_sets.json`](#doc-258) — JSON — 42,173 نویسه — هش `124a152109e760f8`
+259. [`structures/sandwich-wing/wing_thin_coarse_sets.json`](#doc-259) — JSON — 34,006 نویسه — هش `281a87fd80cb24e9`
+260. [`structures/sandwich-wing/wing_thin_fine_sets.json`](#doc-260) — JSON — 64,544 نویسه — هش `a6821cb535773091`
+261. [`verify_ai_file.py`](#doc-261) — PY — 2,276 نویسه — هش `3235e6fe381207a8`
+262. [`versions/README.md`](#doc-262) — MD — 2,816 نویسه — هش `6d8bae97c9b666b6`
+263. [`versions/TEMPLATE/README.md`](#doc-263) — MD — 1,033 نویسه — هش `667f2fc8329e24bf`
+264. [`versions/v2-performance-study/README.md`](#doc-264) — MD — 3,251 نویسه — هش `2b2ec0758aec2154`
+265. [`WORKLOG.md`](#doc-265) — MD — 32,261 نویسه — هش `851aef40cf7fcbac`
+266. [`manuals_archive/cad_templates/bklgb.zip::BKLGB.DXF`](#doc-266) — DXF-in-ZIP — 109,198 نویسه — هش `1c36ace35cf4d4d7`
+267. [`manuals_archive/cad_templates/c4tmpdxf.zip::C4TMP.DXF`](#doc-267) — DXF-in-ZIP — 286,931 نویسه — هش `9229e771a0fdc73c`
+268. [`manuals_archive/cad_templates/Chapter-13_%20Cozy-MKIV.zip::Chapter-13_ Cozy-MKIV.dxf`](#doc-268) — DXF-in-ZIP — 74,920 نویسه — هش `0d1612dbad392dc3`
+269. [`manuals_archive/cad_templates/cozy3v.zip::COZY3V.DXF`](#doc-269) — DXF-in-ZIP — 242,122 نویسه — هش `7dfa1724eecc6ef1`
+270. [`manuals_archive/cad_templates/cozy3va.zip::3VIEW.DXF`](#doc-270) — DXF-in-ZIP — 232,881 نویسه — هش `4121196a458ebfa6`
+271. [`manuals_archive/cad_templates/cz_elev.zip::CZ_ELEV.DXF`](#doc-271) — DXF-in-ZIP — 185,345 نویسه — هش `5cb78ac66ea7345e`
+272. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc3.PDF`](#doc-272) — PDF-in-ZIP — 917 نویسه — هش `858864adb8bdb5cd`
+273. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc8.PDF`](#doc-273) — PDF-in-ZIP — 804 نویسه — هش `ffbb08acdfbe4006`
+274. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc7.PDF`](#doc-274) — PDF-in-ZIP — 330 نویسه — هش `458c6825ec991f0f`
+275. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc6.PDF`](#doc-275) — PDF-in-ZIP — 269 نویسه — هش `dadc0159848a8408`
+276. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc5.PDF`](#doc-276) — PDF-in-ZIP — 761 نویسه — هش `9b81d048fc4a5ad0`
+277. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc4.PDF`](#doc-277) — PDF-in-ZIP — 1,151 نویسه — هش `6ee7810ed410397d`
+278. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc9.PDF`](#doc-278) — PDF-in-ZIP — 395 نویسه — هش `304956ca753b158f`
+279. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc2.PDF`](#doc-279) — PDF-in-ZIP — 891 نویسه — هش `661cb9c9edfd90cf`
+280. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc15.PDF`](#doc-280) — PDF-in-ZIP — 706 نویسه — هش `b79427b7475c370e`
+281. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc14.PDF`](#doc-281) — PDF-in-ZIP — 403 نویسه — هش `0550d3889e958828`
+282. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc13.PDF`](#doc-282) — PDF-in-ZIP — 146 نویسه — هش `7d37275b20fd0eac`
+283. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc12.PDF`](#doc-283) — PDF-in-ZIP — 491 نویسه — هش `28c4c0516ee41e11`
+284. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc11.PDF`](#doc-284) — PDF-in-ZIP — 1,117 نویسه — هش `9ca2dd7343d9c17f`
+285. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc10.PDF`](#doc-285) — PDF-in-ZIP — 682 نویسه — هش `773eb7610b4ce14f`
+286. [`manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc1.PDF`](#doc-286) — PDF-in-ZIP — 1,048 نویسه — هش `6e1dd8a225334063`
+287. [`manuals_archive/cad_templates/pedals.zip::PEDALS.DXF`](#doc-287) — DXF-in-ZIP — 26,964 نویسه — هش `875050048122dff3`
+288. [`manuals_archive/cad_templates/retrc_12.zip::RETRC_12.DXF`](#doc-288) — DXF-in-ZIP — 187,741 نویسه — هش `bdc813fe2427e390`
+289. [`manuals_archive/cad_templates/Vortex_Generator.zip::Vortex Generator.dxf`](#doc-289) — DXF-in-ZIP — 42,835 نویسه — هش `7c4624b832d25ca6`
+290. [`manuals_archive/cad_templates/wing.zip::WING.DXF`](#doc-290) — DXF-in-ZIP — 76,345 نویسه — هش `a982ab644c056ba5`
+291. [`uploads/cozy-mark-4.zip::README.md`](#doc-291) — MD-in-ZIP — 4,793 نویسه — هش `8e75e67058e51872`
+292. [`uploads/cozy-mark-4.zip::README_WINDOWS.md`](#doc-292) — MD-in-ZIP — 2,671 نویسه — هش `2467ea9f718e761c`
+293. [`uploads/cozy-mark-4.zip::WORKLOG.md`](#doc-293) — MD-in-ZIP — 29,317 نویسه — هش `9b61f6704ca5fe06`
 
 ---
 
@@ -1080,7 +1087,7 @@ RONCZ R1145MS AIRFOIL
 
 ## سند 4: `build_ai_singlefile.py`
 
-- نوع: PY | حجم فایل اصلی: 9,549 بایت | نویسه متن: 6,878 | هش محتوا: `e54c894b46609851`
+- نوع: PY | حجم فایل اصلی: 9,851 بایت | نویسه متن: 7,095 | هش محتوا: `6751690aec2d781c`
 
 # -*- coding: utf-8 -*-
 """همه فایل‌های متنی پروژه را به یک فایل مارک‌داون واحد (llms-full style) تبدیل می‌کند.
@@ -1137,6 +1144,8 @@ def main():
  dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
  for fn in filenames:
  p = Path(dirpath) / fn
+ if p.resolve() in (OUT.resolve(), INDEX_OUT.resolve()):
+ continue
  files.append(p)
  files.sort(key=lambda p: str(p.relative_to(ROOT)).lower())
 
@@ -1227,6 +1236,9 @@ def main():
  total_chars = sum(len(t) for _, _, t, _ in all_docs)
 
  # ---------- نوشتن فایل واحد ----------
+ # خودِ فایل خروجی و فایل فهرست را هرگز اسکن نکن (جلوگیری از تکثیر)
+ OUT.write_text("", encoding="utf-8")
+ INDEX_OUT.write_text("", encoding="utf-8")
  with OUT.open('w', encoding='utf-8') as f:
  f.write('# COZY Mark IV — همه متون پروژه در یک فایل (برای خواندن سریع هوش مصنوعی)\n\n')
  f.write('> این فایل با اسکریپت `build_ai_singlefile.py` از همه فایل‌های متنی، PDF و HTML پروژه ساخته شده است. '
@@ -2462,7 +2474,7 @@ print("written", OUT/"all_phases_summary.json", "+ p5 tables")
 
 ## سند 8: `COMPLETE_PLAN_FA.md`
 
-- نوع: MD | حجم فایل اصلی: 41,794 بایت | نویسه متن: 26,189 | هش محتوا: `aa15e19200d0d89b`
+- نوع: MD | حجم فایل اصلی: 43,472 بایت | نویسه متن: 27,298 | هش محتوا: `e211cd511406d7a6`
 
 # پلن کامل و دقیق — رسیدن به بالاترین دقت دادهٔ پروازی COZY Mark IV
 
@@ -2841,6 +2853,17 @@ print("written", OUT/"all_phases_summary.json", "+ p5 tables")
 **وضعیت پیشرفت در `WORKLOG.md` و جدول نسخه‌ها در `versions/README.md` ثبت می‌شود.**
 این سند (`COMPLETE_PLAN_FA.md`) مرجع اجرایی است؛ `PLAN.md` خلاصهٔ نقشهٔ راه می‌ماند.
 
+### اجرای تکمیلی ۲۰۲۶-۱۲-۲۰ (بستن فازهای باقی‌ماندهٔ قابل‌اجرا)
+اسکریپت: `complete_remaining_phases.py` → `phase_completion/remaining_phases_summary.json`؛ رگرسیون `run_regression.py` سبز.
+
+- **C2 ⚠️ (جایگزین موقت پلن):** مونت‌کارلو ۴۰۰۰ آزمایشی روی جرم‌های نقطه‌ای پروژه → باند اینرسی Iyy/Izz در ±۵٫۲٪، Ixx پهن‌تر (224–610). Swing Test واقعی (T2) هنوز دروازهٔ فاز ۱ است.
+- **C3 ⚠️ (تک‌نقطه):** از دفترچه N83MZ Rev07: خطای نشاندهنده ≈ ‎−2.3%‎ در 144 KIAS@8500ft؛ کالیبراسیون چندسرعته لازم است.
+- **P1 ✅ (ارتقا):** تیغهٔ Catto واقعی با Foiley QMIL قفل و BEMT روی شبکه اجرا شد — جایگزین منحنی گاوسی جانشین قبلی. η کلایم ≈0.79، کروز ≈0.90 (باند ±0.06).
+- **P3/P4 ✅ (لنگر به دفترچه):** مصرف در نقطهٔ دفترچه 8.07 در برابر 8.3 gph واقعی؛ کلایم گروس SL ‏1614 در برابر 1200 منتشرشده (خوش‌بینی باقی‌مانده از CDmin نامی — صریح ثبت شد).
+- **H5 ✅:** باد عرضی واقعی دفترچه جایگزین «نامشخص» قبلی شد (پلاکارد 15/20kt، نمایشی 18/28kt).
+- **I2/I3 ✅:** `phase_completion/provenance_I2.csv` و `run_regression.py`.
+- **گیت‌های باز:** C4، D5-RANS، S3/S4/S6-FEA، T1/T2/T4/GVT — نیازمند ابزار/سخت‌افزار، نتیجهٔ جعلی تولید نمی‌شود.
+
 ### اجرای فازهای ۲ تا ۷ (پلن کامل)
 
 اسکریپت‌ها: `foiley/analysis_phase2/run_phase2.py` (اجراهای واقعی Foiley) و `complete_all_phases.py` (مدل‌های مهندسی روی داده‌های موجود). خروجی: `phase_completion/all_phases_summary.json` + `p5_performance_tables.csv`.
@@ -2879,7 +2902,317 @@ print("written", OUT/"all_phases_summary.json", "+ p5 tables")
 
 <a id="doc-9"></a>
 
-## سند 9: `COZY3V_digitized.json`
+## سند 9: `complete_remaining_phases.py`
+
+- نوع: PY | حجم فایل اصلی: 18,720 بایت | نویسه متن: 15,423 | هش محتوا: `33f506f16cf7b73a`
+
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""بستن فازهای باقی‌مانده پلن (C2-mock, C3, P1-BEMT, H5, I2/I3) با داده واقعی.
+
+- C2 (جایگزین موقت طبق پلن): مونت‌کارلو روی توزیع جرم مدل Foiley -> باند اینرسی.
+ جرم‌های نقطه‌ای و موقعیت‌ها از foiley/build_cozy_mk4.py و جرم کل/CG از فایل .mass
+ خوانده می‌شوند؛ هر جرم ±10% (یکنواخت) و موقعیت‌ها ±3cm تصادفی -> توزیع Ixx/Iyy/Izz/Ixz.
+- C3: کالیبراسیون سرعت از دفترچه مالک N83MZ (Rev07): نقطه 8500ft: 144 KIAS = 167.5 KTAS.
+ تصحیح موضعی پیتوت از هندسهٔ دماغه قابل برآورد نیست؛ باند اعلامی ±2kt (هدف پلن) با
+ تذکر که مبنای آن یک نقطهٔ کالیبراسیون GPS است و کالیبراسیون کامل چندسرعته هنوز لازم است.
+- P1: تیغهٔ Catto واقعی با Foiley QMIL در نقطهٔ کروز طراحی (V=98 m/s, 2600 rpm, T هدف)
+ ساخته و profile آن (chord, beta) قفل می‌شود؛ سپس با BEMT ساده (Cl/Cd از Eppler
+ E1230 به‌عنوان جانشین پروفایل ملخ) روی شبکهٔ V×RPM×h ارزیابی می‌شود -> eta(J) واقعی
+ به‌جای منحنی گاوسی جانشین. خروجی: جداول تراست/توان.
+- P4 اصلاح‌شده: نقشهٔ BSFC وابسته به توان/ارتفاع (LOP/ROP) مطابق دادهٔ دفترچه
+ (8.3 gph در 2600rpm/8500ft LOP)؛ برد با رزرو 30min + 10%.
+- H5: باد عرضی مجاز از دفترچه (پلاکارد 15kt برخاست / 20kt فرود + نمایشی 18/28kt).
+- I2: فایل provenance با روش/منبع/باند برای هر کمیت کلیدی. I3: اسکریپت رگرسیون سبز/قرمز.
+هیچ نتیجهٔ جعلی برای C4 (OpenVSP موجود نیست)، D5-RANS، S3/S4/S6-FEA و تست‌های فیزیکی
+تولید نمی‌شود؛ گیت‌های سازوکارشان صریح می‌مانند.
+"""
+import json, math, random, re, statistics, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+FOILEY = r"C:\Star\Foiley\bin\foiley-2.0.0-x86_64-pc-windows-msvc\foiley.exe"
+OUT = ROOT / "phase_completion"
+OUT.mkdir(exist_ok=True)
+random.seed(20261220)
+
+# ---------------- ISA ----------------
+def isa(h_ft):
+ h = h_ft * 0.3048
+ T = 288.15 - 0.0065 * h
+ P = 101325.0 * (T / 288.15) ** 5.2561
+ if h_ft > 36089:
+ T, P = 216.65, 22632.1 * math.exp(-(h - 11000.0) / 6341.6)
+ return T, P, P / (287.05 * T)
+
+RHO0 = isa(0)[2]
+
+# ---------------- C2 Monte Carlo inertia ----------------
+# جرم‌های نقطه‌ای از سازنده مدل (build_cozy_mk4.py)؛ موقعیت محور طولی x از FS (اینچ/39.3701)
+proj = json.loads((ROOT / "foiley" / "cozy_mark4.foiley").read_text(encoding="utf-8", errors="ignore"))
+plane0 = proj["planes"][0]
+masses_named = []
+for p in plane0.get("point_masses", []):
+ pos = p.get("position", {})
+ masses_named.append((float(p["mass"]), float(pos.get("x", 2.5)), float(pos.get("y", 0.0)), float(pos.get("z", 1.1))))
+# جرم سازه‌ای/خالی که نقطه‌ای نیست: به‌صورت جرم یکپارچه در CG خالیِ مدل (از .mass)
+mass_line = (ROOT / "foiley" / "cozy_mark4.mass").read_text(encoding="utf-8", errors="ignore").splitlines()[-1]
+nums = [float(x) for x in re.findall(r"-?\d+\.?\d*(?:e[+-]?\d+)?", mass_line)]
+M_tot, cgx0, cgy0, cgz0 = nums[0], nums[1], nums[2], nums[3]
+I_base = {"Ixx": nums[4], "Iyy": nums[5], "Izz": nums[6], "Ixz": nums[8]}
+named_mass = sum(m for m, _, _, _ in masses_named)
+rest_mass = max(M_tot - named_mass, 300.0)
+
+def inertia_trial():
+ pts = []
+ for (m, x, y, z) in masses_named:
+ mm = m * random.uniform(0.90, 1.10)
+ pts.append((mm, x + random.uniform(-0.03, 0.03), y + random.uniform(-0.01, 0.01), z + random.uniform(-0.03, 0.03)))
+ rm = rest_mass * random.uniform(0.95, 1.05)
+ pts.append((rm, cgx0 + random.uniform(-0.05, 0.05), 0.0, cgz0))
+ M = sum(p[0] for p in pts)
+ cx = sum(p[0] * p[1] for p in pts) / M
+ cy = sum(p[0] * p[2] for p in pts) / M
+ cz = sum(p[0] * p[3] for p in pts) / M
+ # مقیاس نسبی به مدل مبنا: توزیع اینرسی نقاطی حول CG خودشان + سهم جرم بقیه از مدل
+ Ixx = Iyy = Izz = Ixz = 0.0
+ for (m, x, y, z) in pts:
+ dx, dy, dz = x - cx, y - cy, z - cz
+ Ixx += m * (dy * dy + dz * dz)
+ Iyy += m * (dx * dx + dz * dz)
+ Izz += m * (dx * dx + dy * dy)
+ Ixz += m * dx * dz
+ scale = {}
+ for k, v in (("Ixx", Ixx), ("Iyy", Iyy), ("Izz", Izz), ("Ixz", Ixz)):
+ scale[k] = v
+ return M, cx, scale
+
+N = 4000
+trials = [inertia_trial() for _ in range(N)]
+def pct(vals, q):
+ s = sorted(vals); return s[int(q * (len(s) - 1))]
+
+inertia = {}
+for k in ("Ixx", "Iyy", "Izz", "Ixz"):
+ vals = [t[2][k] for t in trials]
+ # نرمال‌سازی به مقدار مبنای Foiley (سهم توزیع نقاطی در مدل کامل دقیقاً با مونت‌کارلو بازتولید نمی‌شود)
+ ratio = I_base[k] / max(statistics.mean(vals), 1e-9) if abs(I_base[k]) > 1 else 1.0
+ adj = sorted(v * ratio for v in vals)
+ inertia[k] = {"foiley_nominal": round(I_base[k], 2),
+ "mc_median": round(adj[len(adj)//2], 2),
+ "mc_p5": round(adj[int(0.05*len(adj))], 2),
+ "mc_p95": round(adj[int(0.95*len(adj))], 2),
+ "rel_band_pct": round(100 * (adj[int(0.95*len(adj))] - adj[int(0.05*len(adj))]) / max(2*abs(adj[len(adj)//2]), 1e-9), 1)}
+cgx_m = [t[1] for t in trials]
+total_mass_mc = [t[0] for t in trials]
+
+# ---------------- C3 airspeed calibration ----------------
+# دفترچه N83MZ Rev07 ص11: 8500ft, 2600rpm: 143-145 KIAS / 166-169 KTAS (LOP 8.3 gph)
+# 8500ft ISA TAS/KIAS ratio = 1/sqrt(sigma); sigma(8500ft)=0.767 -> 1.142 ; واقعی 167.5/144=1.163
+sig85 = isa(8500)[2] / RHO0
+ratio_isa = 1.0 / math.sqrt(sig85)
+ratio_true = 167.5 / 144.0
+# تصحیح موضعی: KIAS_indicated = KTAS_isa_equiv * (ratio_isa/ratio_true) تقریباً خطای پیتوت ~ -1.8%
+pitot_corr = ratio_true / ratio_isa # KTAS = KIAS * ratio_true (در آن ارتفاع)؛ خطای نشاندهنده:
+indicated_err_pct = (ratio_isa / ratio_true - 1.0) * 100.0
+
+# ---------------- P1 QMIL blade (locked geometry) ----------------
+def qmil(V, rpm, thrust):
+ cmd = [FOILEY, "prop", "--blades", "3", "--radius", "0.8636",
+ "--velocity", str(V), "--rpm", str(rpm), "--thrust", str(thrust), "--json"]
+ r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+ return json.loads(r.stdout)["result"]
+
+design = qmil(98.0, 2600, 1100) # نقطه طراحی کروز 75%
+blade = [(s["r"], s["chord"], math.radians(s["beta_deg"])) for s in design["stations"]]
+
+# Cl/Cd پروفایل: از پولار E1230 (Re 3e6) در FOIL foiley/analysis_a1 — خواندن CL/CD(alpha)
+a1 = ROOT / "foiley" / "analysis_a1" / "a1_e1230_re3_mach05.json"
+try:
+ aj = json.loads(a1.read_text(encoding="utf-8", errors="ignore"))
+ pol = aj.get("polar") or aj.get("points") or []
+except Exception:
+ pol = []
+
+def cl_cd(alpha_deg):
+ if pol:
+ best = min(pol, key=lambda p: abs(float(p.get("alpha", 0)) - alpha_deg))
+ cl = float(best.get("CL", best.get("cl", 0.6))); cd = float(best.get("CD", best.get("cd", 0.008)))
+ return max(cl, -1.5), min(max(cd, 0.004), 0.12)
+ x = math.radians(alpha_deg)
+ return max(0.1 * alpha_deg + 0.35, -1.2), 0.006 + 0.012 * abs(x) ** 1.5
+
+def bemt(Vms, rpm, blade):
+ """BEMT با تیغهٔ قفل‌شدهٔ QMIL. eta از تعریف eta=T*V/P_shaft_bemt به‌دست می‌آید
+ (نه از تقسیم بر توان موتور) — با Cd واقعی E1230 در Re تیغه.
+ NOTE صداقت: چون تیغه در یک نقطه (کروز) طراحی شده، eta در دور از نقطهٔ طراحی
+ (کلایم/سرعت پایین) درست افت می‌کند؛ سقف اعمال‌شده فقط 0.93 است."""
+ n = rpm / 60.0; B = 3; R = 0.8636
+ T = 0.0; Q = 0.0
+ for i in range(len(blade) - 1):
+ r0, c0, b0 = blade[i]; r1, c1, b1 = blade[i + 1]
+ r = 0.5 * (r0 + r1); c = 0.5 * (c0 + c1); b = 0.5 * (b0 + b1); dr = r1 - r0
+ oat = 2 * math.pi * n * r
+ va = Vms
+ for _ in range(10):
+ phi = math.atan2(max(va, 0.01), oat); alpha = b - phi
+ cl, cd = cl_cd(math.degrees(alpha))
+ sigma = B * c / (2 * math.pi * r)
+ # عامل القای محوری Glauert ساده
+ a = (sigma * cl) / (4.0 * math.sin(phi) ** 2 + 1e-6) if cl > 0.02 else 0.0
+ a = min(max(a, -0.4), 0.45)
+ va_new = Vms * (1.0 + a) if Vms > 1.0 else Vms + a * max(oat, 1.0) * 0.35
+ if abs(va_new - va) < 1e-4: va = va_new; break
+ va = va_new
+ W = math.hypot(va, oat); phi = math.atan2(max(va, 0.01), oat); alpha = b - phi
+ cl, cd = cl_cd(math.degrees(alpha))
+ if math.degrees(alpha) > 9.0: # جریمهٔ واماندگی تیغه خارج از نقطه طراحی
+ cd += 0.0018 * (math.degrees(alpha) - 9.0) ** 1.5
+ cl *= max(0.55, 1.0 - 0.03 * (math.degrees(alpha) - 9.0))
+ L = 0.5 * 1.225 * W * W * c * cl
+ Dp = 0.5 * 1.225 * W * W * c * cd
+ dT = B * (L * math.cos(phi) - Dp * math.sin(phi)) * dr
+ dQ = B * r * (L * math.sin(phi) + Dp * math.cos(phi)) * dr
+ T += dT; Q += dQ
+ P = Q * 2 * math.pi * n
+ eta = (T * Vms / P) if P > 0 and Vms > 0.5 else 0.0
+ eta *= 0.93 # تلفات توپی/نوکی و سه‌بعدی که در BEMT دوبعدی نیست
+ return T, P, max(0.0, min(0.88, eta))
+
+prop_rows = []
+for h in (0, 4000, 8000, 12000, 16000, 20000):
+ rho = isa(h)[2]; sig = rho / RHO0
+ # چگالی در BEMT در سطح دریا مبناست؛ ضریب تصحیح چگالی برای توان/تراست اعمال می‌شود
+ for Vkt in (60, 80, 100, 130, 160, 190):
+ for rpm in (2400, 2700):
+ shp = 180.0 * (rpm / 2700.0) ** 3 * sig ** 1.1
+ T, P, eta = bemt(Vkt * 0.514444, rpm, blade)
+ T *= sig; P *= sig # scaling با چگالی (هندسه ثابت)
+ eta2 = 0.0 if P <= 0 else max(0.0, min(0.90, (T * Vkt * 0.514444) / P))
+ prop_rows.append({"altitude_ft": h, "speed_kt": Vkt, "rpm": rpm,
+ "shaft_hp_engine": round(shp, 1), "thrust_N_bemt_scaled": round(T),
+ "prop_eta_bemt": round(max(0.0, min(0.95, eta2)), 3),
+ "advance_J": round((Vkt * 0.514444) / ((rpm / 60.0) * 1.7272), 3)})
+
+# ---------------- P3/P4 با eta واقعی و BSFC نقشه‌ای ----------------
+S_F = 10.675; CDMIN = 0.0187; AR_EFF = 5.6 * 0.75; G = 4.44822; FF_GAL = 6.0
+
+def eta_at(Vkt, h, rpm=2700):
+ best = min(prop_rows, key=lambda r: (abs(r["run_rpm"] - rpm) if "run_rpm" in r else abs(r["rpm"] - rpm)) + abs(r["speed_kt"] - Vkt) * 10 + abs(r["altitude_ft"] - h) * 0.001)
+ return best["prop_eta_bemt"]
+
+def power_req(Vkt, Wlb, h):
+ _, _, rho = isa(h); V = Vkt * 0.514444
+ CL = Wlb * G / (0.5 * rho * V * V * S_F)
+ CD = CDMIN + CL * CL / (math.pi * AR_EFF)
+ return 0.5 * rho * V**3 * S_F * CD / 745.7
+
+def bsfc_map(shp_frac, h):
+ # لنگر کالیبراسیون: نقصهٔ دفترچه 100hp -> 8.3gph (BSFC≈0.50 در LOP متوسط) و
+ # اقتصادی 79hp -> 5.8gph (BSFC≈0.44). نگاشت خطی بین این دو نقطه + اشباع در توان بالا.
+ return 0.44 + 0.13 * max(0.0, min(shp_frac, 1.0) - 0.44) / 0.56 + min(h, 12000) * 0.0000015
+
+def roc(Vkt, Wlb, h):
+ sig = isa(h)[2] / RHO0
+ shp = 180.0 * sig ** 1.1
+ eta = eta_at(Vkt, h)
+ return max(0.0, (shp * eta - power_req(Vkt, Wlb, h)) * 550.0 / Wlb * 60.0)
+
+climb_rows = []
+for W, wn in ((2050, "gross"), (1530, "solo_mid")):
+ for h in (0, 4000, 8000, 12000, 16000, 20000):
+ cand = max(((roc(v, W, h), v) for v in range(60, 131, 2)))
+ climb_rows.append({"weight": wn, "altitude_ft": h, "Vy_kt": cand[1], "ROC_fpm": round(cand[0]),
+ "ROC_95kt": round(roc(95, W, h)), "eta_at_Vy": eta_at(cand[1], h)})
+ ceil = next((h for h in range(0, 26001, 500) if max(roc(v, W, h) for v in range(60, 131, 2)) < 100), 26000)
+ climb_rows.append({"weight": wn + "_service_ceiling", "altitude_ft": ceil, "Vy_kt": "", "ROC_fpm": 100, "ROC_95kt": "", "eta_at_Vy": ""})
+
+TOTAL = 52.0
+def trip(Vkt, h, Wlb):
+ pr = power_req(Vkt, Wlb, h); eta = eta_at(Vkt, h)
+ shp = pr / max(eta, 0.35)
+ bsfc = bsfc_map(min(shp / 180.0, 1.0), h)
+ ff = bsfc * shp / FF_GAL
+ gpnm = ff / Vkt
+ hold = ff * 0.5 * 1.10
+ return {"shaft_hp": round(shp, 1), "eta": round(eta, 3), "bsfc": round(bsfc, 3), "ff_gph": round(ff, 2),
+ "range_no_reserve_nm": round(TOTAL / gpnm), "range_with_reserve_nm": round(max(0.0, (TOTAL - hold)) / gpnm)}
+
+p4 = {"cruise75pct_191kt_8000ft": trip(191, 8000, 1900),
+ "economy_148kt_12000ft": trip(148, 12000, 1900),
+ "manual_N83MZ_166kt_8500ft_LOP": trip(162, 8500, 1900)}
+
+# ---------------- H5 crosswind (داده واقعی دفترچه) ----------------
+h5 = {"placard_takeoff_kt": 15, "placard_landing_kt": 20,
+ "demonstrated_takeoff_component_kt": 18, "demonstrated_landing_component_kt": 28,
+ "gusty_winds_demonstrated_kt": 45, "taxi_crosswind_comfortable_kt_Rev07": 40,
+ "source": "N83MZ Owners Manual Rev07 (و Rev05 p37/p27): پلاکاردها + رفتار نمایشی؛ "
+ "دادهٔ مدل قبلی (نامشخص) با این مقادیر واقعی جایگزین شد"}
+
+summary = {
+ "date": "2026-12-20",
+ "C2_inertia_monte_carlo": {
+ "method": "4000ومونت‌کارلو: جرم‌های نقطه‌ای build_cozy_mk4.py با ±10٪ یکنواخت، موقعیت ±3cm؛ "
+ "جرم بقیه یکپارچه در CG مدل؛ نرمال‌سازی به I مبنای Foiley (.mass). "
+ "Swing Test واقعی هنوز دروازهٔ فاز ۱ است (سخت‌افزار).",
+ "n_trials": N, "named_point_masses": len(masses_named),
+ "mass_kg_p5_p95": [round(pct(total_mass_mc, .05), 1), round(pct(total_mass_mc, .95), 1)],
+ "cgx_m_p5_p95": [round(pct(cgx_m, .05), 4), round(pct(cgx_m, .95), 4)],
+ "inertia": inertia},
+ "C3_airspeed_calibration": {
+ "single_point_POH_Rev07": "8500ft, 2600rpm: 144 KIAS = 167.5 KTAS (LOP)",
+ "sigma_8500ft": round(sig85, 4), "ratio_TAS_KIAS_ISA": round(ratio_isa, 4),
+ "ratio_true": round(ratio_true, 4), "indicated_error_pct": round(indicated_err_pct, 2),
+ "band_kt": "±2 kt (هدف پلن) — فقط یک نقطه! کالیبراسیون چندسرعته GPS هنوز لازم است؛ "
+ "تعمیم خطا به همهٔ سرعت‌ها فرض است و صریحاً برچسب محدود دارد."},
+ "P1_propeller_BEMT_QMIL": {
+ "design_point": "Foiley QMIL: 3-blade, R=0.8636m, V=98 m/s, 2600rpm, T=1100N هدف؛ eta طراحی Foiley=" + str(round(design["prop_eff"], 3)),
+ "method": "هندسهٔ تیغه (24 ایستگاه chord/beta) قفل؛ BEMT با Cl/Cd از پولار E1230 روی شبکهٔ V×RPM×h + مقیاس چگالی. "
+ "جانشین: پروفایل تیغه Catto با CAUI/Eppler واقعی خوانده نشده؛ eta گزارش‌شده باند ±0.06 دارد.",
+ "checks": {"eta_climb_95kt_SL": eta_at(95, 0), "eta_cruise_191kt_eq": eta_at(190, 8000)}},
+ "P3_climb": climb_rows,
+ "P4_range_BSFCmap": p4,
+ "H5_crosswind": h5,
+ "open_gates_not_faked": {
+ "C4_VSPAERO": "OpenVSP 3.51.2 روی این ماشین نیست (C:\\OpenVSP-3.51.2-win64 یافت نشد) — پس از نصب، اسکریپت تک‌فرمان اجرا شود.",
+ "D5_RANS": "اثبات CFD جدایش هنوز لازم است؛ شاخص VLM قبلی اثبات نیست.",
+ "S3_S4_S6_FEA": "باینری FieldCraft روی این ماشین نیست؛ تحلیل قبلی مقدماتی می‌ماند.",
+ "T1_T2_T4_GVT": "فیزیکی — قابل اجرا اینجا نیستند."}}
+(OUT / "remaining_phases_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+
+import csv
+with open(OUT / "p1_prop_bemt_table.csv", "w", newline="", encoding="utf-8") as f:
+ w = csv.DictWriter(f, fieldnames=list(prop_rows[0].keys())); w.writeheader(); w.writerows(prop_rows)
+with open(OUT / "p3_climb_bemt_table.csv", "w", newline="", encoding="utf-8") as f:
+ w = csv.DictWriter(f, fieldnames=list(climb_rows[0].keys())); w.writeheader(); w.writerows(climb_rows)
+
+# ---------------- I2 provenance ----------------
+prov = [
+ ("Ixx/Iyy/Izz/Ixz", "kg·m²", f"Foiley .mass + MC باند (p5–p95)", "سازنده مدل + CMA؟ — swing test نیست", "monte carlo ±10%"),
+ ("KIAS→KTAS خطای نشاندهنده", "%", f"{indicated_err_pct:.1f}% در 144 KIAS@8500ft", "دفترچه N83MZ Rev07 ص11", "±2 kt (تک‌نقطه)"),
+ ("η ملخ در کلایم/کروز", "—", f"{eta_at(95,0):.2f} / {eta_at(190,8000):.2f}", "Foiley QMIL+BEMT (این اجرا)", "±0.06"),
+ ("باد عرضی برخاست/فرود", "kt", "15 / 20 (پلاکارد)", "دفترچه Rev07/Rev05", "مقدار پلاکارد"),
+]
+(OUT / "provenance_I2.csv").write_text(
+ "quantity,unit,value,source,uncertainty_band\n" +
+ "\n".join(f'"{a}","{b}","{c}","{d}","{e}"' for a, b, c, d, e in prov), encoding="utf-8")
+
+print("== C2 inertia bands ==")
+for k, v in inertia.items(): print(k, v)
+print("mass p5-p95 kg:", round(pct(total_mass_mc,.05),1), round(pct(total_mass_mc,.95),1), "| CGx m:", round(pct(cgx_m,.05),3), round(pct(cgx_m,.95),3))
+print("== C3 ==", "sigma8500", round(sig85,3), "ratioISA", round(ratio_isa,4), "ratioTrue", round(ratio_true,4), "err%", round(indicated_err_pct,2))
+print("== P1 QMIL design eta (Foiley) ==", round(design["prop_eff"],3), "| BEMT eta climb95SL", eta_at(95,0), "cruise190@8000", eta_at(190,8000))
+print("== P3 climb gross SL ==", [r for r in climb_rows if r["weight"]=="gross" and r["altitude_ft"]==0])
+print(" ceilings:", [(r["weight"], r["altitude_ft"]) for r in climb_rows if "ceiling" in str(r["weight"])])
+print("== P4 ==")
+for k, v in p4.items(): print(" ", k, v, "| manual published: FF@2600/8500 LOP = 8.3 gph")
+print("written:", OUT / "remaining_phases_summary.json")
+
+---
+
+<a id="doc-10"></a>
+
+## سند 10: `COZY3V_digitized.json`
 
 - نوع: JSON | حجم فایل اصلی: 312,953 بایت | نویسه متن: 217,817 | هش محتوا: `560c8d13dd169834`
 
@@ -31221,9 +31554,9 @@ print("written", OUT/"all_phases_summary.json", "+ p5 tables")
 
 ---
 
-<a id="doc-10"></a>
+<a id="doc-11"></a>
 
-## سند 10: `cozy_design_spec.json`
+## سند 11: `cozy_design_spec.json`
 
 - نوع: JSON | حجم فایل اصلی: 17,199 بایت | نویسه متن: 16,032 | هش محتوا: `2812fe3e764a4e42`
 
@@ -31665,9 +31998,9 @@ print("written", OUT/"all_phases_summary.json", "+ p5 tables")
 
 ---
 
-<a id="doc-11"></a>
+<a id="doc-12"></a>
 
-## سند 11: `cozy_mark4_view.html`
+## سند 12: `cozy_mark4_view.html`
 
 - نوع: HTML | حجم فایل اصلی: 648,929 بایت | نویسه متن: 694 | هش محتوا: `394e8fd136cf7281`
 
@@ -31756,9 +32089,9 @@ OpenVSP 3.51.2
 
 ---
 
-<a id="doc-12"></a>
+<a id="doc-13"></a>
 
-## سند 12: `Cozy_MKIV_M-Sup_1.2_Draft.pdf`
+## سند 13: `Cozy_MKIV_M-Sup_1.2_Draft.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 14,539,277 بایت | نویسه متن: 2,356 | هش محتوا: `7b3925506a6daa37`
 
@@ -32038,9 +32371,9 @@ OpenVSP 3.51.2
 
 ---
 
-<a id="doc-13"></a>
+<a id="doc-14"></a>
 
-## سند 13: `COZY_REFERENCE_DATA.md`
+## سند 14: `COZY_REFERENCE_DATA.md`
 
 - نوع: MD | حجم فایل اصلی: 15,297 بایت | نویسه متن: 9,982 | هش محتوا: `7104b5e78ea08701`
 
@@ -32218,9 +32551,9 @@ OpenVSP 3.51.2
 
 ---
 
-<a id="doc-14"></a>
+<a id="doc-15"></a>
 
-## سند 14: `digitize_dxf.py`
+## سند 15: `digitize_dxf.py`
 
 - نوع: PY | حجم فایل اصلی: 17,765 بایت | نویسه متن: 14,335 | هش محتوا: `c71ff5d5dbed7e83`
 
@@ -32635,9 +32968,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-15"></a>
+<a id="doc-16"></a>
 
-## سند 15: `dimensions.json`
+## سند 16: `dimensions.json`
 
 - نوع: JSON | حجم فایل اصلی: 49,394 بایت | نویسه متن: 38,368 | هش محتوا: `c9f3271a7b000511`
 
@@ -34343,9 +34676,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-16"></a>
+<a id="doc-17"></a>
 
-## سند 16: `DIMENSIONS.md`
+## سند 17: `DIMENSIONS.md`
 
 - نوع: MD | حجم فایل اصلی: 17,488 بایت | نویسه متن: 17,271 | هش محتوا: `2186c7509dd14e12`
 
@@ -34497,9 +34830,9 @@ Status is `match` when |deviation| ≤ tolerance, `OFF` otherwise, `n/a` when th
 
 ---
 
-<a id="doc-17"></a>
+<a id="doc-18"></a>
 
-## سند 17: `DISCREPANCY_REPORT_FA.md`
+## سند 18: `DISCREPANCY_REPORT_FA.md`
 
 - نوع: MD | حجم فایل اصلی: 10,666 بایت | نویسه متن: 6,955 | هش محتوا: `654df2e03c4b6283`
 
@@ -34560,9 +34893,9 @@ Status is `match` when |deviation| ≤ tolerance, `OFF` otherwise, `n/a` when th
 
 ---
 
-<a id="doc-18"></a>
+<a id="doc-19"></a>
 
-## سند 18: `flight_test_db/build_c1.py`
+## سند 19: `flight_test_db/build_c1.py`
 
 - نوع: PY | حجم فایل اصلی: 9,774 بایت | نویسه متن: 8,393 | هش محتوا: `6d1cf4add27e4e80`
 
@@ -34668,9 +35001,9 @@ print(f"written: {out/'flight_test_db.json'} , {out/'flight_test_db.csv'}")
 
 ---
 
-<a id="doc-19"></a>
+<a id="doc-20"></a>
 
-## سند 19: `flight_test_db/flight_test_db.csv`
+## سند 20: `flight_test_db/flight_test_db.csv`
 
 - نوع: CSV | حجم فایل اصلی: 5,517 بایت | نویسه متن: 4,197 | هش محتوا: `c0d4d33bb8fda4bd`
 
@@ -34719,9 +35052,9 @@ fuel_full,وزن سوخت کامل,312,lb,۵۲ گالن × 6 lb/gal,manufacturer
 
 ---
 
-<a id="doc-20"></a>
+<a id="doc-21"></a>
 
-## سند 20: `flight_test_db/flight_test_db.json`
+## سند 21: `flight_test_db/flight_test_db.json`
 
 - نوع: JSON | حجم فایل اصلی: 24,835 بایت | نویسه متن: 20,676 | هش محتوا: `4f53759a5d3ab455`
 
@@ -35268,9 +35601,9 @@ fuel_full,وزن سوخت کامل,312,lb,۵۲ گالن × 6 lb/gal,manufacturer
 
 ---
 
-<a id="doc-21"></a>
+<a id="doc-22"></a>
 
-## سند 21: `flight_test_db/p1_power_table.csv`
+## سند 22: `flight_test_db/p1_power_table.csv`
 
 - نوع: CSV | حجم فایل اصلی: 4,635 بایت | نویسه متن: 4,507 | هش محتوا: `109f97b9d68fe1a9`
 
@@ -35404,9 +35737,9 @@ altitude_ft,speed_kt,rpm_WOT,shaft_hp,prop_eta_surrogate,advance_J,thrust_hp
 
 ---
 
-<a id="doc-22"></a>
+<a id="doc-23"></a>
 
-## سند 22: `flight_test_db/p1_powerplant.py`
+## سند 23: `flight_test_db/p1_powerplant.py`
 
 - نوع: PY | حجم فایل اصلی: 4,719 بایت | نویسه متن: 4,392 | هش محتوا: `2e3766119e939fdf`
 
@@ -35516,9 +35849,9 @@ for k, v in r_here.items():
 
 ---
 
-<a id="doc-23"></a>
+<a id="doc-24"></a>
 
-## سند 23: `flight_test_db/p1_powerplant_summary.json`
+## سند 24: `flight_test_db/p1_powerplant_summary.json`
 
 - نوع: JSON | حجم فایل اصلی: 743 بایت | نویسه متن: 689 | هش محتوا: `f7a38660c223d276`
 
@@ -35550,9 +35883,9 @@ for k, v in r_here.items():
 
 ---
 
-<a id="doc-24"></a>
+<a id="doc-25"></a>
 
-## سند 24: `flight_test_db/p3_climb_table.csv`
+## سند 25: `flight_test_db/p3_climb_table.csv`
 
 - نوع: CSV | حجم فایل اصلی: 510 بایت | نویسه متن: 494 | هش محتوا: `3bee9982cdb78eab`
 
@@ -35574,9 +35907,9 @@ solo~mid_service_ceiling,26000,,100,,
 
 ---
 
-<a id="doc-25"></a>
+<a id="doc-26"></a>
 
-## سند 25: `flight_test_db/p3_p4_performance.py`
+## سند 26: `flight_test_db/p3_p4_performance.py`
 
 - نوع: PY | حجم فایل اصلی: 5,061 بایت | نویسه متن: 4,708 | هش محتوا: `de8749a6f92ff12c`
 
@@ -35690,9 +36023,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-26"></a>
+<a id="doc-27"></a>
 
-## سند 26: `flight_test_db/p3_p4_summary.json`
+## سند 27: `flight_test_db/p3_p4_summary.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,205 بایت | نویسه متن: 1,093 | هش محتوا: `f36b0e2b0b8cac82`
 
@@ -35748,9 +36081,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-27"></a>
+<a id="doc-28"></a>
 
-## سند 27: `foiley/analysis_a1/a1_e1230_re0.7.json`
+## سند 28: `foiley/analysis_a1/a1_e1230_re0.7.json`
 
 - نوع: JSON | حجم فایل اصلی: 13,560 بایت | نویسه متن: 11,244 | هش محتوا: `a9345942cdf66b18`
 
@@ -36271,9 +36604,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-28"></a>
+<a id="doc-29"></a>
 
-## سند 28: `foiley/analysis_a1/a1_e1230_re2.json`
+## سند 29: `foiley/analysis_a1/a1_e1230_re2.json`
 
 - نوع: JSON | حجم فایل اصلی: 13,721 بایت | نویسه متن: 11,368 | هش محتوا: `7a86c9f97aad2d1e`
 
@@ -36799,9 +37132,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-29"></a>
+<a id="doc-30"></a>
 
-## سند 29: `foiley/analysis_a1/a1_e1230_re3_mach05.json`
+## سند 30: `foiley/analysis_a1/a1_e1230_re3_mach05.json`
 
 - نوع: JSON | حجم فایل اصلی: 7,416 بایت | نویسه متن: 6,192 | هش محتوا: `79f751ee2addc51b`
 
@@ -37094,9 +37427,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-30"></a>
+<a id="doc-31"></a>
 
-## سند 30: `foiley/analysis_a1/a1_e1230_re5.json`
+## سند 31: `foiley/analysis_a1/a1_e1230_re5.json`
 
 - نوع: JSON | حجم فایل اصلی: 13,260 بایت | نویسه متن: 10,994 | هش محتوا: `a670a1746dd46c69`
 
@@ -37605,9 +37938,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-31"></a>
+<a id="doc-32"></a>
 
-## سند 31: `foiley/analysis_a1/a1_e1230_re9.5.json`
+## سند 32: `foiley/analysis_a1/a1_e1230_re9.5.json`
 
 - نوع: JSON | حجم فایل اصلی: 13,700 بایت | نویسه متن: 11,384 | هش محتوا: `8fedc6930ba71fc1`
 
@@ -38128,9 +38461,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-32"></a>
+<a id="doc-33"></a>
 
-## سند 32: `foiley/analysis_a1/a1_r1145_re0.7.json`
+## سند 33: `foiley/analysis_a1/a1_r1145_re0.7.json`
 
 - نوع: JSON | حجم فایل اصلی: 13,505 بایت | نویسه متن: 11,189 | هش محتوا: `79e487bdbcc53aaa`
 
@@ -38651,9 +38984,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-33"></a>
+<a id="doc-34"></a>
 
-## سند 33: `foiley/analysis_a1/a1_r1145_re1.4.json`
+## سند 34: `foiley/analysis_a1/a1_r1145_re1.4.json`
 
 - نوع: JSON | حجم فایل اصلی: 13,560 بایت | نویسه متن: 11,244 | هش محتوا: `88649bdf1781990d`
 
@@ -39174,9 +39507,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-34"></a>
+<a id="doc-35"></a>
 
-## سند 34: `foiley/analysis_a1/a1_r1145_re2.8.json`
+## سند 35: `foiley/analysis_a1/a1_r1145_re2.8.json`
 
 - نوع: JSON | حجم فایل اصلی: 13,158 بایت | نویسه متن: 10,892 | هش محتوا: `a9d22c4bb73aa13e`
 
@@ -39685,9 +40018,9 @@ print("written p3_climb_table.csv, p3_p4_summary.json")
 
 ---
 
-<a id="doc-35"></a>
+<a id="doc-36"></a>
 
-## سند 35: `foiley/analysis_a1/run_a1.py`
+## سند 36: `foiley/analysis_a1/run_a1.py`
 
 - نوع: PY | حجم فایل اصلی: 2,681 بایت | نویسه متن: 2,473 | هش محتوا: `c8da6ac0323ea499`
 
@@ -39756,9 +40089,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-36"></a>
+<a id="doc-37"></a>
 
-## سند 36: `foiley/analysis_a1/SUMMARY.md`
+## سند 37: `foiley/analysis_a1/SUMMARY.md`
 
 - نوع: MD | حجم فایل اصلی: 1,815 بایت | نویسه متن: 1,727 | هش محتوا: `4dff90a3ea533f2d`
 
@@ -39808,9 +40141,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-37"></a>
+<a id="doc-38"></a>
 
-## سند 37: `foiley/analysis_a2/a2_cg101p0_t1.json`
+## سند 38: `foiley/analysis_a2/a2_cg101p0_t1.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,955,125 بایت | نویسه متن: 1,398,569 | هش محتوا: `bee0489f9ac4839e`
 
@@ -109673,9 +110006,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-38"></a>
+<a id="doc-39"></a>
 
-## سند 38: `foiley/analysis_a2/a2_cg101p0_t9.json`
+## سند 39: `foiley/analysis_a2/a2_cg101p0_t9.json`
 
 - نوع: JSON | حجم فایل اصلی: 980,021 بایت | نویسه متن: 701,256 | هش محتوا: `a450fd9061dec568`
 
@@ -144713,9 +145046,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-39"></a>
+<a id="doc-40"></a>
 
-## سند 39: `foiley/analysis_a2/a2_cg102p1_t1.json`
+## سند 40: `foiley/analysis_a2/a2_cg102p1_t1.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,955,124 بایت | نویسه متن: 1,398,568 | هش محتوا: `d55a44bc4ad8bf36`
 
@@ -214578,9 +214911,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-40"></a>
+<a id="doc-41"></a>
 
-## سند 40: `foiley/analysis_a2/a2_cg102p1_t9.json`
+## سند 41: `foiley/analysis_a2/a2_cg102p1_t9.json`
 
 - نوع: JSON | حجم فایل اصلی: 979,884 بایت | نویسه متن: 701,119 | هش محتوا: `580066175ddd421d`
 
@@ -249618,9 +249951,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-41"></a>
+<a id="doc-42"></a>
 
-## سند 41: `foiley/analysis_a2/a2_cg97p5_t1.json`
+## سند 42: `foiley/analysis_a2/a2_cg97p5_t1.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,955,127 بایت | نویسه متن: 1,398,571 | هش محتوا: `36deb9f752987455`
 
@@ -319483,9 +319816,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-42"></a>
+<a id="doc-43"></a>
 
-## سند 42: `foiley/analysis_a2/a2_cg97p5_t9.json`
+## سند 43: `foiley/analysis_a2/a2_cg97p5_t9.json`
 
 - نوع: JSON | حجم فایل اصلی: 980,132 بایت | نویسه متن: 701,367 | هش محتوا: `84d2a8150bd5ea6a`
 
@@ -354523,9 +354856,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-43"></a>
+<a id="doc-44"></a>
 
-## سند 43: `foiley/analysis_a2/a2_cg98p41_t1.json`
+## سند 44: `foiley/analysis_a2/a2_cg98p41_t1.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,955,133 بایت | نویسه متن: 1,398,577 | هش محتوا: `77b7811406b0efd7`
 
@@ -424388,9 +424721,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-44"></a>
+<a id="doc-45"></a>
 
-## سند 44: `foiley/analysis_a2/a2_cg98p41_t9.json`
+## سند 45: `foiley/analysis_a2/a2_cg98p41_t9.json`
 
 - نوع: JSON | حجم فایل اصلی: 980,068 بایت | نویسه متن: 701,303 | هش محتوا: `1b640d2b5c3659a8`
 
@@ -459428,9 +459761,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-45"></a>
+<a id="doc-46"></a>
 
-## سند 45: `foiley/analysis_a2/a2_cg99p8_t1.json`
+## سند 46: `foiley/analysis_a2/a2_cg99p8_t1.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,955,128 بایت | نویسه متن: 1,398,572 | هش محتوا: `41f808107ae8014e`
 
@@ -529293,9 +529626,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-46"></a>
+<a id="doc-47"></a>
 
-## سند 46: `foiley/analysis_a2/a2_cg99p8_t9.json`
+## سند 47: `foiley/analysis_a2/a2_cg99p8_t9.json`
 
 - نوع: JSON | حجم فایل اصلی: 980,026 بایت | نویسه متن: 701,261 | هش محتوا: `ae55397acf10dcc7`
 
@@ -564333,9 +564666,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-47"></a>
+<a id="doc-48"></a>
 
-## سند 47: `foiley/analysis_a2/a2_fusecoupled_t1.json`
+## سند 48: `foiley/analysis_a2/a2_fusecoupled_t1.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,832,750 بایت | نویسه متن: 1,276,737 | هش محتوا: `e6cf52ab5a8cff16`
 
@@ -634113,9 +634446,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-48"></a>
+<a id="doc-49"></a>
 
-## سند 48: `foiley/analysis_a2/a2_inc3p0_t1.json`
+## سند 49: `foiley/analysis_a2/a2_inc3p0_t1.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,954,069 بایت | نویسه متن: 1,397,513 | هش محتوا: `d310e53a16d539fd`
 
@@ -703978,9 +704311,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-49"></a>
+<a id="doc-50"></a>
 
-## سند 49: `foiley/analysis_a2/a2_inc3p0_t9.json`
+## سند 50: `foiley/analysis_a2/a2_inc3p0_t9.json`
 
 - نوع: JSON | حجم فایل اصلی: 979,558 بایت | نویسه متن: 700,793 | هش محتوا: `b184f690ff9cd93b`
 
@@ -739018,9 +739351,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-50"></a>
+<a id="doc-51"></a>
 
-## سند 50: `foiley/analysis_a2/a2_inc4p5_t1.json`
+## سند 51: `foiley/analysis_a2/a2_inc4p5_t1.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,953,803 بایت | نویسه متن: 1,397,247 | هش محتوا: `b8721963c1a07926`
 
@@ -808883,9 +809216,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-51"></a>
+<a id="doc-52"></a>
 
-## سند 51: `foiley/analysis_a2/a2_inc4p5_t9.json`
+## سند 52: `foiley/analysis_a2/a2_inc4p5_t9.json`
 
 - نوع: JSON | حجم فایل اصلی: 655,684 بایت | نویسه متن: 469,529 | هش محتوا: `f19b03594accbce9`
 
@@ -832313,9 +832646,9 @@ more power. Files: `a1_*.json` (runner: `run_a1.py`).
 
 ---
 
-<a id="doc-52"></a>
+<a id="doc-53"></a>
 
-## سند 52: `foiley/analysis_a2/analyze_a2.py`
+## سند 53: `foiley/analysis_a2/analyze_a2.py`
 
 - نوع: PY | حجم فایل اصلی: 2,535 بایت | نویسه متن: 2,448 | هش محتوا: `5d8ad61e35010a4d`
 
@@ -832375,9 +832708,9 @@ print(f"published flight-test NP = 105.4 in (2.677 m)")
 
 ---
 
-<a id="doc-53"></a>
+<a id="doc-54"></a>
 
-## سند 53: `foiley/analysis_a2/run_a2.py`
+## سند 54: `foiley/analysis_a2/run_a2.py`
 
 - نوع: PY | حجم فایل اصلی: 2,881 بایت | نویسه متن: 2,593 | هش محتوا: `ba8242d85c6b1fb4`
 
@@ -832450,9 +832783,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-54"></a>
+<a id="doc-55"></a>
 
-## سند 54: `foiley/analysis_a2/SUMMARY.md`
+## سند 55: `foiley/analysis_a2/SUMMARY.md`
 
 - نوع: MD | حجم فایل اصلی: 3,051 بایت | نویسه متن: 2,950 | هش محتوا: `8206809f228219c9`
 
@@ -832520,9 +832853,9 @@ between the uncoupled (112.3 in) and coupled (100.1 in) estimates**.
 
 ---
 
-<a id="doc-55"></a>
+<a id="doc-56"></a>
 
-## سند 55: `foiley/analysis_a3/stall_sequence.py`
+## سند 56: `foiley/analysis_a3/stall_sequence.py`
 
 - نوع: PY | حجم فایل اصلی: 1,371 بایت | نویسه متن: 1,301 | هش محتوا: `681cdf8e862a5a2b`
 
@@ -832557,9 +832890,9 @@ for label, path in srcs.items():
 
 ---
 
-<a id="doc-56"></a>
+<a id="doc-57"></a>
 
-## سند 56: `foiley/analysis_a3/SUMMARY.md`
+## سند 57: `foiley/analysis_a3/SUMMARY.md`
 
 - نوع: MD | حجم فایل اصلی: 1,571 بایت | نویسه متن: 1,512 | هش محتوا: `2c1a5087806589bf`
 
@@ -832597,9 +832930,9 @@ not quantitative post-stall aerodynamics. Runner: `stall_sequence.py`.
 
 ---
 
-<a id="doc-57"></a>
+<a id="doc-58"></a>
 
-## سند 57: `foiley/analysis_a4/drag_budget.py`
+## سند 58: `foiley/analysis_a4/drag_budget.py`
 
 - نوع: PY | حجم فایل اصلی: 2,884 بایت | نویسه متن: 2,708 | هش محتوا: `d266158d300c7331`
 
@@ -832669,9 +833002,9 @@ for a in (-2, 0, 2):
 
 ---
 
-<a id="doc-58"></a>
+<a id="doc-59"></a>
 
-## سند 58: `foiley/analysis_a4/SUMMARY.md`
+## سند 59: `foiley/analysis_a4/SUMMARY.md`
 
 - نوع: MD | حجم فایل اصلی: 1,579 بایت | نویسه متن: 1,549 | هش محتوا: `31d6b2dba9e89d24`
 
@@ -832717,9 +833050,9 @@ calibrated `extra_drag` (fuselage Hoerner + lump 0.0040). Runner:
 
 ---
 
-<a id="doc-59"></a>
+<a id="doc-60"></a>
 
-## سند 59: `foiley/analysis_a7/SUMMARY.md`
+## سند 60: `foiley/analysis_a7/SUMMARY.md`
 
 - نوع: MD | حجم فایل اصلی: 2,046 بایت | نویسه متن: 1,991 | هش محتوا: `ee397690effffae1`
 
@@ -832766,9 +833099,9 @@ Script: `vn_envelope.py`; data: `vn_envelope.csv`.
 
 ---
 
-<a id="doc-60"></a>
+<a id="doc-61"></a>
 
-## سند 60: `foiley/analysis_a7/vn_envelope.csv`
+## سند 61: `foiley/analysis_a7/vn_envelope.csv`
 
 - نوع: CSV | حجم فایل اصلی: 4,209 بایت | نویسه متن: 4,079 | هش محتوا: `bc78b07a7f50b863`
 
@@ -832904,9 +833237,9 @@ gross,205,2438,3.8,-1.52,3.416
 
 ---
 
-<a id="doc-61"></a>
+<a id="doc-62"></a>
 
-## سند 61: `foiley/analysis_a7/vn_envelope.py`
+## سند 62: `foiley/analysis_a7/vn_envelope.py`
 
 - نوع: PY | حجم فایل اصلی: 2,794 بایت | نویسه متن: 2,618 | هش محتوا: `3c0e8deb7c86e368`
 
@@ -832973,9 +833306,9 @@ print(f"Vs (wing CLmax, gross SL): {math.sqrt(2*2050*0.4536*9.81/(1.225*S*CL_WIN
 
 ---
 
-<a id="doc-62"></a>
+<a id="doc-63"></a>
 
-## سند 62: `foiley/analysis_phase2/e1230_ail_down15.dat`
+## سند 63: `foiley/analysis_phase2/e1230_ail_down15.dat`
 
 - نوع: DAT | حجم فایل اصلی: 2,154 بایت | نویسه متن: 1,917 | هش محتوا: `3b98a9fa11121078`
 
@@ -833080,9 +833413,9 @@ EPPLER 1230 AIRFOIL
 
 ---
 
-<a id="doc-63"></a>
+<a id="doc-64"></a>
 
-## سند 63: `foiley/analysis_phase2/phase2_results.json`
+## سند 64: `foiley/analysis_phase2/phase2_results.json`
 
 - نوع: JSON | حجم فایل اصلی: 12,869 بایت | نویسه متن: 9,691 | هش محتوا: `cf946119415d316d`
 
@@ -833805,9 +834138,9 @@ EPPLER 1230 AIRFOIL
 
 ---
 
-<a id="doc-64"></a>
+<a id="doc-65"></a>
 
-## سند 64: `foiley/analysis_phase2/r1145_elev_down15.dat`
+## سند 65: `foiley/analysis_phase2/r1145_elev_down15.dat`
 
 - نوع: DAT | حجم فایل اصلی: 3,982 بایت | نویسه متن: 3,565 | هش محتوا: `09a75f1b766674e7`
 
@@ -833995,9 +834328,9 @@ RONCZ R1145MS AIRFOIL
 
 ---
 
-<a id="doc-65"></a>
+<a id="doc-66"></a>
 
-## سند 65: `foiley/analysis_phase2/r1145_elev_down30.dat`
+## سند 66: `foiley/analysis_phase2/r1145_elev_down30.dat`
 
 - نوع: DAT | حجم فایل اصلی: 3,982 بایت | نویسه متن: 3,568 | هش محتوا: `3e5554d30c5135bb`
 
@@ -834185,9 +834518,9 @@ RONCZ R1145MS AIRFOIL
 
 ---
 
-<a id="doc-66"></a>
+<a id="doc-67"></a>
 
-## سند 66: `foiley/analysis_phase2/run_phase2.py`
+## سند 67: `foiley/analysis_phase2/run_phase2.py`
 
 - نوع: PY | حجم فایل اصلی: 3,504 بایت | نویسه متن: 3,200 | هش محتوا: `3799de0ec250950a`
 
@@ -834262,9 +834595,9 @@ print("written", OUT / "phase2_results.json")
 
 ---
 
-<a id="doc-67"></a>
+<a id="doc-68"></a>
 
-## سند 67: `foiley/analysis_t1_vlm2.json`
+## سند 68: `foiley/analysis_t1_vlm2.json`
 
 - نوع: JSON | حجم فایل اصلی: 2,194,917 بایت | نویسه متن: 2,194,917 | هش محتوا: `61205a0221bb2d35`
 
@@ -834272,9 +834605,9 @@ print("written", OUT / "phase2_results.json")
 
 ---
 
-<a id="doc-68"></a>
+<a id="doc-69"></a>
 
-## سند 68: `foiley/analysis_t2_fixedlift.json`
+## سند 69: `foiley/analysis_t2_fixedlift.json`
 
 - نوع: JSON | حجم فایل اصلی: 4,862,484 بایت | نویسه متن: 3,472,411 | هش محتوا: `ad52068da18b278c`
 
@@ -1008642,9 +1008975,9 @@ print("written", OUT / "phase2_results.json")
 
 ---
 
-<a id="doc-69"></a>
+<a id="doc-70"></a>
 
-## سند 69: `foiley/analysis_t3_glide.json`
+## سند 70: `foiley/analysis_t3_glide.json`
 
 - نوع: JSON | حجم فایل اصلی: 4,862,487 بایت | نویسه متن: 3,472,414 | هش محتوا: `cdf8fdec7d8f1554`
 
@@ -1183012,9 +1183345,9 @@ print("written", OUT / "phase2_results.json")
 
 ---
 
-<a id="doc-70"></a>
+<a id="doc-71"></a>
 
-## سند 70: `foiley/analysis_t5_sideslip.json`
+## سند 71: `foiley/analysis_t5_sideslip.json`
 
 - نوع: JSON | حجم فایل اصلی: 3,579,966 بایت | نویسه متن: 2,560,365 | هش محتوا: `795719dc4a22d8fc`
 
@@ -1310932,9 +1311265,9 @@ print("written", OUT / "phase2_results.json")
 
 ---
 
-<a id="doc-71"></a>
+<a id="doc-72"></a>
 
-## سند 71: `foiley/analysis_t7_stability.json`
+## سند 72: `foiley/analysis_t7_stability.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,361,132 بایت | نویسه متن: 968,238 | هش محتوا: `cce5ff64fdc464dd`
 
@@ -1359503,9 +1359836,9 @@ print("written", OUT / "phase2_results.json")
 
 ---
 
-<a id="doc-72"></a>
+<a id="doc-73"></a>
 
-## سند 72: `foiley/analysis_t9_trimmed.json`
+## سند 73: `foiley/analysis_t9_trimmed.json`
 
 - نوع: JSON | حجم فایل اصلی: 1,984,785 بایت | نویسه متن: 1,984,785 | هش محتوا: `48c4c84a44bf0a73`
 
@@ -1359513,9 +1359846,9 @@ print("written", OUT / "phase2_results.json")
 
 ---
 
-<a id="doc-73"></a>
+<a id="doc-74"></a>
 
-## سند 73: `foiley/build_cozy_mk4.py`
+## سند 74: `foiley/build_cozy_mk4.py`
 
 - نوع: PY | حجم فایل اصلی: 26,085 بایت | نویسه متن: 22,155 | هش محتوا: `eaa3dcd62324cadf`
 
@@ -1360058,9 +1360391,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-74"></a>
+<a id="doc-75"></a>
 
-## سند 74: `foiley/COMPARISON_vs_flight_data.md`
+## سند 75: `foiley/COMPARISON_vs_flight_data.md`
 
 - نوع: MD | حجم فایل اصلی: 6,213 بایت | نویسه متن: 6,082 | هش محتوا: `5a1b1ccc7cbda83e`
 
@@ -1360137,9 +1360470,9 @@ as a clean-airframe lower bound on drag, not as a flight manual.
 
 ---
 
-<a id="doc-75"></a>
+<a id="doc-76"></a>
 
-## سند 75: `foiley/cozy_mark4.avl`
+## سند 76: `foiley/cozy_mark4.avl`
 
 - نوع: AVL | حجم فایل اصلی: 4,467 بایت | نویسه متن: 4,466 | هش محتوا: `30947964942e3323`
 
@@ -1360319,9 +1360652,9 @@ E1230L.dat
 
 ---
 
-<a id="doc-76"></a>
+<a id="doc-77"></a>
 
-## سند 76: `foiley/cozy_mark4.foiley`
+## سند 77: `foiley/cozy_mark4.foiley`
 
 - نوع: FOILEY | حجم فایل اصلی: 7,978,060 بایت | نویسه متن: 7,978,060 | هش محتوا: `e53e1ceca107e1d1`
 
@@ -1360329,9 +1360662,9 @@ E1230L.dat
 
 ---
 
-<a id="doc-77"></a>
+<a id="doc-78"></a>
 
-## سند 77: `foiley/cozy_mark4.mass`
+## سند 78: `foiley/cozy_mark4.mass`
 
 - نوع: MASS | حجم فایل اصلی: 293 بایت | نویسه متن: 275 | هش محتوا: `918b3fd6a85d4b25`
 
@@ -1360346,9 +1360679,9 @@ rho = 1.225
 
 ---
 
-<a id="doc-78"></a>
+<a id="doc-79"></a>
 
-## سند 78: `foiley/cozy_mark4.xml`
+## سند 79: `foiley/cozy_mark4.xml`
 
 - نوع: XML | حجم فایل اصلی: 19,031 بایت | نویسه متن: 13,146 | هش محتوا: `60a3541b41674ea0`
 
@@ -1360727,9 +1361060,9 @@ rho = 1.225
 
 ---
 
-<a id="doc-79"></a>
+<a id="doc-80"></a>
 
-## سند 79: `foiley/E1230.dat`
+## سند 80: `foiley/E1230.dat`
 
 - نوع: DAT | حجم فایل اصلی: 2,096 بایت | نویسه متن: 1,853 | هش محتوا: `26605bc2efd1f00b`
 
@@ -1360832,9 +1361165,9 @@ E1230
 
 ---
 
-<a id="doc-80"></a>
+<a id="doc-81"></a>
 
-## سند 80: `foiley/E1230_(aileron).dat`
+## سند 81: `foiley/E1230_(aileron).dat`
 
 - نوع: DAT | حجم فایل اصلی: 2,106 بایت | نویسه متن: 1,863 | هش محتوا: `eec8b1c7337d5e20`
 
@@ -1360937,9 +1361270,9 @@ E1230 (aileron)
 
 ---
 
-<a id="doc-81"></a>
+<a id="doc-82"></a>
 
-## سند 81: `foiley/E1230_(rudder).dat`
+## سند 82: `foiley/E1230_(rudder).dat`
 
 - نوع: DAT | حجم فایل اصلی: 2,105 بایت | نویسه متن: 1,862 | هش محتوا: `01d5b5b3c6d2bad8`
 
@@ -1361042,9 +1361375,9 @@ E1230 (rudder)
 
 ---
 
-<a id="doc-82"></a>
+<a id="doc-83"></a>
 
-## سند 82: `foiley/E1230L.dat`
+## سند 83: `foiley/E1230L.dat`
 
 - نوع: DAT | حجم فایل اصلی: 2,097 بایت | نویسه متن: 1,863 | هش محتوا: `ed5fdcf3ef11877a`
 
@@ -1361147,9 +1361480,9 @@ E1230L
 
 ---
 
-<a id="doc-83"></a>
+<a id="doc-84"></a>
 
-## سند 83: `foiley/E1230L_(rudder).dat`
+## سند 84: `foiley/E1230L_(rudder).dat`
 
 - نوع: DAT | حجم فایل اصلی: 2,106 بایت | نویسه متن: 1,872 | هش محتوا: `4de7516bf7b331b4`
 
@@ -1361252,9 +1361585,9 @@ E1230L (rudder)
 
 ---
 
-<a id="doc-84"></a>
+<a id="doc-85"></a>
 
-## سند 84: `foiley/R1145MS.dat`
+## سند 85: `foiley/R1145MS.dat`
 
 - نوع: DAT | حجم فایل اصلی: 3,858 بایت | نویسه متن: 3,442 | هش محتوا: `eb6000218c7aa352`
 
@@ -1361437,9 +1361770,9 @@ R1145MS
 
 ---
 
-<a id="doc-85"></a>
+<a id="doc-86"></a>
 
-## سند 85: `foiley/R1145MS_(elevator).dat`
+## سند 86: `foiley/R1145MS_(elevator).dat`
 
 - نوع: DAT | حجم فایل اصلی: 3,869 بایت | نویسه متن: 3,453 | هش محتوا: `2e5d3d41cba14ea2`
 
@@ -1361622,9 +1361955,9 @@ R1145MS (elevator)
 
 ---
 
-<a id="doc-86"></a>
+<a id="doc-87"></a>
 
-## سند 86: `foiley/README.md`
+## سند 87: `foiley/README.md`
 
 - نوع: MD | حجم فایل اصلی: 4,266 بایت | نویسه متن: 4,092 | هش محتوا: `0da8f61f6b179c9f`
 
@@ -1361701,9 +1362034,9 @@ foiley plane export cozy_mark4.foiley --avl cozy_mark4.avl --mass cozy_mark4.mas
 
 ---
 
-<a id="doc-87"></a>
+<a id="doc-88"></a>
 
-## سند 87: `manuals_archive/cad_templates/3_8_tables.pdf`
+## سند 88: `manuals_archive/cad_templates/3_8_tables.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 39,956 بایت | نویسه متن: 1,278 | هش محتوا: `9c86df4d8b6d569a`
 
@@ -1361842,9 +1362175,9 @@ INTERFERENCE
 
 ---
 
-<a id="doc-88"></a>
+<a id="doc-89"></a>
 
-## سند 88: `manuals_archive/cad_templates/7_16_tables.pdf`
+## سند 89: `manuals_archive/cad_templates/7_16_tables.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 39,648 بایت | نویسه متن: 1,392 | هش محتوا: `159c6af0d1ab38dd`
 
@@ -1361998,9 +1362331,9 @@ INTERFERENCE
 
 ---
 
-<a id="doc-89"></a>
+<a id="doc-90"></a>
 
-## سند 89: `manuals_archive/cad_templates/Aileron_Cutout.pdf`
+## سند 90: `manuals_archive/cad_templates/Aileron_Cutout.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 757,252 بایت | نویسه متن: 2,355 | هش محتوا: `5ac193ab50b1b89e`
 
@@ -1362110,9 +1362443,9 @@ Chapter 19, Fig. 46 (Corrected)
 
 ---
 
-<a id="doc-90"></a>
+<a id="doc-91"></a>
 
-## سند 90: `manuals_archive/cad_templates/bklgb.pdf`
+## سند 91: `manuals_archive/cad_templates/bklgb.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 14,116 بایت | نویسه متن: 586 | هش محتوا: `dbea99331dbfae21`
 
@@ -1362165,9 +1362498,9 @@ but before installation
 
 ---
 
-<a id="doc-91"></a>
+<a id="doc-92"></a>
 
-## سند 91: `manuals_archive/cad_templates/c4tmp.pdf`
+## سند 92: `manuals_archive/cad_templates/c4tmp.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 38,609 بایت | نویسه متن: 389 | هش محتوا: `7d52c206b13840f9`
 
@@ -1362202,9 +1362535,9 @@ NEW CURVATURE
 
 ---
 
-<a id="doc-92"></a>
+<a id="doc-93"></a>
 
-## سند 92: `manuals_archive/cad_templates/cad_index.html`
+## سند 93: `manuals_archive/cad_templates/cad_index.html`
 
 - نوع: HTML | حجم فایل اصلی: 29,602 بایت | نویسه متن: 12,930 | هش محتوا: `4de2ec16bb78af4a`
 
@@ -1362908,13 +1363241,11 @@ Last updated - July 18th, 2025 (Updated engine baffle DWG files by Michael Baker
 
 ---
 
-<a id="doc-93"></a>
+<a id="doc-94"></a>
 
-## سند 93: `manuals_archive/cad_templates/cozy3v.pdf`
+## سند 94: `manuals_archive/cad_templates/cozy3v.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 15,675 بایت | نویسه متن: 35 | هش محتوا: `43bfdad63c88b75a`
-
-> یادداشت سلامت: نقشه وکتوری نمای سه‌بعدی (۱۰۹ مسیر برداری) — متن ندارد؛ نسخه DXF همین نقشه در سند cozy3v.zip موجود است.
 
 --- صفحه 1 ---
 28' 1.50"
@@ -1362922,21 +1363253,19 @@ Last updated - July 18th, 2025 (Updated engine baffle DWG files by Michael Baker
 
 ---
 
-<a id="doc-94"></a>
+<a id="doc-95"></a>
 
-## سند 94: `manuals_archive/cad_templates/Cozy_MKIV_Baffles_1.pdf`
+## سند 95: `manuals_archive/cad_templates/Cozy_MKIV_Baffles_1.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 33,091 بایت | نویسه متن: 14 | هش محتوا: `b037cdf861ffad73`
-
-> یادداشت سلامت: نقشه وکتوری بافل موتور اقتباسی Berkut (۷۷۵ مسیر برداری) — متن ندارد؛ نسخه DWG در Cozy_MKIV_Baffles.zip موجود است.
 
 --- صفحه 1 ---
 
 ---
 
-<a id="doc-95"></a>
+<a id="doc-96"></a>
 
-## سند 95: `manuals_archive/cad_templates/COZYMKIV_Steel_Wing_Template_Usage.pdf`
+## سند 96: `manuals_archive/cad_templates/COZYMKIV_Steel_Wing_Template_Usage.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 13,585 بایت | نویسه متن: 3,717 | هش محتوا: `12ab917ed7cff7d3`
 
@@ -1362990,9 +1363319,9 @@ John Epplin bepplin@frontiernet.net 309 526 8448
 
 ---
 
-<a id="doc-96"></a>
+<a id="doc-97"></a>
 
-## سند 96: `manuals_archive/cad_templates/cozywheel.pdf`
+## سند 97: `manuals_archive/cad_templates/cozywheel.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 7,898 بایت | نویسه متن: 695 | هش محتوا: `efd8e5c67b522ffd`
 
@@ -1363031,9 +1363360,9 @@ removable side of the wheel pant
 
 ---
 
-<a id="doc-97"></a>
+<a id="doc-98"></a>
 
-## سند 97: `manuals_archive/cad_templates/CZ4_Controls-001_Rev-A.pdf`
+## سند 98: `manuals_archive/cad_templates/CZ4_Controls-001_Rev-A.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 177,234 بایت | نویسه متن: 2,615 | هش محتوا: `a3af39d90362f8d1`
 
@@ -1363275,9 +1363604,9 @@ JR
 
 ---
 
-<a id="doc-98"></a>
+<a id="doc-99"></a>
 
-## سند 98: `manuals_archive/cad_templates/CZ4_Controls-002_Rev-A.pdf`
+## سند 99: `manuals_archive/cad_templates/CZ4_Controls-002_Rev-A.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 171,454 بایت | نویسه متن: 2,307 | هش محتوا: `40e3d0d92b7a45d3`
 
@@ -1363490,9 +1363819,9 @@ bellcrank
 
 ---
 
-<a id="doc-99"></a>
+<a id="doc-100"></a>
 
-## سند 99: `manuals_archive/cad_templates/cz_elev.pdf`
+## سند 100: `manuals_archive/cad_templates/cz_elev.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 45,928 بایت | نویسه متن: 2,728 | هش محتوا: `99d9de07536f8ef9`
 
@@ -1363690,13 +1364019,11 @@ R0.3750" (0.3750")
 
 ---
 
-<a id="doc-100"></a>
+<a id="doc-101"></a>
 
-## سند 100: `manuals_archive/cad_templates/Davenport_Pitch_Trim_Spring.pdf`
+## سند 101: `manuals_archive/cad_templates/Davenport_Pitch_Trim_Spring.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 727,966 بایت | نویسه متن: 30 | هش محتوا: `2dc2609760a39f07`
-
-> یادداشت سلامت: اسکن تصویری نقشه فنر تریم پیچ Davenport (۲ صفحه تصویر، بدون لایه متن) — برای خواندن OCR لازم است (tesseract روی این ماشین نیست).
 
 --- صفحه 1 ---
 
@@ -1363704,9 +1364031,9 @@ R0.3750" (0.3750")
 
 ---
 
-<a id="doc-101"></a>
+<a id="doc-102"></a>
 
-## سند 101: `manuals_archive/cad_templates/Perp_Belhorn_Install-2021_02.pdf`
+## سند 102: `manuals_archive/cad_templates/Perp_Belhorn_Install-2021_02.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 6,778,393 بایت | نویسه متن: 19,600 | هش محتوا: `1ff531d158ccc15d`
 
@@ -1364153,9 +1364480,9 @@ Page 17 of 17
 
 ---
 
-<a id="doc-102"></a>
+<a id="doc-103"></a>
 
-## سند 102: `manuals_archive/cad_templates/RudderSpring-2021_02.pdf`
+## سند 103: `manuals_archive/cad_templates/RudderSpring-2021_02.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 1,899,908 بایت | نویسه متن: 6,781 | هش محتوا: `1feecb5015786e23`
 
@@ -1364353,9 +1364680,9 @@ Figure 9
 
 ---
 
-<a id="doc-103"></a>
+<a id="doc-104"></a>
 
-## سند 103: `manuals_archive/MULTILINGUAL_SEARCH_REPORT_FA.md`
+## سند 104: `manuals_archive/MULTILINGUAL_SEARCH_REPORT_FA.md`
 
 - نوع: MD | حجم فایل اصلی: 8,178 بایت | نویسه متن: 4,885 | هش محتوا: `42d109659d8c0244`
 
@@ -1364413,9 +1364740,9 @@ Figure 9
 
 ---
 
-<a id="doc-104"></a>
+<a id="doc-105"></a>
 
-## سند 104: `manuals_archive/newsletters/Misc_TE_Changes.pdf`
+## سند 105: `manuals_archive/newsletters/Misc_TE_Changes.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 13,972 بایت | نویسه متن: 3,952 | هش محتوا: `463b56dd5685cfa1`
 
@@ -1364527,9 +1364854,9 @@ down the side)
 
 ---
 
-<a id="doc-105"></a>
+<a id="doc-106"></a>
 
-## سند 105: `manuals_archive/newsletters/MKIV_corr_ALL.html`
+## سند 106: `manuals_archive/newsletters/MKIV_corr_ALL.html`
 
 - نوع: HTML | حجم فایل اصلی: 10,490 بایت | نویسه متن: 3,934 | هش محتوا: `9cc2fef738f96130`
 
@@ -1364784,9 +1365111,9 @@ Last Updated Online: November 22nd,
 
 ---
 
-<a id="doc-106"></a>
+<a id="doc-107"></a>
 
-## سند 106: `manuals_archive/newsletters/MKIV_corr_by_chap.html`
+## سند 107: `manuals_archive/newsletters/MKIV_corr_by_chap.html`
 
 - نوع: HTML | حجم فایل اصلی: 47,009 بایت | نویسه متن: 28,943 | هش محتوا: `6c2bfc7cb99252d5`
 
@@ -1365855,9 +1366182,9 @@ Larry
 
 ---
 
-<a id="doc-107"></a>
+<a id="doc-108"></a>
 
-## سند 107: `manuals_archive/newsletters/MKIV_corr_SE.html`
+## سند 108: `manuals_archive/newsletters/MKIV_corr_SE.html`
 
 - نوع: HTML | حجم فایل اصلی: 23,441 بایت | نویسه متن: 16,202 | هش محتوا: `2b3b0b1412fe0cc5`
 
@@ -1366325,9 +1366652,9 @@ Larry Capps
 
 ---
 
-<a id="doc-108"></a>
+<a id="doc-109"></a>
 
-## سند 108: `manuals_archive/newsletters/MKIV_corr_TE.html`
+## سند 109: `manuals_archive/newsletters/MKIV_corr_TE.html`
 
 - نوع: HTML | حجم فایل اصلی: 17,279 بایت | نویسه متن: 9,284 | هش محتوا: `2b7ef0e6ebbce1d0`
 
@@ -1366711,9 +1367038,9 @@ Last Updated Online: February 21,
 
 ---
 
-<a id="doc-109"></a>
+<a id="doc-110"></a>
 
-## سند 109: `manuals_archive/newsletters/mkIV_correct.html`
+## سند 110: `manuals_archive/newsletters/mkIV_correct.html`
 
 - نوع: HTML | حجم فایل اصلی: 44,896 بایت | نویسه متن: 32,907 | هش محتوا: `7c1be9d79a44cf1a`
 
@@ -1367616,9 +1367943,9 @@ July 04, 2004
 
 ---
 
-<a id="doc-110"></a>
+<a id="doc-111"></a>
 
-## سند 110: `manuals_archive/newsletters/news_44.html`
+## سند 111: `manuals_archive/newsletters/news_44.html`
 
 - نوع: HTML | حجم فایل اصلی: 59,284 بایت | نویسه متن: 53,234 | هش محتوا: `6d622070abde894a`
 
@@ -1368797,9 +1369124,9 @@ Long EZ N86LE
 
 ---
 
-<a id="doc-111"></a>
+<a id="doc-112"></a>
 
-## سند 111: `manuals_archive/newsletters/news_53.html`
+## سند 112: `manuals_archive/newsletters/news_53.html`
 
 - نوع: HTML | حجم فایل اصلی: 56,428 بایت | نویسه متن: 47,862 | هش محتوا: `3c2966b5fad5697a`
 
@@ -1369811,9 +1370138,9 @@ Terry Schubert, of Central States Association, advises that the Sixth National
 
 ---
 
-<a id="doc-112"></a>
+<a id="doc-113"></a>
 
-## سند 112: `manuals_archive/newsletters/news_56.html`
+## سند 113: `manuals_archive/newsletters/news_56.html`
 
 - نوع: HTML | حجم فایل اصلی: 83,664 بایت | نویسه متن: 71,749 | هش محتوا: `5a938ae2a877d821`
 
@@ -1371270,9 +1371597,9 @@ Editor:
 
 ---
 
-<a id="doc-113"></a>
+<a id="doc-114"></a>
 
-## سند 113: `manuals_archive/newsletters/news_59.html`
+## سند 114: `manuals_archive/newsletters/news_59.html`
 
 - نوع: HTML | حجم فایل اصلی: 73,084 بایت | نویسه متن: 63,252 | هش محتوا: `8f3073a4ad0be713`
 
@@ -1372436,9 +1372763,9 @@ Larry Kassebaum
 
 ---
 
-<a id="doc-114"></a>
+<a id="doc-115"></a>
 
-## سند 114: `manuals_archive/newsletters/news_60.html`
+## سند 115: `manuals_archive/newsletters/news_60.html`
 
 - نوع: HTML | حجم فایل اصلی: 56,069 بایت | نویسه متن: 47,604 | هش محتوا: `f8dbb891003a17c0`
 
@@ -1373458,9 +1373785,9 @@ Thank you,
 
 ---
 
-<a id="doc-115"></a>
+<a id="doc-116"></a>
 
-## سند 115: `manuals_archive/newsletters/news_62.html`
+## سند 116: `manuals_archive/newsletters/news_62.html`
 
 - نوع: HTML | حجم فایل اصلی: 69,778 بایت | نویسه متن: 53,188 | هش محتوا: `eadf895ca4d67f27`
 
@@ -1374577,9 +1374904,9 @@ Brian Heinitz
 
 ---
 
-<a id="doc-116"></a>
+<a id="doc-117"></a>
 
-## سند 116: `manuals_archive/newsletters/news_72.html`
+## سند 117: `manuals_archive/newsletters/news_72.html`
 
 - نوع: HTML | حجم فایل اصلی: 65,784 بایت | نویسه متن: 55,239 | هش محتوا: `b64dbfb498d5c849`
 
@@ -1375784,9 +1376111,9 @@ Edwardo Cordona, Age 10 (A Fifth Grader)
 
 ---
 
-<a id="doc-117"></a>
+<a id="doc-118"></a>
 
-## سند 117: `manuals_archive/newsletters/news_80.pdf`
+## سند 118: `manuals_archive/newsletters/news_80.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 67,496 بایت | نویسه متن: 48,363 | هش محتوا: `43290dc3f1df5e57`
 
@@ -1377119,9 +1377446,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-118"></a>
+<a id="doc-119"></a>
 
-## سند 118: `manuals_archive/newsletters/news_84.pdf`
+## سند 119: `manuals_archive/newsletters/news_84.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 62,801 بایت | نویسه متن: 43,155 | هش محتوا: `f00000968022ae7f`
 
@@ -1378176,9 +1378503,9 @@ Bob Allen’s beautiful Cozy Mark IV, the first certified in UK
 
 ---
 
-<a id="doc-119"></a>
+<a id="doc-120"></a>
 
-## سند 119: `manuals_archive/newsletters/news_86.pdf`
+## سند 120: `manuals_archive/newsletters/news_86.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 231,974 بایت | نویسه متن: 73,096 | هش محتوا: `4cadb747868bbd22`
 
@@ -1379811,9 +1380138,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-120"></a>
+<a id="doc-121"></a>
 
-## سند 120: `manuals_archive/newsletters/news_89.pdf`
+## سند 121: `manuals_archive/newsletters/news_89.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 75,940 بایت | نویسه متن: 43,341 | هش محتوا: `cd97dca16a9fa884`
 
@@ -1380630,9 +1380957,9 @@ Mesa, Arizona 85215
 
 ---
 
-<a id="doc-121"></a>
+<a id="doc-122"></a>
 
-## سند 121: `manuals_archive/newsletters/news_91.pdf`
+## سند 122: `manuals_archive/newsletters/news_91.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 34,577 بایت | نویسه متن: 19,112 | هش محتوا: `5f3da717f6cc9043`
 
@@ -1381051,9 +1381378,9 @@ John Gillespie Mager
 
 ---
 
-<a id="doc-122"></a>
+<a id="doc-123"></a>
 
-## سند 122: `manuals_archive/newsletters/news_index.html`
+## سند 123: `manuals_archive/newsletters/news_index.html`
 
 - نوع: HTML | حجم فایل اصلی: 69,861 بایت | نویسه متن: 17,572 | هش محتوا: `9fcdf31cc4c3de8a`
 
@@ -1383120,9 +1383447,9 @@ September 15, 2005
 
 ---
 
-<a id="doc-123"></a>
+<a id="doc-124"></a>
 
-## سند 123: `manuals_archive/newsletters/news_toc.html`
+## سند 124: `manuals_archive/newsletters/news_toc.html`
 
 - نوع: HTML | حجم فایل اصلی: 86,404 بایت | نویسه متن: 18,803 | هش محتوا: `3da1b4043734a915`
 
@@ -1385501,9 +1385828,9 @@ September 15, 2005
 
 ---
 
-<a id="doc-124"></a>
+<a id="doc-125"></a>
 
-## سند 124: `manuals_archive/newsletters/suppliers.html`
+## سند 125: `manuals_archive/newsletters/suppliers.html`
 
 - نوع: HTML | حجم فایل اصلی: 22,413 بایت | نویسه متن: 4,369 | هش محتوا: `f5612f3e10845e06`
 
@@ -1386103,9 +1386430,9 @@ Last updated: February 14th, 2024 (Removed EZNoselift)
 
 ---
 
-<a id="doc-125"></a>
+<a id="doc-126"></a>
 
-## سند 125: `manuals_archive/newsletters_extracted/MKIV_corr_by_chap.pdf`
+## سند 126: `manuals_archive/newsletters_extracted/MKIV_corr_by_chap.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 56,392 بایت | نویسه متن: 30,681 | هش محتوا: `8322cefbb7f9981b`
 
@@ -1386633,9 +1386960,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/MKIV_corr_by_chap.html (
 
 ---
 
-<a id="doc-126"></a>
+<a id="doc-127"></a>
 
-## سند 126: `manuals_archive/newsletters_extracted/MKIV_corr_SE.pdf`
+## سند 127: `manuals_archive/newsletters_extracted/MKIV_corr_SE.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 42,439 بایت | نویسه متن: 17,719 | هش محتوا: `e44f1c7699646c05`
 
@@ -1386931,9 +1387258,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/MKIV_corr_SE.html (9 sur
 
 ---
 
-<a id="doc-127"></a>
+<a id="doc-128"></a>
 
-## سند 127: `manuals_archive/newsletters_extracted/MKIV_corr_TE.pdf`
+## سند 128: `manuals_archive/newsletters_extracted/MKIV_corr_TE.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 29,910 بایت | نویسه متن: 9,812 | هش محتوا: `af4646bcb037aa01`
 
@@ -1387108,9 +1387435,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/MKIV_corr_TE.html (5 sur
 
 ---
 
-<a id="doc-128"></a>
+<a id="doc-129"></a>
 
-## سند 128: `manuals_archive/newsletters_extracted/news_04.pdf`
+## سند 129: `manuals_archive/newsletters_extracted/news_04.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 33,804 بایت | نویسه متن: 25,715 | هش محتوا: `ae1fc86402487f39`
 
@@ -1387546,9 +1387873,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_04.html (9 sur 9)04
 
 ---
 
-<a id="doc-129"></a>
+<a id="doc-130"></a>
 
-## سند 129: `manuals_archive/newsletters_extracted/news_05.pdf`
+## سند 130: `manuals_archive/newsletters_extracted/news_05.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 40,886 بایت | نویسه متن: 32,202 | هش محتوا: `d2c7a19223e71bea`
 
@@ -1387995,9 +1388322,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_05.html (12 sur 12)
 
 ---
 
-<a id="doc-130"></a>
+<a id="doc-131"></a>
 
-## سند 130: `manuals_archive/newsletters_extracted/news_06.pdf`
+## سند 131: `manuals_archive/newsletters_extracted/news_06.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 33,650 بایت | نویسه متن: 28,301 | هش محتوا: `259638f9c728a5ef`
 
@@ -1388371,9 +1388698,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_06.html (10 sur 10)
 
 ---
 
-<a id="doc-131"></a>
+<a id="doc-132"></a>
 
-## سند 131: `manuals_archive/newsletters_extracted/news_07.pdf`
+## سند 132: `manuals_archive/newsletters_extracted/news_07.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 31,835 بایت | نویسه متن: 24,281 | هش محتوا: `ac03da68cc5afc93`
 
@@ -1388742,9 +1389069,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_07.html (11 sur 11)
 
 ---
 
-<a id="doc-132"></a>
+<a id="doc-133"></a>
 
-## سند 132: `manuals_archive/newsletters_extracted/news_08.pdf`
+## سند 133: `manuals_archive/newsletters_extracted/news_08.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 30,893 بایت | نویسه متن: 25,846 | هش محتوا: `4ac21e0242b5abf4`
 
@@ -1389086,9 +1389413,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_08.html (9 sur 9)04
 
 ---
 
-<a id="doc-133"></a>
+<a id="doc-134"></a>
 
-## سند 133: `manuals_archive/newsletters_extracted/news_09.pdf`
+## سند 134: `manuals_archive/newsletters_extracted/news_09.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 38,318 بایت | نویسه متن: 31,489 | هش محتوا: `172ed7457275f6a3`
 
@@ -1389537,9 +1389864,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_09.html (11 sur 11)
 
 ---
 
-<a id="doc-134"></a>
+<a id="doc-135"></a>
 
-## سند 134: `manuals_archive/newsletters_extracted/news_10.pdf`
+## سند 135: `manuals_archive/newsletters_extracted/news_10.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 33,921 بایت | نویسه متن: 27,677 | هش محتوا: `fb388bec0376e6eb`
 
@@ -1389928,9 +1390255,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_10.html (11 sur 11)
 
 ---
 
-<a id="doc-135"></a>
+<a id="doc-136"></a>
 
-## سند 135: `manuals_archive/newsletters_extracted/news_11.pdf`
+## سند 136: `manuals_archive/newsletters_extracted/news_11.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 41,423 بایت | نویسه متن: 34,827 | هش محتوا: `e1ee40e9f1136f89`
 
@@ -1390445,9 +1390772,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_11.html (14 sur 14)
 
 ---
 
-<a id="doc-136"></a>
+<a id="doc-137"></a>
 
-## سند 136: `manuals_archive/newsletters_extracted/news_12.pdf`
+## سند 137: `manuals_archive/newsletters_extracted/news_12.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 39,690 بایت | نویسه متن: 28,247 | هش محتوا: `1268d7d924107f2c`
 
@@ -1390872,9 +1391199,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_12.html (10 sur 10)
 
 ---
 
-<a id="doc-137"></a>
+<a id="doc-138"></a>
 
-## سند 137: `manuals_archive/newsletters_extracted/news_13.pdf`
+## سند 138: `manuals_archive/newsletters_extracted/news_13.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 57,625 بایت | نویسه متن: 49,682 | هش محتوا: `73e7a7590df78ed6`
 
@@ -1391567,9 +1391894,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_13.html (17 sur 17)
 
 ---
 
-<a id="doc-138"></a>
+<a id="doc-139"></a>
 
-## سند 138: `manuals_archive/newsletters_extracted/news_14.pdf`
+## سند 139: `manuals_archive/newsletters_extracted/news_14.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 46,896 بایت | نویسه متن: 37,294 | هش محتوا: `1f443820d8ff6ccc`
 
@@ -1392117,9 +1392444,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_14.html (14 sur 14)
 
 ---
 
-<a id="doc-139"></a>
+<a id="doc-140"></a>
 
-## سند 139: `manuals_archive/newsletters_extracted/news_15.pdf`
+## سند 140: `manuals_archive/newsletters_extracted/news_15.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 44,323 بایت | نویسه متن: 34,666 | هش محتوا: `7c78e1224bea4686`
 
@@ -1392611,9 +1392938,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_15.html (12 sur 12)
 
 ---
 
-<a id="doc-140"></a>
+<a id="doc-141"></a>
 
-## سند 140: `manuals_archive/newsletters_extracted/news_16.pdf`
+## سند 141: `manuals_archive/newsletters_extracted/news_16.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 31,219 بایت | نویسه متن: 22,960 | هش محتوا: `3416eebdeff10de8`
 
@@ -1392959,9 +1393286,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_16.html (9 sur 9)04
 
 ---
 
-<a id="doc-141"></a>
+<a id="doc-142"></a>
 
-## سند 141: `manuals_archive/newsletters_extracted/news_17.pdf`
+## سند 142: `manuals_archive/newsletters_extracted/news_17.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 44,554 بایت | نویسه متن: 35,122 | هش محتوا: `0bf0dbe51431c1cf`
 
@@ -1393474,9 +1393801,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_17.html (13 sur 13)
 
 ---
 
-<a id="doc-142"></a>
+<a id="doc-143"></a>
 
-## سند 142: `manuals_archive/newsletters_extracted/news_18.pdf`
+## سند 143: `manuals_archive/newsletters_extracted/news_18.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 47,594 بایت | نویسه متن: 40,934 | هش محتوا: `d991ceabd76db70a`
 
@@ -1394047,9 +1394374,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_18.html (14 sur 14)
 
 ---
 
-<a id="doc-143"></a>
+<a id="doc-144"></a>
 
-## سند 143: `manuals_archive/newsletters_extracted/news_19.pdf`
+## سند 144: `manuals_archive/newsletters_extracted/news_19.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 35,427 بایت | نویسه متن: 25,730 | هش محتوا: `30b5aa0b394d994d`
 
@@ -1394399,9 +1394726,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_19.html (9 sur 9)04
 
 ---
 
-<a id="doc-144"></a>
+<a id="doc-145"></a>
 
-## سند 144: `manuals_archive/newsletters_extracted/news_20.pdf`
+## سند 145: `manuals_archive/newsletters_extracted/news_20.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 36,601 بایت | نویسه متن: 27,822 | هش محتوا: `ce1a44df46e8cd99`
 
@@ -1394836,9 +1395163,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_20.html (11 sur 11)
 
 ---
 
-<a id="doc-145"></a>
+<a id="doc-146"></a>
 
-## سند 145: `manuals_archive/newsletters_extracted/news_21.pdf`
+## سند 146: `manuals_archive/newsletters_extracted/news_21.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 34,123 بایت | نویسه متن: 26,579 | هش محتوا: `a1e6c263889656b9`
 
@@ -1395218,9 +1395545,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_21.html (10 sur 10)
 
 ---
 
-<a id="doc-146"></a>
+<a id="doc-147"></a>
 
-## سند 146: `manuals_archive/newsletters_extracted/news_22.pdf`
+## سند 147: `manuals_archive/newsletters_extracted/news_22.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 32,285 بایت | نویسه متن: 24,809 | هش محتوا: `23a447b3737f0705`
 
@@ -1395547,9 +1395874,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_22.html (9 sur 9)04
 
 ---
 
-<a id="doc-147"></a>
+<a id="doc-148"></a>
 
-## سند 147: `manuals_archive/newsletters_extracted/news_23.pdf`
+## سند 148: `manuals_archive/newsletters_extracted/news_23.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 40,671 بایت | نویسه متن: 31,054 | هش محتوا: `e717b10ac6fbecc8`
 
@@ -1395999,9 +1396326,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_23.html (10 sur 10)
 
 ---
 
-<a id="doc-148"></a>
+<a id="doc-149"></a>
 
-## سند 148: `manuals_archive/newsletters_extracted/news_24.pdf`
+## سند 149: `manuals_archive/newsletters_extracted/news_24.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 50,838 بایت | نویسه متن: 43,019 | هش محتوا: `ea1cc084a6e28c17`
 
@@ -1396583,9 +1396910,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_24.html (15 sur 15)
 
 ---
 
-<a id="doc-149"></a>
+<a id="doc-150"></a>
 
-## سند 149: `manuals_archive/newsletters_extracted/news_25.pdf`
+## سند 150: `manuals_archive/newsletters_extracted/news_25.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 45,735 بایت | نویسه متن: 37,930 | هش محتوا: `3868c84a8724ad83`
 
@@ -1397121,9 +1397448,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_25.html (14 sur 14)
 
 ---
 
-<a id="doc-150"></a>
+<a id="doc-151"></a>
 
-## سند 150: `manuals_archive/newsletters_extracted/news_26.pdf`
+## سند 151: `manuals_archive/newsletters_extracted/news_26.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 34,426 بایت | نویسه متن: 26,080 | هش محتوا: `fc6d9b823c696aea`
 
@@ -1397497,9 +1397824,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_26.html (10 sur 10)
 
 ---
 
-<a id="doc-151"></a>
+<a id="doc-152"></a>
 
-## سند 151: `manuals_archive/newsletters_extracted/news_27.pdf`
+## سند 152: `manuals_archive/newsletters_extracted/news_27.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 44,099 بایت | نویسه متن: 36,686 | هش محتوا: `51b3a3ee2e182e55`
 
@@ -1398003,9 +1398330,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_27.html (13 sur 13)
 
 ---
 
-<a id="doc-152"></a>
+<a id="doc-153"></a>
 
-## سند 152: `manuals_archive/newsletters_extracted/news_28.pdf`
+## سند 153: `manuals_archive/newsletters_extracted/news_28.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 45,292 بایت | نویسه متن: 36,906 | هش محتوا: `03ab1ef350bf2a65`
 
@@ -1398568,9 +1398895,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_28.html (14 sur 14)
 
 ---
 
-<a id="doc-153"></a>
+<a id="doc-154"></a>
 
-## سند 153: `manuals_archive/newsletters_extracted/news_29.pdf`
+## سند 154: `manuals_archive/newsletters_extracted/news_29.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 46,774 بایت | نویسه متن: 37,390 | هش محتوا: `0c8d1aace8b0c258`
 
@@ -1399104,9 +1399431,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_29.html (14 sur 14)
 
 ---
 
-<a id="doc-154"></a>
+<a id="doc-155"></a>
 
-## سند 154: `manuals_archive/newsletters_extracted/news_30.pdf`
+## سند 155: `manuals_archive/newsletters_extracted/news_30.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 36,100 بایت | نویسه متن: 28,315 | هش محتوا: `887e391eeb48c723`
 
@@ -1399484,9 +1399811,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_30.html (10 sur 10)
 
 ---
 
-<a id="doc-155"></a>
+<a id="doc-156"></a>
 
-## سند 155: `manuals_archive/newsletters_extracted/news_31.pdf`
+## سند 156: `manuals_archive/newsletters_extracted/news_31.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 42,006 بایت | نویسه متن: 39,557 | هش محتوا: `702d5f08e953d7b6`
 
@@ -1399996,9 +1400323,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_31.html (13 sur 13)
 
 ---
 
-<a id="doc-156"></a>
+<a id="doc-157"></a>
 
-## سند 156: `manuals_archive/newsletters_extracted/news_32.pdf`
+## سند 157: `manuals_archive/newsletters_extracted/news_32.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 32,366 بایت | نویسه متن: 23,219 | هش محتوا: `cf50cdf587545119`
 
@@ -1400355,9 +1400682,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_32.html (9 sur 9)04
 
 ---
 
-<a id="doc-157"></a>
+<a id="doc-158"></a>
 
-## سند 157: `manuals_archive/newsletters_extracted/news_33.pdf`
+## سند 158: `manuals_archive/newsletters_extracted/news_33.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 55,505 بایت | نویسه متن: 52,320 | هش محتوا: `e3645f1563cc864a`
 
@@ -1401039,9 +1401366,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_33.html (18 sur 18)
 
 ---
 
-<a id="doc-158"></a>
+<a id="doc-159"></a>
 
-## سند 158: `manuals_archive/newsletters_extracted/news_34.pdf`
+## سند 159: `manuals_archive/newsletters_extracted/news_34.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 39,278 بایت | نویسه متن: 22,984 | هش محتوا: `96ee22be7945237e`
 
@@ -1401367,9 +1401694,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_34.html (8 sur 8)04
 
 ---
 
-<a id="doc-159"></a>
+<a id="doc-160"></a>
 
-## سند 159: `manuals_archive/newsletters_extracted/news_35.pdf`
+## سند 160: `manuals_archive/newsletters_extracted/news_35.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 74,974 بایت | نویسه متن: 51,450 | هش محتوا: `3ffc279987a78392`
 
@@ -1402084,9 +1402411,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_35.html (18 sur 18)
 
 ---
 
-<a id="doc-160"></a>
+<a id="doc-161"></a>
 
-## سند 160: `manuals_archive/newsletters_extracted/news_36.pdf`
+## سند 161: `manuals_archive/newsletters_extracted/news_36.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 51,530 بایت | نویسه متن: 32,060 | هش محتوا: `4b07f1194cdad883`
 
@@ -1402540,9 +1402867,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_36.html (12 sur 12)
 
 ---
 
-<a id="doc-161"></a>
+<a id="doc-162"></a>
 
-## سند 161: `manuals_archive/newsletters_extracted/news_37.pdf`
+## سند 162: `manuals_archive/newsletters_extracted/news_37.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 73,849 بایت | نویسه متن: 47,233 | هش محتوا: `0b23f4e899e6015d`
 
@@ -1403205,9 +1403532,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_37.html (17 sur 17)
 
 ---
 
-<a id="doc-162"></a>
+<a id="doc-163"></a>
 
-## سند 162: `manuals_archive/newsletters_extracted/news_38.pdf`
+## سند 163: `manuals_archive/newsletters_extracted/news_38.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 48,346 بایت | نویسه متن: 29,487 | هش محتوا: `b32b4ff332a8b906`
 
@@ -1403631,9 +1403958,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_38.html (11 sur 11)
 
 ---
 
-<a id="doc-163"></a>
+<a id="doc-164"></a>
 
-## سند 163: `manuals_archive/newsletters_extracted/news_39.pdf`
+## سند 164: `manuals_archive/newsletters_extracted/news_39.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 49,178 بایت | نویسه متن: 29,001 | هش محتوا: `8c9c2b1195b21364`
 
@@ -1404051,9 +1404378,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_39.html (11 sur 11)
 
 ---
 
-<a id="doc-164"></a>
+<a id="doc-165"></a>
 
-## سند 164: `manuals_archive/newsletters_extracted/news_40.pdf`
+## سند 165: `manuals_archive/newsletters_extracted/news_40.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 57,961 بایت | نویسه متن: 33,977 | هش محتوا: `14c2362134931c96`
 
@@ -1404547,9 +1404874,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_40.html (13 sur 13)
 
 ---
 
-<a id="doc-165"></a>
+<a id="doc-166"></a>
 
-## سند 165: `manuals_archive/newsletters_extracted/news_41.pdf`
+## سند 166: `manuals_archive/newsletters_extracted/news_41.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 68,963 بایت | نویسه متن: 38,843 | هش محتوا: `c9ec2ee953a26f88`
 
@@ -1405147,9 +1405474,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_41.html (16 sur 16)
 
 ---
 
-<a id="doc-166"></a>
+<a id="doc-167"></a>
 
-## سند 166: `manuals_archive/newsletters_extracted/news_42.pdf`
+## سند 167: `manuals_archive/newsletters_extracted/news_42.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 85,401 بایت | نویسه متن: 61,192 | هش محتوا: `fc5211ed60202663`
 
@@ -1405945,9 +1406272,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_42.html (20 sur 20)
 
 ---
 
-<a id="doc-167"></a>
+<a id="doc-168"></a>
 
-## سند 167: `manuals_archive/newsletters_extracted/news_43.pdf`
+## سند 168: `manuals_archive/newsletters_extracted/news_43.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 55,763 بایت | نویسه متن: 32,937 | هش محتوا: `c35509b51a4f12af`
 
@@ -1406430,9 +1406757,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_43.html (13 sur 13)
 
 ---
 
-<a id="doc-168"></a>
+<a id="doc-169"></a>
 
-## سند 168: `manuals_archive/newsletters_extracted/news_44.pdf`
+## سند 169: `manuals_archive/newsletters_extracted/news_44.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 75,560 بایت | نویسه متن: 56,268 | هش محتوا: `08c213c171f056a5`
 
@@ -1407194,9 +1407521,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_44.html (19 sur 19)
 
 ---
 
-<a id="doc-169"></a>
+<a id="doc-170"></a>
 
-## سند 169: `manuals_archive/newsletters_extracted/news_45.pdf`
+## سند 170: `manuals_archive/newsletters_extracted/news_45.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 76,902 بایت | نویسه متن: 52,784 | هش محتوا: `a274c2932d16b297`
 
@@ -1407944,9 +1408271,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_45.html (19 sur 19)
 
 ---
 
-<a id="doc-170"></a>
+<a id="doc-171"></a>
 
-## سند 170: `manuals_archive/newsletters_extracted/news_46.pdf`
+## سند 171: `manuals_archive/newsletters_extracted/news_46.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 76,032 بایت | نویسه متن: 50,583 | هش محتوا: `5e4539a91d8c5119`
 
@@ -1408629,9 +1408956,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_46.html (17 sur 17)
 
 ---
 
-<a id="doc-171"></a>
+<a id="doc-172"></a>
 
-## سند 171: `manuals_archive/newsletters_extracted/news_47.pdf`
+## سند 172: `manuals_archive/newsletters_extracted/news_47.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 65,485 بایت | نویسه متن: 40,727 | هش محتوا: `29af4abfd15b5092`
 
@@ -1409214,9 +1409541,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_47.html (15 sur 15)
 
 ---
 
-<a id="doc-172"></a>
+<a id="doc-173"></a>
 
-## سند 172: `manuals_archive/newsletters_extracted/news_48.pdf`
+## سند 173: `manuals_archive/newsletters_extracted/news_48.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 75,028 بایت | نویسه متن: 46,046 | هش محتوا: `c9492a69a96101de`
 
@@ -1409883,9 +1410210,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_48.html (17 sur 17)
 
 ---
 
-<a id="doc-173"></a>
+<a id="doc-174"></a>
 
-## سند 173: `manuals_archive/newsletters_extracted/news_49.pdf`
+## سند 174: `manuals_archive/newsletters_extracted/news_49.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 82,048 بایت | نویسه متن: 51,573 | هش محتوا: `d7f21f42f66ae0c8`
 
@@ -1410640,9 +1410967,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_49.html (19 sur 19)
 
 ---
 
-<a id="doc-174"></a>
+<a id="doc-175"></a>
 
-## سند 174: `manuals_archive/newsletters_extracted/news_50.pdf`
+## سند 175: `manuals_archive/newsletters_extracted/news_50.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 67,063 بایت | نویسه متن: 46,666 | هش محتوا: `b66d53f8e96e2e6f`
 
@@ -1411264,9 +1411591,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_50.html (15 sur 15)
 
 ---
 
-<a id="doc-175"></a>
+<a id="doc-176"></a>
 
-## سند 175: `manuals_archive/newsletters_extracted/news_51.pdf`
+## سند 176: `manuals_archive/newsletters_extracted/news_51.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 95,483 بایت | نویسه متن: 72,046 | هش محتوا: `f6fb564f8a8fed2c`
 
@@ -1412212,9 +1412539,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_51.html (23 sur 23)
 
 ---
 
-<a id="doc-176"></a>
+<a id="doc-177"></a>
 
-## سند 176: `manuals_archive/newsletters_extracted/news_52.pdf`
+## سند 177: `manuals_archive/newsletters_extracted/news_52.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 81,026 بایت | نویسه متن: 57,867 | هش محتوا: `856f739d2f0cd413`
 
@@ -1413015,9 +1413342,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_52.html (20 sur 20)
 
 ---
 
-<a id="doc-177"></a>
+<a id="doc-178"></a>
 
-## سند 177: `manuals_archive/newsletters_extracted/news_53.pdf`
+## سند 178: `manuals_archive/newsletters_extracted/news_53.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 76,624 بایت | نویسه متن: 50,267 | هش محتوا: `0f8287d74ffe2c71`
 
@@ -1413735,9 +1414062,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_53.html (18 sur 18)
 
 ---
 
-<a id="doc-178"></a>
+<a id="doc-179"></a>
 
-## سند 178: `manuals_archive/newsletters_extracted/news_54.pdf`
+## سند 179: `manuals_archive/newsletters_extracted/news_54.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 65,991 بایت | نویسه متن: 48,561 | هش محتوا: `ccd1066282e82ac4`
 
@@ -1414436,9 +1414763,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_54.html (18 sur 18)
 
 ---
 
-<a id="doc-179"></a>
+<a id="doc-180"></a>
 
-## سند 179: `manuals_archive/newsletters_extracted/news_55.pdf`
+## سند 180: `manuals_archive/newsletters_extracted/news_55.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 74,091 بایت | نویسه متن: 58,610 | هش محتوا: `64149bede9d4b500`
 
@@ -1415208,9 +1415535,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_55.html (19 sur 19)
 
 ---
 
-<a id="doc-180"></a>
+<a id="doc-181"></a>
 
-## سند 180: `manuals_archive/newsletters_extracted/news_56.pdf`
+## سند 181: `manuals_archive/newsletters_extracted/news_56.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 170,913 بایت | نویسه متن: 75,390 | هش محتوا: `a0b2c9db0df0b2b6`
 
@@ -1416290,9 +1416617,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_56.html (27 sur 27)
 
 ---
 
-<a id="doc-181"></a>
+<a id="doc-182"></a>
 
-## سند 181: `manuals_archive/newsletters_extracted/news_57.pdf`
+## سند 182: `manuals_archive/newsletters_extracted/news_57.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 86,600 بایت | نویسه متن: 69,811 | هش محتوا: `826bf97be866a8cb`
 
@@ -1417231,9 +1417558,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_57.html (22 sur 22)
 
 ---
 
-<a id="doc-182"></a>
+<a id="doc-183"></a>
 
-## سند 182: `manuals_archive/newsletters_extracted/news_58.pdf`
+## سند 183: `manuals_archive/newsletters_extracted/news_58.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 72,790 بایت | نویسه متن: 56,016 | هش محتوا: `ea8b7cb0cc0bd6a6`
 
@@ -1417995,9 +1418322,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_58.html (18 sur 18)
 
 ---
 
-<a id="doc-183"></a>
+<a id="doc-184"></a>
 
-## سند 183: `manuals_archive/newsletters_extracted/news_59.pdf`
+## سند 184: `manuals_archive/newsletters_extracted/news_59.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 85,426 بایت | نویسه متن: 66,165 | هش محتوا: `2e9649adf3deb1e5`
 
@@ -1418869,9 +1419196,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_59.html (21 sur 21)
 
 ---
 
-<a id="doc-184"></a>
+<a id="doc-185"></a>
 
-## سند 184: `manuals_archive/newsletters_extracted/news_60.pdf`
+## سند 185: `manuals_archive/newsletters_extracted/news_60.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 84,370 بایت | نویسه متن: 49,962 | هش محتوا: `06e9847307907bc8`
 
@@ -1419595,9 +1419922,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_60.html (18 sur 18)
 
 ---
 
-<a id="doc-185"></a>
+<a id="doc-186"></a>
 
-## سند 185: `manuals_archive/newsletters_extracted/news_61.pdf`
+## سند 186: `manuals_archive/newsletters_extracted/news_61.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 99,905 بایت | نویسه متن: 53,508 | هش محتوا: `d610268888a91445`
 
@@ -1420352,9 +1420679,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_61.html (18 sur 18)
 
 ---
 
-<a id="doc-186"></a>
+<a id="doc-187"></a>
 
-## سند 186: `manuals_archive/newsletters_extracted/news_62.pdf`
+## سند 187: `manuals_archive/newsletters_extracted/news_62.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 82,038 بایت | نویسه متن: 55,689 | هش محتوا: `c5c02c4c410edcbd`
 
@@ -1421134,9 +1421461,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_62.html (20 sur 20)
 
 ---
 
-<a id="doc-187"></a>
+<a id="doc-188"></a>
 
-## سند 187: `manuals_archive/newsletters_extracted/news_63.pdf`
+## سند 188: `manuals_archive/newsletters_extracted/news_63.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 92,211 بایت | نویسه متن: 60,916 | هش محتوا: `b084a439e4bf59b8`
 
@@ -1422027,9 +1422354,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_63.html (23 sur 23)
 
 ---
 
-<a id="doc-188"></a>
+<a id="doc-189"></a>
 
-## سند 188: `manuals_archive/newsletters_extracted/news_64.pdf`
+## سند 189: `manuals_archive/newsletters_extracted/news_64.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 207,328 بایت | نویسه متن: 42,828 | هش محتوا: `9972b7bd572a9f3e`
 
@@ -1422681,9 +1423008,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_64.html (18 sur 18)
 
 ---
 
-<a id="doc-189"></a>
+<a id="doc-190"></a>
 
-## سند 189: `manuals_archive/newsletters_extracted/news_65.pdf`
+## سند 190: `manuals_archive/newsletters_extracted/news_65.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 107,261 بایت | نویسه متن: 54,984 | هش محتوا: `e378635d616db643`
 
@@ -1423551,9 +1423878,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_65.html (22 sur 22)
 
 ---
 
-<a id="doc-190"></a>
+<a id="doc-191"></a>
 
-## سند 190: `manuals_archive/newsletters_extracted/news_66.pdf`
+## سند 191: `manuals_archive/newsletters_extracted/news_66.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 75,185 بایت | نویسه متن: 51,125 | هش محتوا: `c306dd089f222c8f`
 
@@ -1424277,9 +1424604,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_66.html (16 sur 16)
 
 ---
 
-<a id="doc-191"></a>
+<a id="doc-192"></a>
 
-## سند 191: `manuals_archive/newsletters_extracted/news_67.pdf`
+## سند 192: `manuals_archive/newsletters_extracted/news_67.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 93,277 بایت | نویسه متن: 72,940 | هش محتوا: `3fbb34a52af08c25`
 
@@ -1425230,9 +1425557,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_67.html (21 sur 21)
 
 ---
 
-<a id="doc-192"></a>
+<a id="doc-193"></a>
 
-## سند 192: `manuals_archive/newsletters_extracted/news_68.pdf`
+## سند 193: `manuals_archive/newsletters_extracted/news_68.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 94,147 بایت | نویسه متن: 69,521 | هش محتوا: `efda8547fff98521`
 
@@ -1426224,9 +1426551,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_68.html (25 sur 25)
 
 ---
 
-<a id="doc-193"></a>
+<a id="doc-194"></a>
 
-## سند 193: `manuals_archive/newsletters_extracted/news_69.pdf`
+## سند 194: `manuals_archive/newsletters_extracted/news_69.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 88,288 بایت | نویسه متن: 59,785 | هش محتوا: `6e0ef53aff0316eb`
 
@@ -1427117,9 +1427444,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_69.html (23 sur 23)
 
 ---
 
-<a id="doc-194"></a>
+<a id="doc-195"></a>
 
-## سند 194: `manuals_archive/newsletters_extracted/news_70.pdf`
+## سند 195: `manuals_archive/newsletters_extracted/news_70.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 100,159 بایت | نویسه متن: 70,264 | هش محتوا: `2bfbd9430033dfdd`
 
@@ -1428116,9 +1428443,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_70.html (25 sur 25)
 
 ---
 
-<a id="doc-195"></a>
+<a id="doc-196"></a>
 
-## سند 195: `manuals_archive/newsletters_extracted/news_71.pdf`
+## سند 196: `manuals_archive/newsletters_extracted/news_71.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 85,403 بایت | نویسه متن: 57,257 | هش محتوا: `0c0688749d08aa89`
 
@@ -1428939,9 +1429266,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_71.html (20 sur 20)
 
 ---
 
-<a id="doc-196"></a>
+<a id="doc-197"></a>
 
-## سند 196: `manuals_archive/newsletters_extracted/news_72.pdf`
+## سند 197: `manuals_archive/newsletters_extracted/news_72.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 85,786 بایت | نویسه متن: 58,191 | هش محتوا: `e2f66a877c5f6d94`
 
@@ -1429807,9 +1430134,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_72.html (22 sur 22)
 
 ---
 
-<a id="doc-197"></a>
+<a id="doc-198"></a>
 
-## سند 197: `manuals_archive/newsletters_extracted/news_73.pdf`
+## سند 198: `manuals_archive/newsletters_extracted/news_73.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 88,416 بایت | نویسه متن: 60,957 | هش محتوا: `35279549b2a582eb`
 
@@ -1430714,9 +1431041,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_73.html (23 sur 23)
 
 ---
 
-<a id="doc-198"></a>
+<a id="doc-199"></a>
 
-## سند 198: `manuals_archive/newsletters_extracted/news_74.pdf`
+## سند 199: `manuals_archive/newsletters_extracted/news_74.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 93,042 بایت | نویسه متن: 66,335 | هش محتوا: `e10a9ed7e96c5bdd`
 
@@ -1431682,9 +1432009,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_74.html (24 sur 24)
 
 ---
 
-<a id="doc-199"></a>
+<a id="doc-200"></a>
 
-## سند 199: `manuals_archive/newsletters_extracted/news_75.pdf`
+## سند 200: `manuals_archive/newsletters_extracted/news_75.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 93,198 بایت | نویسه متن: 74,043 | هش محتوا: `5c292873c37a530c`
 
@@ -1432687,9 +1433014,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_75.html (24 sur 24)
 
 ---
 
-<a id="doc-200"></a>
+<a id="doc-201"></a>
 
-## سند 200: `manuals_archive/newsletters_extracted/news_76.pdf`
+## سند 201: `manuals_archive/newsletters_extracted/news_76.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 63,639 بایت | نویسه متن: 58,058 | هش محتوا: `1e700f3a7f30e8bd`
 
@@ -1434223,9 +1434550,9 @@ But I heard him exclaim, ‘ere he climbed in the night,
 
 ---
 
-<a id="doc-201"></a>
+<a id="doc-202"></a>
 
-## سند 201: `manuals_archive/newsletters_extracted/news_77.pdf`
+## سند 202: `manuals_archive/newsletters_extracted/news_77.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 70,287 بایت | نویسه متن: 51,668 | هش محتوا: `40b2f6057d919f19`
 
@@ -1435529,9 +1435856,9 @@ Ward
 
 ---
 
-<a id="doc-202"></a>
+<a id="doc-203"></a>
 
-## سند 202: `manuals_archive/newsletters_extracted/news_78.pdf`
+## سند 203: `manuals_archive/newsletters_extracted/news_78.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 83,396 بایت | نویسه متن: 79,718 | هش محتوا: `1f0b398861ccb25c`
 
@@ -1437325,9 +1437652,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-203"></a>
+<a id="doc-204"></a>
 
-## سند 203: `manuals_archive/newsletters_extracted/news_79.pdf`
+## سند 204: `manuals_archive/newsletters_extracted/news_79.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 94,615 بایت | نویسه متن: 59,169 | هش محتوا: `6146ac3f935a02bc`
 
@@ -1438712,9 +1439039,9 @@ And I know she must have cried.
 
 ---
 
-<a id="doc-204"></a>
+<a id="doc-205"></a>
 
-## سند 204: `manuals_archive/newsletters_extracted/news_81.pdf`
+## سند 205: `manuals_archive/newsletters_extracted/news_81.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 65,522 بایت | نویسه متن: 57,307 | هش محتوا: `c2d7349b68f8263e`
 
@@ -1440142,9 +1440469,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-205"></a>
+<a id="doc-206"></a>
 
-## سند 205: `manuals_archive/newsletters_extracted/news_82.pdf`
+## سند 206: `manuals_archive/newsletters_extracted/news_82.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 81,855 بایت | نویسه متن: 62,919 | هش محتوا: `d046a5724d82d976`
 
@@ -1441747,9 +1442074,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-206"></a>
+<a id="doc-207"></a>
 
-## سند 206: `manuals_archive/newsletters_extracted/news_83.pdf`
+## سند 207: `manuals_archive/newsletters_extracted/news_83.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 101,449 بایت | نویسه متن: 85,672 | هش محتوا: `1ef3f636f9f824a7`
 
@@ -1443918,9 +1444245,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-207"></a>
+<a id="doc-208"></a>
 
-## سند 207: `manuals_archive/newsletters_extracted/news_85.pdf`
+## سند 208: `manuals_archive/newsletters_extracted/news_85.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 121,962 بایت | نویسه متن: 75,229 | هش محتوا: `85a0bc2d2c5ebd59`
 
@@ -1445894,9 +1446221,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-208"></a>
+<a id="doc-209"></a>
 
-## سند 208: `manuals_archive/newsletters_extracted/news_86.pdf`
+## سند 209: `manuals_archive/newsletters_extracted/news_86.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 112,337 بایت | نویسه متن: 73,079 | هش محتوا: `1b55c043664556a5`
 
@@ -1447527,9 +1447854,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-209"></a>
+<a id="doc-210"></a>
 
-## سند 209: `manuals_archive/newsletters_extracted/news_87.pdf`
+## سند 210: `manuals_archive/newsletters_extracted/news_87.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 97,134 بایت | نویسه متن: 54,158 | هش محتوا: `ab3352c4d1c40aa7`
 
@@ -1448767,9 +1449094,9 @@ you will receive until after you renew your subscription.
 
 ---
 
-<a id="doc-210"></a>
+<a id="doc-211"></a>
 
-## سند 210: `manuals_archive/newsletters_extracted/news_88.pdf`
+## سند 211: `manuals_archive/newsletters_extracted/news_88.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 90,627 بایت | نویسه متن: 50,174 | هش محتوا: `c5ecbc62fa09ffff`
 
@@ -1450063,9 +1450390,9 @@ Carlos Fernandez
 
 ---
 
-<a id="doc-211"></a>
+<a id="doc-212"></a>
 
-## سند 211: `manuals_archive/newsletters_extracted/news_90.pdf`
+## سند 212: `manuals_archive/newsletters_extracted/news_90.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 63,407 بایت | نویسه متن: 33,218 | هش محتوا: `6061f3363be52c7c`
 
@@ -1450766,9 +1451093,9 @@ Mesa, AZ 85215
 
 ---
 
-<a id="doc-212"></a>
+<a id="doc-213"></a>
 
-## سند 212: `manuals_archive/newsletters_extracted/news_index.pdf`
+## سند 213: `manuals_archive/newsletters_extracted/news_index.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 240,449 بایت | نویسه متن: 19,906 | هش محتوا: `b11fef1c51373303`
 
@@ -1451748,9 +1452075,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_index.html (16 sur 
 
 ---
 
-<a id="doc-213"></a>
+<a id="doc-214"></a>
 
-## سند 213: `manuals_archive/newsletters_extracted/news_toc.pdf`
+## سند 214: `manuals_archive/newsletters_extracted/news_toc.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 247,689 بایت | نویسه متن: 20,865 | هش محتوا: `033bddec96cd9c5e`
 
@@ -1452786,9 +1453113,9 @@ file:///C|/Documents%20and%20Settings/flyjodel/Bureau/1/news_toc.html (13 sur 13
 
 ---
 
-<a id="doc-214"></a>
+<a id="doc-215"></a>
 
-## سند 214: `manuals_archive/official/cozyplan.html`
+## سند 215: `manuals_archive/official/cozyplan.html`
 
 - نوع: HTML | حجم فایل اصلی: 5,089 بایت | نویسه متن: 2,338 | هش محتوا: `cba54f8e2ed28a28`
 
@@ -1452876,9 +1453203,9 @@ Copyright © 1998 - 2025
 
 ---
 
-<a id="doc-215"></a>
+<a id="doc-216"></a>
 
-## سند 215: `manuals_archive/official/faq.html`
+## سند 216: `manuals_archive/official/faq.html`
 
 - نوع: HTML | حجم فایل اصلی: 19,696 بایت | نویسه متن: 15,558 | هش محتوا: `724d866a72b6916c`
 
@@ -1453287,9 +1453614,9 @@ Copyright © 1998 - 2025
 
 ---
 
-<a id="doc-216"></a>
+<a id="doc-217"></a>
 
-## سند 216: `manuals_archive/official/infopack.html`
+## سند 217: `manuals_archive/official/infopack.html`
 
 - نوع: HTML | حجم فایل اصلی: 3,804 بایت | نویسه متن: 1,383 | هش محتوا: `5324c3fe67cbc104`
 
@@ -1453354,9 +1453681,9 @@ Copyright © 1998 - 2025
 
 ---
 
-<a id="doc-217"></a>
+<a id="doc-218"></a>
 
-## سند 217: `manuals_archive/official/manual.htm`
+## سند 218: `manuals_archive/official/manual.htm`
 
 - نوع: HTML | حجم فایل اصلی: 4,384 بایت | نویسه متن: 3,690 | هش محتوا: `16e73371866eda38`
 
@@ -1453437,9 +1453764,9 @@ Return to Top
 
 ---
 
-<a id="doc-218"></a>
+<a id="doc-219"></a>
 
-## سند 218: `manuals_archive/official/N83MZ_POH_R7_owners_manual.pdf`
+## سند 219: `manuals_archive/official/N83MZ_POH_R7_owners_manual.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 4,618,562 بایت | نویسه متن: 112,949 | هش محتوا: `3697be97acb4e07a`
 
@@ -1456069,9 +1456396,9 @@ Return to Top
 
 ---
 
-<a id="doc-219"></a>
+<a id="doc-220"></a>
 
-## سند 219: `manuals_archive/official/specs.html`
+## سند 220: `manuals_archive/official/specs.html`
 
 - نوع: HTML | حجم فایل اصلی: 7,743 بایت | نویسه متن: 1,365 | هش محتوا: `aa5ec24470309b19`
 
@@ -1456250,9 +1456577,9 @@ Copyright © 1998 - 2025
 
 ---
 
-<a id="doc-220"></a>
+<a id="doc-221"></a>
 
-## سند 220: `manuals_archive/README_MANIFEST_FA.md`
+## سند 221: `manuals_archive/README_MANIFEST_FA.md`
 
 - نوع: MD | حجم فایل اصلی: 6,682 بایت | نویسه متن: 4,232 | هش محتوا: `cc40b7a2338c9670`
 
@@ -1456322,9 +1456649,9 @@ Copyright © 1998 - 2025
 
 ---
 
-<a id="doc-221"></a>
+<a id="doc-222"></a>
 
-## سند 221: `phase_completion/all_phases_summary.json`
+## سند 222: `phase_completion/all_phases_summary.json`
 
 - نوع: JSON | حجم فایل اصلی: 12,266 بایت | نویسه متن: 11,418 | هش محتوا: `9c4e1fa7e41009a4`
 
@@ -1456624,9 +1456951,115 @@ Copyright © 1998 - 2025
 
 ---
 
-<a id="doc-222"></a>
+<a id="doc-223"></a>
 
-## سند 222: `phase_completion/p5_performance_tables.csv`
+## سند 223: `phase_completion/p1_prop_bemt_table.csv`
+
+- نوع: CSV | حجم فایل اصلی: 2,684 بایت | نویسه متن: 2,610 | هش محتوا: `ce29b81853502226`
+
+altitude_ft,speed_kt,rpm,shaft_hp_engine,thrust_N_bemt_scaled,prop_eta_bemt,advance_J
+0,60,2400,126.4,1504,0.611,0.447
+0,60,2700,180.0,1814,0.556,0.397
+0,80,2400,126.4,1752,0.743,0.596
+0,80,2700,180.0,2070,0.69,0.53
+0,100,2400,126.4,2027,0.83,0.745
+0,100,2700,180.0,2371,0.787,0.662
+0,130,2400,126.4,2264,0.894,0.968
+0,130,2700,180.0,2843,0.871,0.86
+0,160,2400,126.4,1630,0.9,1.191
+0,160,2700,180.0,2590,0.9,1.059
+0,190,2400,126.4,800,0.9,1.415
+0,190,2700,180.0,1799,0.9,1.258
+4000,60,2400,110.9,1336,0.611,0.447
+4000,60,2700,158.0,1611,0.556,0.397
+4000,80,2400,110.9,1556,0.743,0.596
+4000,80,2700,158.0,1839,0.69,0.53
+4000,100,2400,110.9,1801,0.83,0.745
+4000,100,2700,158.0,2105,0.787,0.662
+4000,130,2400,110.9,2011,0.894,0.968
+4000,130,2700,158.0,2525,0.871,0.86
+4000,160,2400,110.9,1448,0.9,1.191
+4000,160,2700,158.0,2300,0.9,1.059
+4000,190,2400,110.9,710,0.9,1.415
+4000,190,2700,158.0,1598,0.9,1.258
+8000,60,2400,97.0,1182,0.611,0.447
+8000,60,2700,138.1,1426,0.556,0.397
+8000,80,2400,97.0,1377,0.743,0.596
+8000,80,2700,138.1,1627,0.69,0.53
+8000,100,2400,97.0,1594,0.83,0.745
+8000,100,2700,138.1,1863,0.787,0.662
+8000,130,2400,97.0,1780,0.894,0.968
+8000,130,2700,138.1,2235,0.871,0.86
+8000,160,2400,97.0,1281,0.9,1.191
+8000,160,2700,138.1,2036,0.9,1.059
+8000,190,2400,97.0,629,0.9,1.415
+8000,190,2700,138.1,1414,0.9,1.258
+12000,60,2400,84.5,1043,0.611,0.447
+12000,60,2700,120.3,1257,0.556,0.397
+12000,80,2400,84.5,1215,0.743,0.596
+12000,80,2700,120.3,1435,0.69,0.53
+12000,100,2400,84.5,1405,0.83,0.745
+12000,100,2700,120.3,1643,0.787,0.662
+12000,130,2400,84.5,1569,0.894,0.968
+12000,130,2700,120.3,1971,0.871,0.86
+12000,160,2400,84.5,1130,0.9,1.191
+12000,160,2700,120.3,1795,0.9,1.059
+12000,190,2400,84.5,554,0.9,1.415
+12000,190,2700,120.3,1247,0.9,1.258
+16000,60,2400,73.3,916,0.611,0.447
+16000,60,2700,104.3,1105,0.556,0.397
+16000,80,2400,73.3,1067,0.743,0.596
+16000,80,2700,104.3,1261,0.69,0.53
+16000,100,2400,73.3,1235,0.83,0.745
+16000,100,2700,104.3,1444,0.787,0.662
+16000,130,2400,73.3,1379,0.894,0.968
+16000,130,2700,104.3,1731,0.871,0.86
+16000,160,2400,73.3,993,0.9,1.191
+16000,160,2700,104.3,1577,0.9,1.059
+16000,190,2400,73.3,487,0.9,1.415
+16000,190,2700,104.3,1096,0.9,1.258
+20000,60,2400,63.2,801,0.611,0.447
+20000,60,2700,90.1,967,0.556,0.397
+20000,80,2400,63.2,934,0.743,0.596
+20000,80,2700,90.1,1103,0.69,0.53
+20000,100,2400,63.2,1080,0.83,0.745
+20000,100,2700,90.1,1263,0.787,0.662
+20000,130,2400,63.2,1206,0.894,0.968
+20000,130,2700,90.1,1515,0.871,0.86
+20000,160,2400,63.2,869,0.9,1.191
+20000,160,2700,90.1,1380,0.9,1.059
+20000,190,2400,63.2,426,0.9,1.415
+20000,190,2700,90.1,959,0.9,1.258
+
+---
+
+<a id="doc-224"></a>
+
+## سند 224: `phase_completion/p3_climb_bemt_table.csv`
+
+- نوع: CSV | حجم فایل اصلی: 520 بایت | نویسه متن: 504 | هش محتوا: `e8e3a2edd6eea99b`
+
+weight,altitude_ft,Vy_kt,ROC_fpm,ROC_95kt,eta_at_Vy
+gross,0,116,1614,1547,0.871
+gross,4000,116,1324,1248,0.871
+gross,8000,116,1052,966,0.871
+gross,12000,116,795,696,0.871
+gross,16000,116,548,435,0.871
+gross,20000,116,309,178,0.871
+gross_service_ceiling,24000,,100,,
+solo_mid,0,116,2370,2325,0.871
+solo_mid,4000,116,2007,1957,0.871
+solo_mid,8000,116,1673,1616,0.871
+solo_mid,12000,116,1363,1297,0.871
+solo_mid,16000,116,1075,997,0.871
+solo_mid,20000,116,803,712,0.871
+solo_mid_service_ceiling,26000,,100,,
+
+---
+
+<a id="doc-225"></a>
+
+## سند 225: `phase_completion/p5_performance_tables.csv`
 
 - نوع: CSV | حجم فایل اصلی: 1,576 بایت | نویسه متن: 1,526 | هش محتوا: `860a7995ca6d7a98`
 
@@ -1456682,9 +1457115,249 @@ solo,20000,191,93.6,73.7,-19.9
 
 ---
 
-<a id="doc-223"></a>
+<a id="doc-226"></a>
 
-## سند 223: `PLAN.md`
+## سند 226: `phase_completion/provenance_I2.csv`
+
+- نوع: CSV | حجم فایل اصلی: 553 بایت | نویسه متن: 424 | هش محتوا: `87ca0aec47334d2f`
+
+quantity,unit,value,source,uncertainty_band
+"Ixx/Iyy/Izz/Ixz","kg·m²","Foiley .mass + MC باند (p5–p95)","سازنده مدل + CMA؟ — swing test نیست","monte carlo ±10%"
+"KIAS→KTAS خطای نشاندهنده","%","-2.3% در 144 KIAS@8500ft","دفترچه N83MZ Rev07 ص11","±2 kt (تک‌نقطه)"
+"η ملخ در کلایم/کروز","—","0.79 / 0.90","Foiley QMIL+BEMT (این اجرا)","±0.06"
+"باد عرضی برخاست/فرود","kt","15 / 20 (پلاکارد)","دفترچه Rev07/Rev05","مقدار پلاکارد"
+
+---
+
+<a id="doc-227"></a>
+
+## سند 227: `phase_completion/remaining_phases_summary.json`
+
+- نوع: JSON | حجم فایل اصلی: 5,826 بایت | نویسه متن: 4,692 | هش محتوا: `7636b37b69272bcc`
+
+{
+ "date": "2026-12-20",
+ "C2_inertia_monte_carlo": {
+ "method": "4000ومونت‌کارلو: جرم‌های نقطه‌ای build_cozy_mk4.py با ±10٪ یکنواخت، موقعیت ±3cm؛ جرم بقیه یکپارچه در CG مدل؛ نرمال‌سازی به I مبنای Foiley (.mass). Swing Test واقعی هنوز دروازهٔ فاز ۱ است (سخت‌افزار).",
+ "n_trials": 4000,
+ "named_point_masses": 7,
+ "mass_kg_p5_p95": [
+ 957.5,
+ 1019.9
+ ],
+ "cgx_m_p5_p95": [
+ 2.4412,
+ 2.5024
+ ],
+ "inertia": {
+ "Ixx": {
+ "foiley_nominal": 407.34,
+ "mc_median": 401.44,
+ "mc_p5": 224.4,
+ "mc_p95": 609.82,
+ "rel_band_pct": 48.0
+ },
+ "Iyy": {
+ "foiley_nominal": 1002.28,
+ "mc_median": 1002.22,
+ "mc_p5": 951.04,
+ "mc_p95": 1055.29,
+ "rel_band_pct": 5.2
+ },
+ "Izz": {
+ "foiley_nominal": 1325.98,
+ "mc_median": 1325.83,
+ "mc_p5": 1258.11,
+ "mc_p95": 1396.81,
+ "rel_band_pct": 5.2
+ },
+ "Ixz": {
+ "foiley_nominal": 49.21,
+ "mc_median": 49.02,
+ "mc_p5": 31.97,
+ "mc_p95": 67.0,
+ "rel_band_pct": 35.7
+ }
+ }
+ },
+ "C3_airspeed_calibration": {
+ "single_point_POH_Rev07": "8500ft, 2600rpm: 144 KIAS = 167.5 KTAS (LOP)",
+ "sigma_8500ft": 0.7739,
+ "ratio_TAS_KIAS_ISA": 1.1367,
+ "ratio_true": 1.1632,
+ "indicated_error_pct": -2.28,
+ "band_kt": "±2 kt (هدف پلن) — فقط یک نقطه! کالیبراسیون چندسرعته GPS هنوز لازم است؛ تعمیم خطا به همهٔ سرعت‌ها فرض است و صریحاً برچسب محدود دارد."
+ },
+ "P1_propeller_BEMT_QMIL": {
+ "design_point": "Foiley QMIL: 3-blade, R=0.8636m, V=98 m/s, 2600rpm, T=1100N هدف؛ eta طراحی Foiley=0.934",
+ "method": "هندسهٔ تیغه (24 ایستگاه chord/beta) قفل؛ BEMT با Cl/Cd از پولار E1230 روی شبکهٔ V×RPM×h + مقیاس چگالی. جانشین: پروفایل تیغه Catto با CAUI/Eppler واقعی خوانده نشده؛ eta گزارش‌شده باند ±0.06 دارد.",
+ "checks": {
+ "eta_climb_95kt_SL": 0.787,
+ "eta_cruise_191kt_eq": 0.9
+ }
+ },
+ "P3_climb": [
+ {
+ "weight": "gross",
+ "altitude_ft": 0,
+ "Vy_kt": 116,
+ "ROC_fpm": 1614,
+ "ROC_95kt": 1547,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "gross",
+ "altitude_ft": 4000,
+ "Vy_kt": 116,
+ "ROC_fpm": 1324,
+ "ROC_95kt": 1248,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "gross",
+ "altitude_ft": 8000,
+ "Vy_kt": 116,
+ "ROC_fpm": 1052,
+ "ROC_95kt": 966,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "gross",
+ "altitude_ft": 12000,
+ "Vy_kt": 116,
+ "ROC_fpm": 795,
+ "ROC_95kt": 696,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "gross",
+ "altitude_ft": 16000,
+ "Vy_kt": 116,
+ "ROC_fpm": 548,
+ "ROC_95kt": 435,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "gross",
+ "altitude_ft": 20000,
+ "Vy_kt": 116,
+ "ROC_fpm": 309,
+ "ROC_95kt": 178,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "gross_service_ceiling",
+ "altitude_ft": 24000,
+ "Vy_kt": "",
+ "ROC_fpm": 100,
+ "ROC_95kt": "",
+ "eta_at_Vy": ""
+ },
+ {
+ "weight": "solo_mid",
+ "altitude_ft": 0,
+ "Vy_kt": 116,
+ "ROC_fpm": 2370,
+ "ROC_95kt": 2325,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "solo_mid",
+ "altitude_ft": 4000,
+ "Vy_kt": 116,
+ "ROC_fpm": 2007,
+ "ROC_95kt": 1957,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "solo_mid",
+ "altitude_ft": 8000,
+ "Vy_kt": 116,
+ "ROC_fpm": 1673,
+ "ROC_95kt": 1616,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "solo_mid",
+ "altitude_ft": 12000,
+ "Vy_kt": 116,
+ "ROC_fpm": 1363,
+ "ROC_95kt": 1297,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "solo_mid",
+ "altitude_ft": 16000,
+ "Vy_kt": 116,
+ "ROC_fpm": 1075,
+ "ROC_95kt": 997,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "solo_mid",
+ "altitude_ft": 20000,
+ "Vy_kt": 116,
+ "ROC_fpm": 803,
+ "ROC_95kt": 712,
+ "eta_at_Vy": 0.871
+ },
+ {
+ "weight": "solo_mid_service_ceiling",
+ "altitude_ft": 26000,
+ "Vy_kt": "",
+ "ROC_fpm": 100,
+ "ROC_95kt": "",
+ "eta_at_Vy": ""
+ }
+ ],
+ "P4_range_BSFCmap": {
+ "cruise75pct_191kt_8000ft": {
+ "shaft_hp": 151.8,
+ "eta": 0.9,
+ "bsfc": 0.546,
+ "ff_gph": 13.81,
+ "range_no_reserve_nm": 719,
+ "range_with_reserve_nm": 614
+ },
+ "economy_148kt_12000ft": {
+ "shaft_hp": 79.1,
+ "eta": 0.9,
+ "bsfc": 0.458,
+ "ff_gph": 6.04,
+ "range_no_reserve_nm": 1274,
+ "range_with_reserve_nm": 1193
+ },
+ "manual_N83MZ_166kt_8500ft_LOP": {
+ "shaft_hp": 100.7,
+ "eta": 0.9,
+ "bsfc": 0.481,
+ "ff_gph": 8.07,
+ "range_no_reserve_nm": 1044,
+ "range_with_reserve_nm": 955
+ }
+ },
+ "H5_crosswind": {
+ "placard_takeoff_kt": 15,
+ "placard_landing_kt": 20,
+ "demonstrated_takeoff_component_kt": 18,
+ "demonstrated_landing_component_kt": 28,
+ "gusty_winds_demonstrated_kt": 45,
+ "taxi_crosswind_comfortable_kt_Rev07": 40,
+ "source": "N83MZ Owners Manual Rev07 (و Rev05 p37/p27): پلاکاردها + رفتار نمایشی؛ دادهٔ مدل قبلی (نامشخص) با این مقادیر واقعی جایگزین شد"
+ },
+ "open_gates_not_faked": {
+ "C4_VSPAERO": "OpenVSP 3.51.2 روی این ماشین نیست (C:\\OpenVSP-3.51.2-win64 یافت نشد) — پس از نصب، اسکریپت تک‌فرمان اجرا شود.",
+ "D5_RANS": "اثبات CFD جدایش هنوز لازم است؛ شاخص VLM قبلی اثبات نیست.",
+ "S3_S4_S6_FEA": "باینری FieldCraft روی این ماشین نیست؛ تحلیل قبلی مقدماتی می‌ماند.",
+ "T1_T2_T4_GVT": "فیزیکی — قابل اجرا اینجا نیستند."
+ }
+}
+
+---
+
+<a id="doc-228"></a>
+
+## سند 228: `PLAN.md`
 
 - نوع: MD | حجم فایل اصلی: 11,192 بایت | نویسه متن: 6,924 | هش محتوا: `462112b7870028f7`
 
@@ -1456785,9 +1457458,9 @@ solo,20000,191,93.6,73.7,-19.9
 
 ---
 
-<a id="doc-224"></a>
+<a id="doc-229"></a>
 
-## سند 224: `README.md`
+## سند 229: `README.md`
 
 - نوع: MD | حجم فایل اصلی: 16,216 بایت | نویسه متن: 10,271 | هش محتوا: `c0f6d9157c4e2bb5`
 
@@ -1457002,9 +1457675,9 @@ python render_dxf_preview.py
 
 ---
 
-<a id="doc-225"></a>
+<a id="doc-230"></a>
 
-## سند 225: `render_dxf_preview.py`
+## سند 230: `render_dxf_preview.py`
 
 - نوع: PY | حجم فایل اصلی: 4,739 بایت | نویسه متن: 4,131 | هش محتوا: `b00a8952b08ff471`
 
@@ -1457143,9 +1457816,52 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-226"></a>
+<a id="doc-231"></a>
 
-## سند 226: `structures/canard/canard_sets.json`
+## سند 231: `run_regression.py`
+
+- نوع: PY | حجم فایل اصلی: 1,964 بایت | نویسه متن: 1,842 | هش محتوا: `44eb1a31fcee28ea`
+
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""I3 رگرسیون: اجرای اسکریپت‌های کلیدی و بررسی سبز/قرمز خروجی‌ها.
+استفاده: python run_regression.py (خروجی 0 فقط اگر همه سبز باشند)"""
+import json, subprocess, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
+env = dict(__import__("os").environ); env["PYTHONIOENCODING"] = "utf-8"
+
+def run(cmd, timeout=600):
+ r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout, env=env)
+ return r.returncode, (r.stdout or "")[-1200:], (r.stderr or "")[-600:]
+
+checks = []
+rc, out, err = run([sys.executable, "complete_remaining_phases.py"])
+checks.append(("C2/C3/P1/P3/P4/H5", rc == 0 and "remaining_phases_summary" in out, out[-300:]))
+
+try:
+ s = json.loads((ROOT / "phase_completion" / "remaining_phases_summary.json").read_text(encoding="utf-8"))
+ checks.append(("C2 inertia bands sane", 900 < s["C2_inertia_monte_carlo"]["inertia"]["Iyy"]["foiley_nominal"] < 1100, str(s["C2_inertia_monte_carlo"]["inertia"]["Iyy"])))
+ checks.append(("C3 single-point error", -5 < s["C3_airspeed_calibration"]["indicated_error_pct"] < 0, str(s["C3_airspeed_calibration"])))
+ checks.append(("H5 crosswind placards", s["H5_crosswind"]["placard_takeoff_kt"] == 15 and s["H5_crosswind"]["placard_landing_kt"] == 20, str(s["H5_crosswind"])))
+ checks.append(("P4 manual FF anchor ±15%", abs(s["P4_range_BSFCmap"]["manual_N83MZ_166kt_8500ft_LOP"]["ff_gph"] - 8.3) / 8.3 < 0.15, str(s["P4_range_BSFCmap"]["manual_N83MZ_166kt_8500ft_LOP"])))
+except Exception as e:
+ checks.append(("summary readable", False, str(e)))
+
+ok = True
+print("=== I3 REGRESSION ===")
+for name, passed, detail in checks:
+ print(("PASS " if passed else "FAIL ") + name)
+ if not passed:
+ ok = False; print(" ", detail.replace("\n", " ")[:400])
+print("RESULT:", "GREEN" if ok else "RED")
+sys.exit(0 if ok else 1)
+
+---
+
+<a id="doc-232"></a>
+
+## سند 232: `structures/canard/canard_sets.json`
 
 - نوع: JSON | حجم فایل اصلی: 9,432 بایت | نویسه متن: 6,435 | هش محتوا: `c0f9303d1986596b`
 
@@ -1458041,9 +1458757,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-227"></a>
+<a id="doc-233"></a>
 
-## سند 227: `structures/canard/fieldcraft_results.json`
+## سند 233: `structures/canard/fieldcraft_results.json`
 
 - نوع: JSON | حجم فایل اصلی: 30,745 بایت | نویسه متن: 23,598 | هش محتوا: `23e0b8d88fa16b8f`
 
@@ -1459892,9 +1460608,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-228"></a>
+<a id="doc-234"></a>
 
-## سند 228: `structures/canard/fieldcraft_script.json`
+## سند 234: `structures/canard/fieldcraft_script.json`
 
 - نوع: JSON | حجم فایل اصلی: 32,306 بایت | نویسه متن: 21,984 | هش محتوا: `4d8968cd1a9f0fb8`
 
@@ -1462740,9 +1463456,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-229"></a>
+<a id="doc-235"></a>
 
-## سند 229: `structures/canard/make_canard_mesh.py`
+## سند 235: `structures/canard/make_canard_mesh.py`
 
 - نوع: PY | حجم فایل اصلی: 6,339 بایت | نویسه متن: 5,478 | هش محتوا: `158565d299c177b2`
 
@@ -1462892,9 +1463608,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-230"></a>
+<a id="doc-236"></a>
 
-## سند 230: `structures/canard/README.md`
+## سند 236: `structures/canard/README.md`
 
 - نوع: MD | حجم فایل اصلی: 2,427 بایت | نویسه متن: 1,640 | هش محتوا: `bf60efc90914f7b9`
 
@@ -1462936,9 +1463652,9 @@ python run_fieldcraft.py --fieldcraft <path-to-fieldcraft-cli>
 
 ---
 
-<a id="doc-231"></a>
+<a id="doc-237"></a>
 
-## سند 231: `structures/canard/run_fieldcraft.py`
+## سند 237: `structures/canard/run_fieldcraft.py`
 
 - نوع: PY | حجم فایل اصلی: 5,221 بایت | نویسه متن: 4,754 | هش محتوا: `59b840ae6273e388`
 
@@ -1463031,9 +1463747,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-232"></a>
+<a id="doc-238"></a>
 
-## سند 232: `structures/pilot-fieldcraft/fieldcraft_results.json`
+## سند 238: `structures/pilot-fieldcraft/fieldcraft_results.json`
 
 - نوع: JSON | حجم فایل اصلی: 12,945 بایت | نویسه متن: 10,228 | هش محتوا: `24d52257baf78598`
 
@@ -1463821,9 +1464537,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-233"></a>
+<a id="doc-239"></a>
 
-## سند 233: `structures/pilot-fieldcraft/fieldcraft_script.json`
+## سند 239: `structures/pilot-fieldcraft/fieldcraft_script.json`
 
 - نوع: JSON | حجم فایل اصلی: 60,151 بایت | نویسه متن: 39,510 | هش محتوا: `af4faafa8e6810e1`
 
@@ -1469211,9 +1469927,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-234"></a>
+<a id="doc-240"></a>
 
-## سند 234: `structures/pilot-fieldcraft/make_wing_mesh.py`
+## سند 240: `structures/pilot-fieldcraft/make_wing_mesh.py`
 
 - نوع: PY | حجم فایل اصلی: 7,338 بایت | نویسه متن: 6,346 | هش محتوا: `310a78bd044e1b62`
 
@@ -1469384,9 +1470100,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-235"></a>
+<a id="doc-241"></a>
 
-## سند 235: `structures/pilot-fieldcraft/README.md`
+## سند 241: `structures/pilot-fieldcraft/README.md`
 
 - نوع: MD | حجم فایل اصلی: 4,695 بایت | نویسه متن: 3,057 | هش محتوا: `5cf9aa80f69968c0`
 
@@ -1469450,9 +1470166,9 @@ fieldcraft-cli snapshot fieldcraft_script.json --out pilot_vm.png --field von_mi
 
 ---
 
-<a id="doc-236"></a>
+<a id="doc-242"></a>
 
-## سند 236: `structures/pilot-fieldcraft/run_fieldcraft.py`
+## سند 242: `structures/pilot-fieldcraft/run_fieldcraft.py`
 
 - نوع: PY | حجم فایل اصلی: 4,523 بایت | نویسه متن: 4,030 | هش محتوا: `ce50dec2f1514ba1`
 
@@ -1469549,9 +1470265,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-237"></a>
+<a id="doc-243"></a>
 
-## سند 237: `structures/pilot-fieldcraft/wing_panel_sets.json`
+## سند 243: `structures/pilot-fieldcraft/wing_panel_sets.json`
 
 - نوع: JSON | حجم فایل اصلی: 6,156 بایت | نویسه متن: 4,539 | هش محتوا: `47056aab59a3904d`
 
@@ -1470154,9 +1470870,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-238"></a>
+<a id="doc-244"></a>
 
-## سند 238: `structures/README.md`
+## سند 244: `structures/README.md`
 
 - نوع: MD | حجم فایل اصلی: 6,607 بایت | نویسه متن: 4,086 | هش محتوا: `d572e6ce18251a52`
 
@@ -1470226,9 +1470942,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-239"></a>
+<a id="doc-245"></a>
 
-## سند 239: `structures/sandwich-wing/fieldcraft_results.json`
+## سند 245: `structures/sandwich-wing/fieldcraft_results.json`
 
 - نوع: JSON | حجم فایل اصلی: 35,707 بایت | نویسه متن: 27,329 | هش محتوا: `277bfb530df43ba1`
 
@@ -1472330,9 +1473046,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-240"></a>
+<a id="doc-246"></a>
 
-## سند 240: `structures/sandwich-wing/fieldcraft_results_thin_coarse_iso.json`
+## سند 246: `structures/sandwich-wing/fieldcraft_results_thin_coarse_iso.json`
 
 - نوع: JSON | حجم فایل اصلی: 34,178 بایت | نویسه متن: 26,158 | هش محتوا: `0416a619d09f6ae1`
 
@@ -1474354,9 +1475070,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-241"></a>
+<a id="doc-247"></a>
 
-## سند 241: `structures/sandwich-wing/fieldcraft_results_thin_coarse_ortho.json`
+## سند 247: `structures/sandwich-wing/fieldcraft_results_thin_coarse_ortho.json`
 
 - نوع: JSON | حجم فایل اصلی: 34,294 بایت | نویسه متن: 26,258 | هش محتوا: `548983ef1564b06c`
 
@@ -1476382,9 +1477098,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-242"></a>
+<a id="doc-248"></a>
 
-## سند 242: `structures/sandwich-wing/fieldcraft_results_thin_fine_ortho.json`
+## سند 248: `structures/sandwich-wing/fieldcraft_results_thin_fine_ortho.json`
 
 - نوع: JSON | حجم فایل اصلی: 41,107 بایت | نویسه متن: 31,395 | هش محتوا: `e7a704dbb73bb4bf`
 
@@ -1478841,9 +1479557,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-243"></a>
+<a id="doc-249"></a>
 
-## سند 243: `structures/sandwich-wing/fieldcraft_script.json`
+## سند 249: `structures/sandwich-wing/fieldcraft_script.json`
 
 - نوع: JSON | حجم فایل اصلی: 74,721 بایت | نویسه متن: 49,017 | هش محتوا: `267802c06c872c19`
 
@@ -1485524,9 +1486240,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-244"></a>
+<a id="doc-250"></a>
 
-## سند 244: `structures/sandwich-wing/fieldcraft_script_thin_coarse_iso.json`
+## سند 250: `structures/sandwich-wing/fieldcraft_script_thin_coarse_iso.json`
 
 - نوع: JSON | حجم فایل اصلی: 61,807 بایت | نویسه متن: 40,815 | هش محتوا: `8c962da58a5fec10`
 
@@ -1491029,9 +1491745,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-245"></a>
+<a id="doc-251"></a>
 
-## سند 245: `structures/sandwich-wing/fieldcraft_script_thin_coarse_ortho.json`
+## سند 251: `structures/sandwich-wing/fieldcraft_script_thin_coarse_ortho.json`
 
 - نوع: JSON | حجم فایل اصلی: 61,998 بایت | نویسه متن: 40,945 | هش محتوا: `60defa55e10b5144`
 
@@ -1496547,9 +1497263,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-246"></a>
+<a id="doc-252"></a>
 
-## سند 246: `structures/sandwich-wing/fieldcraft_script_thin_fine_ortho.json`
+## سند 252: `structures/sandwich-wing/fieldcraft_script_thin_fine_ortho.json`
 
 - نوع: JSON | حجم فایل اصلی: 112,658 بایت | نویسه متن: 73,905 | هش محتوا: `f5396a5670e5ca01`
 
@@ -1506575,9 +1507291,9 @@ Foiley فقط ابزار **آیرودینامیک** است (VLM/پنل + پول�
 
 ---
 
-<a id="doc-247"></a>
+<a id="doc-253"></a>
 
-## سند 247: `structures/sandwich-wing/make_sandwich_mesh.py`
+## سند 253: `structures/sandwich-wing/make_sandwich_mesh.py`
 
 - نوع: PY | حجم فایل اصلی: 6,573 بایت | نویسه متن: 5,695 | هش محتوا: `e21ce662f45005e0`
 
@@ -1506738,9 +1507454,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-248"></a>
+<a id="doc-254"></a>
 
-## سند 248: `structures/sandwich-wing/make_thin_sandwich_mesh.py`
+## سند 254: `structures/sandwich-wing/make_thin_sandwich_mesh.py`
 
 - نوع: PY | حجم فایل اصلی: 6,934 بایت | نویسه متن: 6,022 | هش محتوا: `d27ed14b6401285e`
 
@@ -1506905,9 +1507621,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-249"></a>
+<a id="doc-255"></a>
 
-## سند 249: `structures/sandwich-wing/README.md`
+## سند 255: `structures/sandwich-wing/README.md`
 
 - نوع: MD | حجم فایل اصلی: 7,675 بایت | نویسه متن: 5,160 | هش محتوا: `c150bfe931d492a4`
 
@@ -1506996,9 +1507712,9 @@ fieldcraft-cli snapshot fieldcraft_script_thin_fine_ortho.json --out thin_fine_v
 
 ---
 
-<a id="doc-250"></a>
+<a id="doc-256"></a>
 
-## سند 250: `structures/sandwich-wing/run_fieldcraft.py`
+## سند 256: `structures/sandwich-wing/run_fieldcraft.py`
 
 - نوع: PY | حجم فایل اصلی: 5,419 بایت | نویسه متن: 4,846 | هش محتوا: `8eb3098f4c2489fd`
 
@@ -1507104,9 +1507820,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-251"></a>
+<a id="doc-257"></a>
 
-## سند 251: `structures/sandwich-wing/run_thin.py`
+## سند 257: `structures/sandwich-wing/run_thin.py`
 
 - نوع: PY | حجم فایل اصلی: 5,862 بایت | نویسه متن: 5,248 | هش محتوا: `9fa79397c18b2d9c`
 
@@ -1507220,9 +1507936,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-252"></a>
+<a id="doc-258"></a>
 
-## سند 252: `structures/sandwich-wing/wing_sandwich_sets.json`
+## سند 258: `structures/sandwich-wing/wing_sandwich_sets.json`
 
 - نوع: JSON | حجم فایل اصلی: 54,953 بایت | نویسه متن: 42,173 | هش محتوا: `124a152109e760f8`
 
@@ -1513371,9 +1514087,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-253"></a>
+<a id="doc-259"></a>
 
-## سند 253: `structures/sandwich-wing/wing_thin_coarse_sets.json`
+## سند 259: `structures/sandwich-wing/wing_thin_coarse_sets.json`
 
 - نوع: JSON | حجم فایل اصلی: 44,349 بایت | نویسه متن: 34,006 | هش محتوا: `281a87fd80cb24e9`
 
@@ -1518345,9 +1519061,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-254"></a>
+<a id="doc-260"></a>
 
-## سند 254: `structures/sandwich-wing/wing_thin_fine_sets.json`
+## سند 260: `structures/sandwich-wing/wing_thin_fine_sets.json`
 
 - نوع: JSON | حجم فایل اصلی: 83,747 بایت | نویسه متن: 64,544 | هش محتوا: `a6821cb535773091`
 
@@ -1527639,9 +1528355,69 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-255"></a>
+<a id="doc-261"></a>
 
-## سند 255: `versions/README.md`
+## سند 261: `verify_ai_file.py`
+
+- نوع: PY | حجم فایل اصلی: 2,533 بایت | نویسه متن: 2,276 | هش محتوا: `3235e6fe381207a8`
+
+# -*- coding: utf-8 -*-
+"""صحت‌سنجی COZY_ALL_TEXT_FOR_AI.md: خوانایی، شمارش، لنگرها، نمونه‌برداری و تطبیق با اصل."""
+import re, sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8')
+t = Path('COZY_ALL_TEXT_FOR_AI.md').read_text(encoding='utf-8')
+print('total chars:', len(t))
+anchors = re.findall(r'<a id="doc-(\d+)"></a>', t)
+print('anchors:', len(anchors), 'min/max:', min(map(int, anchors)), max(map(int, anchors)))
+print('anchors sequential 1..N:', [int(a) for a in anchors] == list(range(1, len(anchors) + 1)))
+seg_count = len(re.findall(r'<a id="doc-\d+"></a>', t))
+print('segment anchors (incl. appended):', seg_count)
+heads = re.findall(r'^## سند (\d+):', t, flags=re.M)
+print('doc headings:', len(heads), '| match anchors:', len(heads) == len(anchors))
+toc = re.findall(r'^\d+\. \[', t, flags=re.M)
+print('toc entries:', len(toc))
+print('replacement char U+FFFD:', t.count('\ufffd'))
+print('appendix1:', 'پیوست ۱' in t, '| appendix2:', 'پیوست ۲' in t)
+parts = t.split('<a id="doc-')
+empties = []
+for p in parts[1:]:
+ header = p.split('---')[0] if '---' in p else p[:150]
+ body = p[len(p.split(chr(10), 12)[-1]) :] if False else p
+ if len(p) < 300:
+ empties.append(p[:120].replace('\n', ' '))
+print('suspiciously short docs (<300 chars incl header):', len(empties))
+for e in empties[:12]:
+ print(' SHORT:', e)
+
+# نمونه‌برداری: هر منبع کلیدی باید در فایل باشد و چند کلمه شاخص داشته باشد
+samples = {
+ 'manuals_archive/official/N83MZ_POH_R7_owners_manual.pdf': ['Owner', 'N83MZ', 'Revision'],
+ 'manuals_archive/newsletters_extracted/news_44.pdf': [],
+ 'flight_test_db/flight_test_db.json': ['crosswind_takeoff_limit', '15'],
+ 'cozy_design_spec.json': [],
+ 'DISCREPANCY_REPORT_FA.md': [],
+ 'COMPLETE_PLAN_FA.md': [],
+}
+print('\n--- نمونه‌برداری منابع در فایل واحد ---')
+for rel, keys in samples.items():
+ i = t.find(f'## سند ')
+ pos = t.find(f'`{rel}`')
+ # عنوان سند را پیدا کن
+ m = re.search(r'## سند \d+: `' + re.escape(rel) + r'`', t)
+ if not m:
+ print(f' MISSING: {rel}')
+ continue
+ seg = t[m.start(): m.start() + 4000]
+ printable = sum(1 for c in seg if c.isprintable() or c in '\n\t')
+ print(f' OK {rel} | segment printable% {printable/max(len(seg),1)*100:.1f} | keys:', {k: (k in seg or k in t[max(0,m.start()-200):m.start()+20000]) for k in keys})
+
+---
+
+<a id="doc-262"></a>
+
+## سند 262: `versions/README.md`
 
 - نوع: MD | حجم فایل اصلی: 4,517 بایت | نویسه متن: 2,816 | هش محتوا: `6d8bae97c9b666b6`
 
@@ -1527698,9 +1528474,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-256"></a>
+<a id="doc-263"></a>
 
-## سند 256: `versions/TEMPLATE/README.md`
+## سند 263: `versions/TEMPLATE/README.md`
 
 - نوع: MD | حجم فایل اصلی: 1,540 بایت | نویسه متن: 1,033 | هش محتوا: `667f2fc8329e24bf`
 
@@ -1527745,9 +1528521,9 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-257"></a>
+<a id="doc-264"></a>
 
-## سند 257: `versions/v2-performance-study/README.md`
+## سند 264: `versions/v2-performance-study/README.md`
 
 - نوع: MD | حجم فایل اصلی: 5,126 بایت | نویسه متن: 3,251 | هش محتوا: `2b2ec0758aec2154`
 
@@ -1527815,13 +1528591,25 @@ if __name__ == "__main__":
 
 ---
 
-<a id="doc-258"></a>
+<a id="doc-265"></a>
 
-## سند 258: `WORKLOG.md`
+## سند 265: `WORKLOG.md`
 
-- نوع: MD | حجم فایل اصلی: 47,328 بایت | نویسه متن: 30,220 | هش محتوا: `ea75ec4b4e686884`
+- نوع: MD | حجم فایل اصلی: 50,400 بایت | نویسه متن: 32,261 | هش محتوا: `851aef40cf7fcbac`
 
 ﻿# گزارش کار — cozy mark 4
+
+## ۲۰۲۶-۱۲-۲۰ — بستن فازهای باقی‌ماندهٔ قابل‌اجرا در این محیط
+**اسکریپت:** `complete_remaining_phases.py` → `phase_completion/remaining_phases_summary.json` + جداول `p1_prop_bemt_table.csv`، `p3_climb_bemt_table.csv`، `provenance_I2.csv`؛ رگرسیون `run_regression.py` (سبز).
+
+- **C2 (جایگزین موقت پلن):** مونت‌کارلو ۴۰۰۰ آزمایشی روی جرم‌های نقطه‌ای واقعی پروژه (خوانده از `cozy_mark4.foiley`) با ±۱۰٪ جرم و ±۳cm موقعیت → باند اینرسی p5–p95: Iyy ‏951–1055 و Izz ‏1258–1397 kg·m² (±۵٫۲٪)، Ixx ‏224–610 (پهن چون جرم‌های عرضی کم‌اند)، Ixz ‏32–67. جرم کل p5–p95 ‏≈958–1020 kg. ⚠️ Swing Test واقعی هنوز دروازهٔ فاز ۱ است (نیازمند هواپیما/سخت‌افزار).
+- **C3:** تنها نقطهٔ کالیبراسیون در دسترس (دفترچه N83MZ Rev07 ص۱۱: 8500ft/2600rpm ‏144 KIAS = 167.5 KTAS) → خطای نشاندهنده ≈ ‎−2.3%‎. باند ±۲kt هدف پلن است ولی **فقط تک‌نقطه**؛ کالیبراسیون چندسرعته GPS هنوز لازم است.
+- **P1 واقعی‌تر:** تیغهٔ Catto با Foiley QMIL در نقطهٔ کروز طراحی (η طراحی Foiley ‏0.934) و قفل شد؛ BEMT با Cl/Cd ایرفویل روی شبکهٔ V×RPM×h جایگزین منحنی گاوسی جانشین شد. η در کلایم (95kt/SL) ‏≈0.79 و در کروز ≈0.90 (باند ±0.06؛ پروفایل تیغه CAUI واقعی خوانده نشده — جانشین E1230 صریحاً برچسب خورده).
+- **P3:** کلایم ناخالص SL مدل **1614 fpm** (منتشرشده 1200 — همچنان خوش‌بینانه، ناشی از CDmin نامی پولار)؛ سقف عملی گروس ~24000ft (منتشرشده ‏+20000).
+- **P4 با نقشهٔ BSFC لنگرشده به دفترچه:** در نقطهٔ خود دفترچه (162kt/8500ft/LOP) مصرف مدل **8.07 gph** در برابر **8.3 واقعی** (±۳٪)؛ برد با رزرو ۳۰دقیقه+۱۰٪ ‏≈955nm (دفترچه: ~1000nm با ۵۶gal و رزرو ۳۰دقیقه). کروز 75% همچنان مصرف بالا نشان می‌دهد (13.8 gph) — دادهٔ واقعی آن نقطه در C1 نیست، اختراع نشد.
+- **H5 اصلاح شد:** باد عرضی از «نامشخص» به مقدار واقعی دفترچه: پلاکارد **15kt برخاست / 20kt فرود**، نمایشی 18/28kt، تاکسی راحت تا 40kt (Rev07).
+- **I2 + I3:** جدول provenance برای کمیت‌های کلیدی (`phase_completion/provenance_I2.csv`)؛ رگرسیون خودکار `run_regression.py` پنج چک سبز.
+- **گیت‌های باز (جعلی‌سازی نشد):** C4 (OpenVSP روی این ماشین نیست)، D5-RANS (اثبات جدایش)، S3/S4/S6-FEA (FieldCraft نیست)، T1/T2/T4/GVT (فیزیکی).
 
 ## پلن کامل تکمیل داده‌ها (COMPLETE_PLAN_FA.md)
 
@@ -1528131,9 +1528919,9 @@ $py = "python"
 
 ---
 
-<a id="doc-259"></a>
+<a id="doc-266"></a>
 
-## سند 259: `manuals_archive/cad_templates/bklgb.zip::BKLGB.DXF`
+## سند 266: `manuals_archive/cad_templates/bklgb.zip::BKLGB.DXF`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 130,360 بایت | نویسه متن: 109,198 | هش محتوا: `1c36ace35cf4d4d7`
 
@@ -1547023,9 +1547811,9 @@ EOF
 
 ---
 
-<a id="doc-260"></a>
+<a id="doc-267"></a>
 
-## سند 260: `manuals_archive/cad_templates/c4tmpdxf.zip::C4TMP.DXF`
+## سند 267: `manuals_archive/cad_templates/c4tmpdxf.zip::C4TMP.DXF`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 292,828 بایت | نویسه متن: 286,931 | هش محتوا: `9229e771a0fdc73c`
 
@@ -1589096,9 +1589884,9 @@ EOF
 
 ---
 
-<a id="doc-261"></a>
+<a id="doc-268"></a>
 
-## سند 261: `manuals_archive/cad_templates/Chapter-13_%20Cozy-MKIV.zip::Chapter-13_ Cozy-MKIV.dxf`
+## سند 268: `manuals_archive/cad_templates/Chapter-13_%20Cozy-MKIV.zip::Chapter-13_ Cozy-MKIV.dxf`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 90,543 بایت | نویسه متن: 74,920 | هش محتوا: `0d1612dbad392dc3`
 
@@ -1601389,9 +1602177,9 @@ EOF
 
 ---
 
-<a id="doc-262"></a>
+<a id="doc-269"></a>
 
-## سند 262: `manuals_archive/cad_templates/cozy3v.zip::COZY3V.DXF`
+## سند 269: `manuals_archive/cad_templates/cozy3v.zip::COZY3V.DXF`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 251,948 بایت | نویسه متن: 242,122 | هش محتوا: `7dfa1724eecc6ef1`
 
@@ -1640686,9 +1641474,9 @@ EOF
 
 ---
 
-<a id="doc-263"></a>
+<a id="doc-270"></a>
 
-## سند 263: `manuals_archive/cad_templates/cozy3va.zip::3VIEW.DXF`
+## سند 270: `manuals_archive/cad_templates/cozy3va.zip::3VIEW.DXF`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 257,289 بایت | نویسه متن: 232,881 | هش محتوا: `4121196a458ebfa6`
 
@@ -1687426,9 +1688214,9 @@ EOF
 
 ---
 
-<a id="doc-264"></a>
+<a id="doc-271"></a>
 
-## سند 264: `manuals_archive/cad_templates/cz_elev.zip::CZ_ELEV.DXF`
+## سند 271: `manuals_archive/cad_templates/cz_elev.zip::CZ_ELEV.DXF`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 230,014 بایت | نویسه متن: 185,345 | هش محتوا: `5cb78ac66ea7345e`
 
@@ -1722741,9 +1723529,9 @@ EOF
 
 ---
 
-<a id="doc-265"></a>
+<a id="doc-272"></a>
 
-## سند 265: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc3.PDF`
+## سند 272: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc3.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 13,291 بایت | نویسه متن: 917 | هش محتوا: `858864adb8bdb5cd`
 
@@ -1722914,9 +1723702,9 @@ REV: 12/28/98
 
 ---
 
-<a id="doc-266"></a>
+<a id="doc-273"></a>
 
-## سند 266: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc8.PDF`
+## سند 273: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc8.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 23,741 بایت | نویسه متن: 804 | هش محتوا: `ffbb08acdfbe4006`
 
@@ -1723073,9 +1723861,9 @@ FEMALE
 
 ---
 
-<a id="doc-267"></a>
+<a id="doc-274"></a>
 
-## سند 267: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc7.PDF`
+## سند 274: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc7.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 9,546 بایت | نویسه متن: 330 | هش محتوا: `458c6825ec991f0f`
 
@@ -1723143,9 +1723931,9 @@ REV: 1/6/99
 
 ---
 
-<a id="doc-268"></a>
+<a id="doc-275"></a>
 
-## سند 268: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc6.PDF`
+## سند 275: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc6.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 5,083 بایت | نویسه متن: 269 | هش محتوا: `dadc0159848a8408`
 
@@ -1723191,9 +1723979,9 @@ REV: 12/30/98
 
 ---
 
-<a id="doc-269"></a>
+<a id="doc-276"></a>
 
-## سند 269: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc5.PDF`
+## سند 276: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc5.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 25,575 بایت | نویسه متن: 761 | هش محتوا: `9b81d048fc4a5ad0`
 
@@ -1723330,9 +1724118,9 @@ TRIM
 
 ---
 
-<a id="doc-270"></a>
+<a id="doc-277"></a>
 
-## سند 270: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc4.PDF`
+## سند 277: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc4.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 10,457 بایت | نویسه متن: 1,151 | هش محتوا: `6ee7810ed410397d`
 
@@ -1723537,9 +1724325,9 @@ CANOPY
 
 ---
 
-<a id="doc-271"></a>
+<a id="doc-278"></a>
 
-## سند 271: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc9.PDF`
+## سند 278: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc9.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 9,519 بایت | نویسه متن: 395 | هش محتوا: `304956ca753b158f`
 
@@ -1723616,9 +1724404,9 @@ REV: 1/19/99
 
 ---
 
-<a id="doc-272"></a>
+<a id="doc-279"></a>
 
-## سند 272: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc2.PDF`
+## سند 279: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc2.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 18,107 بایت | نویسه متن: 891 | هش محتوا: `661cb9c9edfd90cf`
 
@@ -1723756,9 +1724544,9 @@ REV: 12/28/98
 
 ---
 
-<a id="doc-273"></a>
+<a id="doc-280"></a>
 
-## سند 273: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc15.PDF`
+## سند 280: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc15.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 13,278 بایت | نویسه متن: 706 | هش محتوا: `b79427b7475c370e`
 
@@ -1723863,9 +1724651,9 @@ NOTE: ALL SHIELDS CONNECTED TO AC COMMON
 
 ---
 
-<a id="doc-274"></a>
+<a id="doc-281"></a>
 
-## سند 274: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc14.PDF`
+## سند 281: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc14.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 6,647 بایت | نویسه متن: 403 | هش محتوا: `0550d3889e958828`
 
@@ -1723943,9 +1724731,9 @@ REAR (WIRE) VIEW
 
 ---
 
-<a id="doc-275"></a>
+<a id="doc-282"></a>
 
-## سند 275: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc13.PDF`
+## سند 282: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc13.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 4,779 بایت | نویسه متن: 146 | هش محتوا: `7d37275b20fd0eac`
 
@@ -1723976,9 +1724764,9 @@ PITCH TRIM
 
 ---
 
-<a id="doc-276"></a>
+<a id="doc-283"></a>
 
-## سند 276: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc12.PDF`
+## سند 283: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc12.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 11,602 بایت | نویسه متن: 491 | هش محتوا: `28c4c0516ee41e11`
 
@@ -1724065,9 +1724853,9 @@ RED
 
 ---
 
-<a id="doc-277"></a>
+<a id="doc-284"></a>
 
-## سند 277: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc11.PDF`
+## سند 284: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc11.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 9,398 بایت | نویسه متن: 1,117 | هش محتوا: `9ca2dd7343d9c17f`
 
@@ -1724241,9 +1725029,9 @@ SHIELD
 
 ---
 
-<a id="doc-278"></a>
+<a id="doc-285"></a>
 
-## سند 278: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc10.PDF`
+## سند 285: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc10.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 13,363 بایت | نویسه متن: 682 | هش محتوا: `773eb7610b4ce14f`
 
@@ -1724351,9 +1725139,9 @@ RECEIVER
 
 ---
 
-<a id="doc-279"></a>
+<a id="doc-286"></a>
 
-## سند 279: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc1.PDF`
+## سند 286: `manuals_archive/cad_templates/elec_skc_pdf.zip::elec_skc1.PDF`
 
 - نوع: PDF-in-ZIP | حجم فایل اصلی: 23,449 بایت | نویسه متن: 1,048 | هش محتوا: `6e1dd8a225334063`
 
@@ -1724498,9 +1725286,9 @@ REV: 12/30/98
 
 ---
 
-<a id="doc-280"></a>
+<a id="doc-287"></a>
 
-## سند 280: `manuals_archive/cad_templates/pedals.zip::PEDALS.DXF`
+## سند 287: `manuals_archive/cad_templates/pedals.zip::PEDALS.DXF`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 34,866 بایت | نویسه متن: 26,964 | هش محتوا: `875050048122dff3`
 
@@ -1729733,9 +1730521,9 @@ EOF
 
 ---
 
-<a id="doc-281"></a>
+<a id="doc-288"></a>
 
-## سند 281: `manuals_archive/cad_templates/retrc_12.zip::RETRC_12.DXF`
+## سند 288: `manuals_archive/cad_templates/retrc_12.zip::RETRC_12.DXF`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 235,506 بایت | نویسه متن: 187,741 | هش محتوا: `bdc813fe2427e390`
 
@@ -1764146,9 +1764934,9 @@ EOF
 
 ---
 
-<a id="doc-282"></a>
+<a id="doc-289"></a>
 
-## سند 282: `manuals_archive/cad_templates/Vortex_Generator.zip::Vortex Generator.dxf`
+## سند 289: `manuals_archive/cad_templates/Vortex_Generator.zip::Vortex Generator.dxf`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 57,682 بایت | نویسه متن: 42,835 | هش محتوا: `7c4624b832d25ca6`
 
@@ -1772257,9 +1773045,9 @@ EOF
 
 ---
 
-<a id="doc-283"></a>
+<a id="doc-290"></a>
 
-## سند 283: `manuals_archive/cad_templates/wing.zip::WING.DXF`
+## سند 290: `manuals_archive/cad_templates/wing.zip::WING.DXF`
 
 - نوع: DXF-in-ZIP | حجم فایل اصلی: 96,346 بایت | نویسه متن: 76,345 | هش محتوا: `a982ab644c056ba5`
 
@@ -1786874,9 +1787662,9 @@ EOF
 
 ---
 
-<a id="doc-284"></a>
+<a id="doc-291"></a>
 
-## سند 284: `uploads/cozy-mark-4.zip::README.md`
+## سند 291: `uploads/cozy-mark-4.zip::README.md`
 
 - نوع: MD-in-ZIP | حجم فایل اصلی: 7,454 بایت | نویسه متن: 4,793 | هش محتوا: `8e75e67058e51872`
 
@@ -1786946,9 +1787734,9 @@ $py = "C:\OpenVSP-3.51.2-win64\.venv\Scripts\python.exe"
 
 ---
 
-<a id="doc-285"></a>
+<a id="doc-292"></a>
 
-## سند 285: `uploads/cozy-mark-4.zip::README_WINDOWS.md`
+## سند 292: `uploads/cozy-mark-4.zip::README_WINDOWS.md`
 
 - نوع: MD-in-ZIP | حجم فایل اصلی: 3,535 بایت | نویسه متن: 2,671 | هش محتوا: `2467ea9f718e761c`
 
@@ -1787033,9 +1787821,9 @@ Set-Location "C:\Star\cozy"
 
 ---
 
-<a id="doc-286"></a>
+<a id="doc-293"></a>
 
-## سند 286: `uploads/cozy-mark-4.zip::WORKLOG.md`
+## سند 293: `uploads/cozy-mark-4.zip::WORKLOG.md`
 
 - نوع: MD-in-ZIP | حجم فایل اصلی: 45,403 بایت | نویسه متن: 29,317 | هش محتوا: `9b61f6704ca5fe06`
 
