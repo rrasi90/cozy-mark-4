@@ -1362914,6 +1362914,8 @@ Last updated - July 18th, 2025 (Updated engine baffle DWG files by Michael Baker
 
 - نوع: PDF | حجم فایل اصلی: 15,675 بایت | نویسه متن: 35 | هش محتوا: `43bfdad63c88b75a`
 
+> یادداشت سلامت: نقشه وکتوری نمای سه‌بعدی (۱۰۹ مسیر برداری) — متن ندارد؛ نسخه DXF همین نقشه در سند cozy3v.zip موجود است.
+
 --- صفحه 1 ---
 28' 1.50"
 16' 11.00"
@@ -1362925,6 +1362927,8 @@ Last updated - July 18th, 2025 (Updated engine baffle DWG files by Michael Baker
 ## سند 94: `manuals_archive/cad_templates/Cozy_MKIV_Baffles_1.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 33,091 بایت | نویسه متن: 14 | هش محتوا: `b037cdf861ffad73`
+
+> یادداشت سلامت: نقشه وکتوری بافل موتور اقتباسی Berkut (۷۷۵ مسیر برداری) — متن ندارد؛ نسخه DWG در Cozy_MKIV_Baffles.zip موجود است.
 
 --- صفحه 1 ---
 
@@ -1363691,6 +1363695,8 @@ R0.3750" (0.3750")
 ## سند 100: `manuals_archive/cad_templates/Davenport_Pitch_Trim_Spring.pdf`
 
 - نوع: PDF | حجم فایل اصلی: 727,966 بایت | نویسه متن: 30 | هش محتوا: `2dc2609760a39f07`
+
+> یادداشت سلامت: اسکن تصویری نقشه فنر تریم پیچ Davenport (۲ صفحه تصویر، بدون لایه متن) — برای خواندن OCR لازم است (tesseract روی این ماشین نیست).
 
 --- صفحه 1 ---
 
