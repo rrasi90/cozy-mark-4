@@ -59,6 +59,8 @@ rows = [
  ("rotation_speed", "سرعت چرخش برخاست", 70, "kt", "گزارش سازندگان، وابسته به CG", "builder_reports", "secondary", "±3 kt"),
  ("fuel_economy_170", "مصرف اقتصادی در 170 mph", 5.8, "gal/h", "گزارش سازنده (دیتای COMPARISON)", "builder_reports", "secondary", "±0.4 gal/h — هدف P4: ±10%"),
  ("wheelpant_gain", "سود سرعت شلوارک چرخ", "8–12", "kt", "داده سازندگان", "builder_reports", "secondary", "باند"),
+ ("crosswind_takeoff_limit", "حد باد عرضی برخاست (پلاکارد)", 15, "kt", "دفترچه مالک Rev05 ص37 (N83MZ)", "owners_manual_limitations", "primary", "پلاکارد — در آرشیو manuals_archive/ مستند"},
+ ("crosswind_landing_limit", "حد باد عرضی فرود (پلاکارد)", 20, "kt", "دفترچه مالک Rev05 ص37", "owners_manual_limitations", "primary", "پلاکارد؛ نمایشی تا 28kt (ص27)"),
  ("empty_weight", "وزن خالی", pub["empty_weight_lb"], "lb", "اسپک سازنده", "manufacturer_specs", "manufacturer", "±10 lb (وابسته به هواپیما)"),
  ("gross_weight", "وزن ناخالص", pub["gross_weight_lb"], "lb", "اسپک سازنده", "manufacturer_specs", "manufacturer", "—"),
  ("fuel_full", "وزن سوخت کامل", spec["fuel_system"]["fuel_weight_lb_full"], "lb", "۵۲ گالن × 6 lb/gal", "manufacturer_specs", "manufacturer", "—"),
