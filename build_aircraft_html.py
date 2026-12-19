@@ -866,6 +866,22 @@ def build_aircraft_data():
             extra["perf_legacy"] = json.loads(p34_path.read_text(encoding="utf-8"))
         except Exception:
             pass
+    # کالیبراسیون فیت مشترک CAFE (2026-12-20): CD0/k/eta و فاصله‌های پس از رفع
+    fixed_path = HERE / "phase_completion" / "fixed_summary.json"
+    if fixed_path.is_file():
+        try:
+            fx = json.loads(fixed_path.read_text(encoding="utf-8"))
+            extra["calibration_fix"] = {
+                "fix_id": fx.get("fix_id", ""),
+                "parameters": fx.get("parameters", {}),
+                "gaps_after_fix_pct": fx.get("gaps_after_fix_pct", {}),
+                "climb_gross_SL": (fx.get("climb_fixed") or [{}])[0],
+                "range75": (fx.get("range_fixed") or {}).get("cruise75_191kt_8000ft", {}),
+                "glide_LD": (fx.get("glide") or {}).get("best_glide_cal", {}),
+                "stall_rows": (fx.get("stall") or {}).get("rows", []),
+            }
+        except Exception:
+            pass
     meta["extra"] = extra
     return {"meshes": meshes, "meta": meta}
 

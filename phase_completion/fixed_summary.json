@@ -1,0 +1,341 @@
+{
+ "date": "2026-12-20",
+ "fix_id": "JOINTFIT-CAFE-2026-12-20",
+ "method": "فیت مشترک least_squares روی 3 کلایم CAFE + کلایم گروس/تکی سازنده + 3 تعادل توان کروز CAFE + لنگر LDmax. پارامترها: CD0,k روی مرجع Foiley و eta_climb_scale فقط زیر 120kt (off-design ملخ واقعی که از نقاط کلایم CAFE استخراج شد).",
+ "key_finding": "خطای اصلی کلایم ملخ بود نه درگ: eta مؤثر واقعی در 90kt ≈ 0.53–0.56 در برابر BEMT خوش‌بین 0.69؛ CD0≈0.020 با کروز CAFE سازگار است. نسخهٔ قبلی (فقط-کلایم) CD0 را تا 0.032 باد کرد و کروز را خراب کرد — دور ریخته شد.",
+ "parameters": {
+  "CD0": 0.01839,
+  "k_induced": 0.0746,
+  "eta_climb_scale": 0.826,
+  "eta_cruise_cap": 0.88,
+  "LDmax_polar_fit": 13.5,
+  "CLopt": 0.497,
+  "S_ref_m2": 10.675,
+  "eta_at_90kt_SL": 0.61,
+  "eta_at_160kt_SL": 0.88,
+  "CD0_before": 0.0187
+ },
+ "climb_fixed": [
+  {
+   "weight": "gross",
+   "altitude_ft": 0,
+   "Vy_kt": 100,
+   "Vx_kt": 80,
+   "ROC_fpm": 1132,
+   "eta_at_Vy": 0.65
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 4000,
+   "Vy_kt": 104,
+   "Vx_kt": 86,
+   "ROC_fpm": 893,
+   "eta_at_Vy": 0.659
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 8000,
+   "Vy_kt": 108,
+   "Vx_kt": 96,
+   "ROC_fpm": 668,
+   "eta_at_Vy": 0.669
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 12000,
+   "Vy_kt": 112,
+   "Vx_kt": 100,
+   "ROC_fpm": 456,
+   "eta_at_Vy": 0.678
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 16000,
+   "Vy_kt": 116,
+   "Vx_kt": 106,
+   "ROC_fpm": 254,
+   "eta_at_Vy": 0.687
+  },
+  {
+   "weight": "gross",
+   "altitude_ft": 20000,
+   "Vy_kt": 122,
+   "Vx_kt": 120,
+   "ROC_fpm": 62,
+   "eta_at_Vy": 0.701
+  },
+  {
+   "weight": "gross_service_ceiling",
+   "altitude_ft": 19250,
+   "Vy_kt": "",
+   "Vx_kt": "",
+   "ROC_fpm": 100,
+   "eta_at_Vy": ""
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 0,
+   "Vy_kt": 100,
+   "Vx_kt": 58,
+   "ROC_fpm": 1753,
+   "eta_at_Vy": 0.65
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 4000,
+   "Vy_kt": 100,
+   "Vx_kt": 78,
+   "ROC_fpm": 1460,
+   "eta_at_Vy": 0.65
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 8000,
+   "Vy_kt": 100,
+   "Vx_kt": 80,
+   "ROC_fpm": 1186,
+   "eta_at_Vy": 0.65
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 12000,
+   "Vy_kt": 102,
+   "Vx_kt": 84,
+   "ROC_fpm": 930,
+   "eta_at_Vy": 0.655
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 16000,
+   "Vy_kt": 106,
+   "Vx_kt": 94,
+   "ROC_fpm": 690,
+   "eta_at_Vy": 0.664
+  },
+  {
+   "weight": "solo_mid",
+   "altitude_ft": 20000,
+   "Vy_kt": 110,
+   "Vx_kt": 100,
+   "ROC_fpm": 465,
+   "eta_at_Vy": 0.673
+  },
+  {
+   "weight": "solo_mid_service_ceiling",
+   "altitude_ft": 27000,
+   "Vy_kt": "",
+   "Vx_kt": "",
+   "ROC_fpm": 100,
+   "eta_at_Vy": ""
+  }
+ ],
+ "cafe_climb_check": [
+  {
+   "DA": 3000,
+   "W": 1680,
+   "model_fpm": 1269,
+   "meas_fpm": 1171
+  },
+  {
+   "DA": 11500,
+   "W": 1882,
+   "model_fpm": 516,
+   "meas_fpm": 526
+  },
+  {
+   "DA": 3000,
+   "W": 1897,
+   "model_fpm": 1020,
+   "meas_fpm": 860
+  }
+ ],
+ "range_fixed": {
+  "cruise75_191kt_8000ft": {
+   "V_kt": 191.2,
+   "alt_ft": 8000,
+   "W_lb": 1900,
+   "power_req_hp": 134.7,
+   "eta": 0.88,
+   "shaft_hp": 153.1,
+   "frac": 0.851,
+   "bsfc": 0.478,
+   "ff_gph": 12.19,
+   "range_no_reserve_nm": 816,
+   "range_with_reserve_nm": 711
+  },
+  "cafe_wot8000_198mph": {
+   "V_kt": 172.4,
+   "alt_ft": 8000,
+   "W_lb": 1867,
+   "power_req_hp": 103.6,
+   "eta": 0.858,
+   "shaft_hp": 120.7,
+   "frac": 0.671,
+   "bsfc": 0.511,
+   "ff_gph": 10.28,
+   "range_no_reserve_nm": 872,
+   "range_with_reserve_nm": 777
+  },
+  "economy_148kt_12000ft": {
+   "V_kt": 148,
+   "alt_ft": 12000,
+   "W_lb": 1875,
+   "power_req_hp": 69.5,
+   "eta": 0.747,
+   "shaft_hp": 93.0,
+   "frac": 0.516,
+   "bsfc": 0.426,
+   "ff_gph": 6.59,
+   "range_no_reserve_nm": 1167,
+   "range_with_reserve_nm": 1086
+  },
+  "economy_170mph_12000ft": {
+   "V_kt": 147.7,
+   "alt_ft": 12000,
+   "W_lb": 1875,
+   "power_req_hp": 69.3,
+   "eta": 0.747,
+   "shaft_hp": 92.8,
+   "frac": 0.515,
+   "bsfc": 0.426,
+   "ff_gph": 6.58,
+   "range_no_reserve_nm": 1167,
+   "range_with_reserve_nm": 1086
+  },
+  "manual_162kt_8500_LOP": {
+   "V_kt": 162,
+   "alt_ft": 8500,
+   "W_lb": 1900,
+   "power_req_hp": 89.2,
+   "eta": 0.822,
+   "shaft_hp": 108.5,
+   "frac": 0.603,
+   "bsfc": 0.435,
+   "ff_gph": 7.87,
+   "range_no_reserve_nm": 1071,
+   "range_with_reserve_nm": 981
+  },
+  "vmax_209.8mph": {
+   "V_kt": 182.3,
+   "alt_ft": 854,
+   "W_lb": 1668,
+   "power_req_hp": 138.9,
+   "eta": 0.88,
+   "shaft_hp": 157.9,
+   "frac": 0.877,
+   "bsfc": 0.473,
+   "ff_gph": 12.44,
+   "range_no_reserve_nm": 762,
+   "range_with_reserve_nm": 662
+  }
+ },
+ "bsfc_cafe_points": [
+  {
+   "label": "Vmax",
+   "frac": 0.877,
+   "bsfc_implied": 0.49,
+   "shp": 157.9,
+   "eta": 0.88,
+   "ff_meas_gph": 12.9
+  },
+  {
+   "label": "wot8000",
+   "frac": 0.671,
+   "bsfc_implied": 0.547,
+   "shp": 120.7,
+   "eta": 0.858,
+   "ff_meas_gph": 11.0
+  },
+  {
+   "label": "wot12000",
+   "frac": 0.604,
+   "bsfc_implied": 0.524,
+   "shp": 108.7,
+   "eta": 0.807,
+   "ff_meas_gph": 9.5
+  },
+  {
+   "label": "lop12000",
+   "frac": 0.579,
+   "bsfc_implied": 0.374,
+   "shp": 104.2,
+   "eta": 0.794,
+   "ff_meas_gph": 6.5
+  },
+  {
+   "label": "lean8000-CAFE",
+   "frac": 0.523,
+   "bsfc_implied": 0.529,
+   "shp": 94.2,
+   "eta": 0.777,
+   "ff_meas_gph": 8.3
+  }
+ ],
+ "glide": {
+  "LD_T9_max": 12.77,
+  "CD_scale": 0.896,
+  "best_glide_cal": {
+   "V_ms": 60.0,
+   "V_kt": 116.6,
+   "CL": 0.3868,
+   "CD_T9": 0.03029,
+   "CD_cal": 0.02714,
+   "LD_T9": 12.77,
+   "LD_cal": 14.25,
+   "elevator_deg_T9": 20.0
+  },
+  "CLopt_polarfit": 0.497,
+  "Vbest_1857lb_kt": 98.0,
+  "Vbest_CAFE_kt": 92.2,
+  "caveat": "مقیاس CD باقیماندهٔ تریم الویتور T9 (+12..+22°، تداخل بدنه) را جذب می‌کند؛ هندسه دست‌کاری نشده. Vbest از پولار فیت (CLopt) به دست آمده و هنوز Vy-گلایدِ مدل ~30% بالاتر از CAFE است اگر CLopt≈0.55 در 1857lb سرعت ~92kt بدهد — در خروجی چک شود."
+ },
+ "stall": {
+  "CLmax_1903": 0.96,
+  "CLmax_1672": 1.136,
+  "CLmax_adopted": 1.048,
+  "rows": [
+   {
+    "weight_lb": 2050,
+    "Vs_model_kt": 70.9,
+    "Vs_CAFE_kt": "",
+    "label": "gross model"
+   },
+   {
+    "weight_lb": 1903,
+    "Vs_model_kt": 68.3,
+    "Vs_CAFE_kt": 71.4,
+    "label": "CAFE 1903"
+   },
+   {
+    "weight_lb": 1672,
+    "Vs_model_kt": 64.0,
+    "Vs_CAFE_kt": 61.5,
+    "label": "CAFE 1672"
+   }
+  ]
+ },
+ "gaps_after_fix_pct": {
+  "climb_gross_pct": -5.7,
+  "climb_solo_pct": -12.3,
+  "Vy_pct_vs_CAFE91": 9.9,
+  "Vx_pct_vs_CAFE75.6": 5.8,
+  "ceiling_pct": -3.8,
+  "range75_pct": -6.1,
+  "range_econ_pct": 3.4,
+  "ff_econ_pct": 13.4,
+  "ff_manual_pct": -5.2,
+  "ff_vmax_pct": -3.6,
+  "glide_LD_pct": 0.0,
+  "glide_V_pct": 6.3,
+  "stall1903_pct": -4.3,
+  "stall1672_pct": 4.1
+ },
+ "references": [
+  "CAFE APR N494CZ measured (climbs/cruise/stall/glide)",
+  "Manufacturer specs",
+  "N83MZ POH Rev07"
+ ],
+ "open_gates_still": [
+  "C4 OpenVSP، D5 RANS، FEA و تست فیزیکی بدون ابزار/سخت‌افزار باز می‌مانند و جعل نشدند."
+ ]
+}

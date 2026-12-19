@@ -1,0 +1,15 @@
+weight,altitude_ft,Vy_kt,Vx_kt,ROC_fpm,eta_at_Vy
+gross,0,100,80,1132,0.65
+gross,4000,104,86,893,0.659
+gross,8000,108,96,668,0.669
+gross,12000,112,100,456,0.678
+gross,16000,116,106,254,0.687
+gross,20000,122,120,62,0.701
+gross_service_ceiling,19250,,,100,
+solo_mid,0,100,58,1753,0.65
+solo_mid,4000,100,78,1460,0.65
+solo_mid,8000,100,80,1186,0.65
+solo_mid,12000,102,84,930,0.655
+solo_mid,16000,106,94,690,0.664
+solo_mid,20000,110,100,465,0.673
+solo_mid_service_ceiling,27000,,,100,
