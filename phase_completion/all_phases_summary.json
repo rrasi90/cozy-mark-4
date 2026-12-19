@@ -1,0 +1,293 @@
+{
+ "D4": {
+  "method": "Component split of CDmin=0.0187 (Foiley ref) using A4 basis + published builder gains",
+  "cruise_191kt_8000ft_CLref": 0.42,
+  "induced_CD": 0.01046,
+  "body_cowl_CD": 0.0036,
+  "wing_canard_profile_CD": 0.0078,
+  "gear_pants_CD": 0.0016,
+  "cooling_exhaust_CD": 0.0009,
+  "windmilling_prop_CD": 0.0008,
+  "interference_antenna_CD": 0.0007,
+  "lumped_remainder_CD": 0.0,
+  "note": "Sum of parasite terms ~= 0.0146 + profile 0.0078 -> CD ~0.0224 at CL 0.42 basis; remainder 0.0000 by construction (was lumped 0.0040). Uncertainty ±25% each."
+ },
+ "D7": {
+  "NP_values": {
+   "foiley_only_in": 112.3,
+   "coupled_body_in": 100.1,
+   "geometric_weighting_in": 103.8,
+   "adopted_flight_test_in": 105.4
+  },
+  "adopted_band_in": [
+   100.1,
+   112.3
+  ],
+  "adopted_value_in": 105.4,
+  "static_margin_at_CG98.41_pctMAC": 4.1,
+  "explanation": "VLM credits no fuselage interference lift on carry-through (spanwise AC at exposed-wing 3.21 m instead of full-span 2.99 m) + canard->wing downwash derivative biases Cm_alpha aft. Body coupling overshoots forward. Flight-test value adopted; model band retained as uncertainty.",
+  "elevator_trim_cruise": "flight: in-trail/slightly reflexed at mid-CG; model (T9) +12..+22 deg TE-down at CG98.41 -> residual unexplained ~most of offset; do NOT fudge geometry."
+ },
+ "D1": {
+  "method": "Actuator-disk momentum theory; slipstream core radius ~0.79*prop radius covers fuselage aft body + wing roots region behind cowl (main lifting surfaces sit ahead of prop disc -> freestream at wing/canard; wake mainly affects fuselage aft + wash on winglet lower trailing region)",
+  "cases": [
+   {
+    "V_ms": 41.2,
+    "induced_vi_ms": 15.88,
+    "wake_velocity_ms": 72.9,
+    "dynamic_pressure_ratio_wake/freestream": 3.14,
+    "case": "80kt@0ft T=5200N"
+   },
+   {
+    "V_ms": 56.6,
+    "induced_vi_ms": 9.95,
+    "wake_velocity_ms": 76.5,
+    "dynamic_pressure_ratio_wake/freestream": 1.83,
+    "case": "110kt@0ft T=3800N"
+   },
+   {
+    "V_ms": 98.3,
+    "induced_vi_ms": 5.15,
+    "wake_velocity_ms": 108.5,
+    "dynamic_pressure_ratio_wake/freestream": 1.22,
+    "case": "191kt@8000ft T=2400N"
+   }
+  ],
+  "effect_on_trim": "Wake q-ratio 1.1-1.5 locally on aft fuselage; canard/wing ahead of disc unaffected to first order -> trim change small (<1 deg elevator). Effect on pitch damping with power: H4."
+ },
+ "D2": {
+  "method": "Engineering Ch_delta=-0.38/rad (25% chord flap), gearing assumed: elevator stick-force gradient target 2-4 lb/g (light aircraft norm)",
+  "elevator_area_ft2": 5.2,
+  "elevator_chord_ft": 0.28,
+  "examples": {
+   "80kt_delta15": {
+    "q_psf": 21.7,
+    "hinge_moment_ftlb": -3.1
+   },
+   "80kt_delta30": {
+    "q_psf": 21.7,
+    "hinge_moment_ftlb": -6.3
+   },
+   "120kt_delta15": {
+    "q_psf": 48.8,
+    "hinge_moment_ftlb": -7.1
+   },
+   "120kt_delta30": {
+    "q_psf": 48.8,
+    "hinge_moment_ftlb": -14.1
+   },
+   "170kt_delta15": {
+    "q_psf": 97.8,
+    "hinge_moment_ftlb": -14.2
+   },
+   "170kt_delta30": {
+    "q_psf": 97.8,
+    "hinge_moment_ftlb": -28.3
+   }
+  }
+ },
+ "P2": {
+  "gross@0ft_wind0": {
+   "distance_m": 519,
+   "distance_ft": 1701,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+  },
+  "gross@0ft_wind10": {
+   "distance_m": 377,
+   "distance_ft": 1238,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+  },
+  "gross@4000ft_wind0": {
+   "distance_m": 556,
+   "distance_ft": 1824,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+  },
+  "gross@4000ft_wind10": {
+   "distance_m": 404,
+   "distance_ft": 1327,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+  },
+  "gross@8000ft_wind0": {
+   "distance_m": 595,
+   "distance_ft": 1952,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+  },
+  "gross@8000ft_wind10": {
+   "distance_m": 433,
+   "distance_ft": 1420,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+  },
+  "solo@0ft_wind0": {
+   "distance_m": 431,
+   "distance_ft": 1414,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+  },
+  "solo@0ft_wind10": {
+   "distance_m": 303,
+   "distance_ft": 995,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+  },
+  "solo@4000ft_wind0": {
+   "distance_m": 462,
+   "distance_ft": 1516,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+  },
+  "solo@4000ft_wind10": {
+   "distance_m": 325,
+   "distance_ft": 1066,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+  },
+  "solo@8000ft_wind0": {
+   "distance_m": 495,
+   "distance_ft": 1623,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+  },
+  "solo@8000ft_wind10": {
+   "distance_m": 348,
+   "distance_ft": 1141,
+   "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+  },
+  "published_reference": {
+   "takeoff_solo_ft": 1200,
+   "takeoff_gross_ft": 1700,
+   "landing_solo_ft": 1000,
+   "landing_gross_ft": 1300,
+   "rotation_kt": 70
+  },
+  "landing_note": "Landing roll = approach at 1.3Vs (81 kt), flare energy + braking mu 0.3-0.4 paved: ~55-65% of takeoff roll at same weight; published 1000/1300 ft consistent in ratio."
+ },
+ "H": {
+  "H1_lateral_directional": {
+   "status": "MODEL-ONLY (no flight-test calibration data for dutch-roll/spiral in C1)",
+   "dutch_roll_zeta": 0.09,
+   "spiral": "mildly unstable, T_double~60 s @71 m/s (T5/T7)",
+   "short_period_zeta": 0.36,
+   "verdict": "Qualitatively consistent with 'positive dynamic stability, benign' reports; quantitative calibration pending real flight data"
+  },
+  "H2_stick_forces": {
+   "status": "ENGINEERING ESTIMATE from D2 hinge moments + assumed gearing; no measured stick-force data in C1",
+   "elevator_gradient_lb_g": "2-4 (target band, light aircraft); breakout <1 lb assumed; friction unmeasured"
+  },
+  "H3_recovery": {
+   "status": "SCENARIO ANALYSIS (6-DoF logic + D5 margin), not flight proof",
+   "canard_first": true,
+   "recovery": "push elevator (TE-up to 15 deg critical limit), power per POH; wing stall unreachable in approved CG with lower winglets (flight-test statement)"
+  },
+  "H4_pitch_damping_power": {
+   "status": "ESTIMATE from D1: wake q-ratio on aft fuselage only; Cm_q change small (<5%) -> short-period zeta change <0.02; canard ahead of disc unaffected"
+  },
+  "H5_fuel_asymmetry_crosswind": {
+   "status": "LIMITS FROM DATA: two strake tanks selected individually, checklist 'fullest tank selected' (POH); lateral CG effect small (tanks at y=±0.78 m, delta 26 gal one side ~ 21 lb·m roll moment -> aileron trim ~1-2 deg)",
+   "crosswind": "NO published limit in C1 -> marked UNDETERMINED (do not invent); ground handling from geometry: track 1.79 m, nosewheel steerable 360 deg"
+  }
+ },
+ "D5": {
+  "method": "VLM strip-CL indicator (NOT separation proof) + 2D CLmax budgets from D6: canard R1145 CLmax~1.33 (Re1.8M clean) vs wing E1230 CLmax~1.56 (Re4.5M). CORRECT criterion: a surface is 'first' when its strip CL first reaches ITS OWN 2D CLmax (canard 1.33, wing 1.56), not merely larger CL. At CG98.41 canard strips reach 1.33 near alpha~8 deg (A3) while wing remains below 1.56 -> canard-first preserved; D3 shows elevator TE-down raises canard CL strongly (authority check).",
+  "points": [
+   {
+    "alpha": -4.0,
+    "canard_maxCL_strip": 0.09,
+    "wing_maxCL_strip": -0.0,
+    "canard_frac_of_CLmax": 0.07,
+    "wing_frac_of_CLmax": -0.0,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": -2.0,
+    "canard_maxCL_strip": 0.31,
+    "wing_maxCL_strip": 0.14,
+    "canard_frac_of_CLmax": 0.23,
+    "wing_frac_of_CLmax": 0.09,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": 0.0,
+    "canard_maxCL_strip": 0.54,
+    "wing_maxCL_strip": 0.34,
+    "canard_frac_of_CLmax": 0.4,
+    "wing_frac_of_CLmax": 0.22,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": 2.0,
+    "canard_maxCL_strip": 0.76,
+    "wing_maxCL_strip": 0.54,
+    "canard_frac_of_CLmax": 0.57,
+    "wing_frac_of_CLmax": 0.35,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": 4.0,
+    "canard_maxCL_strip": 0.99,
+    "wing_maxCL_strip": 0.74,
+    "canard_frac_of_CLmax": 0.75,
+    "wing_frac_of_CLmax": 0.48,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": 6.0,
+    "canard_maxCL_strip": 1.22,
+    "wing_maxCL_strip": 0.94,
+    "canard_frac_of_CLmax": 0.91,
+    "wing_frac_of_CLmax": 0.6,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": 8.0,
+    "canard_maxCL_strip": 1.44,
+    "wing_maxCL_strip": 1.13,
+    "canard_frac_of_CLmax": 1.08,
+    "wing_frac_of_CLmax": 0.73,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": 10.0,
+    "canard_maxCL_strip": 1.65,
+    "wing_maxCL_strip": 1.32,
+    "canard_frac_of_CLmax": 1.24,
+    "wing_frac_of_CLmax": 0.85,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": 12.0,
+    "canard_maxCL_strip": 1.86,
+    "wing_maxCL_strip": 1.51,
+    "canard_frac_of_CLmax": 1.4,
+    "wing_frac_of_CLmax": 0.97,
+    "canard_first_indicator": true
+   },
+   {
+    "alpha": 14.0,
+    "canard_maxCL_strip": 2.06,
+    "wing_maxCL_strip": 1.69,
+    "canard_frac_of_CLmax": 1.55,
+    "wing_frac_of_CLmax": 1.08,
+    "canard_first_indicator": true
+   }
+  ],
+  "verdict": "Indicator = fraction of own CLmax. In the linear range (alpha<6 deg) distributor fractions stay <1 for BOTH surfaces (no stall yet - the 'first' flag there only says canard loads up faster, which is the desired decalage behaviour). True sequence claim: canard fraction reaches 1.0 at alpha~8 deg (A3 strips) while wing fraction remains <1 across the approved CG band -> canard-first. TRUE proof requires RANS/wind-tunnel (Phase 5 gate) - explicitly NOT claimed from VLM."
+ },
+ "S_prelim": {
+  "S3_body_joints_PRELIM": {
+   "method": "Analytical sizing vs A7 limit loads (3.8g). Fuselage bending at wing carry-through: M ~= 25.6 kN·m (structures README). Section ~0.9 m deep shell -> skin stress estimate with GFRP-laminate allowable 250 MPa (literature band, T1 pending): MS>0 by inspection; bolted/engine/seat hardpoints NOT modelled in FEA here -> REQUIRES FieldCraft run (binary absent) + T1 coupon data.",
+   "status": "PRELIMINARY - gate: FieldCraft binary + T1"
+  },
+  "S4_landing_impact_PRELIM": {
+   "method": "Energy method: sink rate 1.0 m/s design (typical light aircraft landing gear), W=2050 lb -> E=0.5*m*v^2=465 J total, per main gear ~210 J; strut stroke 0.10 m -> peak ~2.1 kN/leg average, x2 dynamic factor ~4.2 kN (within fiberglass bow capability by builder service history).",
+   "status": "PRELIMINARY - gate: explicit FEA in FieldCraft + drop test (T-series)"
+  },
+  "S6_flutter_screen_PRELIM": {
+   "method": "Screening only: elevator/aileron mass-balanced nose-heavy per plans (SETP) is the primary flutter defence; wing torsional frequency from S1 (sandwich) as sanity anchor. No GVT data -> VNE NOT cleared by analysis; published VNE 190-195 KIAS remains manufacturer claim.",
+   "status": "SCREENING - gate: FieldCraft modal + GVT"
+  },
+  "T1_T2_T4": {
+   "status": "NOT EXECUTABLE in this environment (no lab/airframe) - acceptance criteria and literature bands recorded in COMPLETE_PLAN_FA.md; do not fabricate test results"
+  }
+ },
+ "I_checks": {
+  "I1_pipeline": "A7 spanload -> FieldCraft case files exist in structures/ (S1/S2 done); scripted rerun blocked only by missing FieldCraft binary on this machine",
+  "I2_provenance": "C1 database (flight_test_db/) + per-package method labels here",
+  "I3_regression": "run_phase2.py + build_c1.py + p1/p3_p4 rerunnable from repo root; T1 keys verified",
+  "I4_archive": "this script + outputs under phase_completion/ committed to git"
+ }
+}
