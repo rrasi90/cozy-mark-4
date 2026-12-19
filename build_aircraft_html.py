@@ -658,7 +658,13 @@ def build_aircraft_data():
             tire_rings, cap_start=True, cap_end=True,
         ))
 
+    # چرخ دماغه با Pivot عمودی (قابل چرخش حول محور Z از مرکز استرت) — تایر واقعی 10x3.50-4
+    nose_mesh_start = len(meshes)
     add_wheel_and_pant("دماغه", lg["nose_x_ft"], 0.0, lg["nose_wheel_diameter_ft"], 1.30)
+    for mi in range(nose_mesh_start, len(meshes)):
+        meshes[mi]["pivot"] = to_three(lg["nose_x_ft"] + 0.20, 0.0, lg["nose_wheel_diameter_ft"] / 2.0 + 0.55)
+        meshes[mi]["axis"] = [0.0, 1.0, 0.0]  # محور عمودی استرت (Three Y)
+        meshes[mi]["control"] = {"type": "nosewheel", "sign": 1}
 
     # Streamlined nose strut (NACA 0012)
     nose_z0 = lg["nose_wheel_diameter_ft"] / 2.0

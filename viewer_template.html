@@ -234,6 +234,18 @@
           <div class="slider-lbl"><span>سکان وینگلت (Rudder)</span><span class="val" id="valRud">0°</span></div>
           <input type="range" id="slRud" min="-25" max="25" value="0" step="1">
         </div>
+        <div class="slider-row">
+          <div class="slider-lbl"><span>چرخ دماغه (Nosewheel Steering)</span><span class="val" id="valNose">0°</span></div>
+          <input type="range" id="slNose" min="-45" max="45" value="0" step="1">
+        </div>
+        <div class="slider-row">
+          <div class="slider-lbl"><span>زاویه نصب بال (Wing Incidence)</span><span class="val" id="valInc">0.5°</span></div>
+          <input type="range" id="slInc" min="-3" max="5" value="0.5" step="0.5">
+        </div>
+        <div class="slider-row">
+          <div class="slider-lbl"><span>زاویه حمله جریان (α جریان)</span><span class="val" id="valAoa">0°</span></div>
+          <input type="range" id="slAoa" min="-6" max="14" value="0" step="0.5">
+        </div>
       </div>
 
       <!-- CG & Weight/Balance Overlay -->
@@ -374,25 +386,20 @@ grid.material.transparent = true;
 grid.material.opacity = 0.5;
 tunnelGroup.add(grid);
 
-// دیواره‌های جانبی و سقف بخش تست (بستهٔ بزرگ مشکی با لبه‌های فلزی)
+// (دیوار/سقف حذف شد — فضای باز مشکی؛ فقط کف، حلقه‌ها، پایه و نورها می‌مانند)
 const tunnelMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0.85, metalness: 0.15, side: THREE.DoubleSide });
 const railMat = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.35, metalness: 0.85 });
 
-// سقف
-const ceil = new THREE.Mesh(new THREE.BoxGeometry(56, 0.25, 34), tunnelMat);
-ceil.position.set(8.4, 13.5, 0);
-tunnelGroup.add(ceil);
-// دیواره چپ و راست
-for (const sgn of [1, -1]) {
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(56, 13.5, 0.25), tunnelMat);
-  wall.position.set(8.4, 6.75, sgn * 17);
-  tunnelGroup.add(wall);
-  // ریل فلزی روی دیواره
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(56, 0.18, 0.18), railMat);
-  rail.position.set(8.4, 9.5, sgn * 16.8);
-  tunnelGroup.add(rail);
-  const rail2 = rail.clone(); rail2.position.y = 3.2;
-  tunnelGroup.add(rail2);
+// قاب‌های فلزی بالای بخش تست به جای دیوار (ستون + تیر عرضی)
+for (const fx of [-6, 6, 18, 30]) {
+  for (const sgn of [1, -1]) {
+    const col = new THREE.Mesh(new THREE.BoxGeometry(0.35, 13.5, 0.35), railMat);
+    col.position.set(fx, 6.75, sgn * 16.5);
+    tunnelGroup.add(col);
+  }
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, 33), railMat);
+  beam.position.set(fx, 13.4, 0);
+  tunnelGroup.add(beam);
 }
 // قاب ورودی (debell) در ابتدای تونل — حلقهٔ بزرگ فلزی
 const inletRing = new THREE.Mesh(
@@ -407,11 +414,11 @@ const outletRing = inletRing.clone();
 outletRing.position.x = 34;
 tunnelGroup.add(outletRing);
 
-// پرتوهای نور سقفی تونل (نوارهای روشن واقعی)
+// پرتوهای نور سقفی تونل (نوارهای روشن روی تیرهای عرضی)
 const stripMat = new THREE.MeshBasicMaterial({ color: 0xdfe8f2 });
-for (let i = 0; i < 5; i++) {
-  const strip = new THREE.Mesh(new THREE.BoxGeometry(30, 0.06, 0.5), stripMat);
-  strip.position.set(2 + i * 6.5, 13.35, 0);
+for (const fx of [-6, 6, 18, 30]) {
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 30), stripMat);
+  strip.position.set(fx, 13.2, 0);
   tunnelGroup.add(strip);
 }
 
@@ -441,11 +448,15 @@ scene.add(flowGroup);
 // خطوط جریان ساده: از جلو (x منفی) روی بال/کانارد/بدنه عبور می‌کنند
 const flowLines = [];
 const flowMat = new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.5 });
+const streamlineSeeds = [
+  [-10, 6.6, 0.5], [-6, 6.4, 0.7], [-3, 6.2, 0.9], [3, 6.2, 0.9], [6, 6.4, 0.7], [10, 6.6, 0.5],
+  [-8, 4.4, 0.6], [-4, 4.2, 0.8], [0, 4.6, 0.6], [4, 4.2, 0.8], [8, 4.4, 0.6],
+  [-5, 2.6, 0.3], [5, 2.6, 0.3],
+];
 function addStreamline(y0, z0, lift) {
   const pts = [];
   for (let x = -14; x <= 26; x += 1.0) {
     let zz = z0;
-    // انحراف رو به بالا روی بال (گردش) و واماندگی ملایم پشت بدنه
     const wingX = 12.0, canX = 2.2;
     zz += lift * Math.exp(-Math.pow((x - wingX) / 3.2, 2));
     zz += lift * 0.55 * Math.exp(-Math.pow((x - canX) / 1.6, 2));
@@ -456,6 +467,28 @@ function addStreamline(y0, z0, lift) {
   const line = new THREE.Line(geo, flowMat);
   flowGroup.add(line);
   flowLines.push(line);
+  return line;
+}
+function rebuildStreamlines() {
+  // بازسازی با α فعلی: خطوط با زاویهٔ جریان می‌چرخند و اثر لیفت شدیدتر می‌شود
+  for (const l of flowLines) { flowGroup.remove(l); l.geometry.dispose(); }
+  flowLines.length = 0;
+  const a = THREE.MathUtils.degToRad(flowAlpha + (wingIncidence - 0.5));
+  const liftBoost = 1.0 + Math.max(0, flowAlpha) * 0.08;
+  for (const [y0, z0, lift] of streamlineSeeds) {
+    const pts = [];
+    for (let x = -14; x <= 26; x += 1.0) {
+      let zz = z0 + Math.tan(a) * (x - 9.2) * -1; // شیب جریان ورودی
+      zz += lift * liftBoost * Math.exp(-Math.pow((x - 12.0) / 3.2, 2));
+      zz += lift * 0.55 * liftBoost * Math.exp(-Math.pow((x - 2.2) / 1.6, 2));
+      if (x > 17) zz -= (x - 17) * (0.03 + Math.max(0, flowAlpha) * 0.006); // downwash قوی‌تر با α
+      pts.push(new THREE.Vector3(x, zz, y0));
+    }
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const line = new THREE.Line(geo, flowMat);
+    flowGroup.add(line);
+    flowLines.push(line);
+  }
 }
 for (const [y0, z0, lift] of [
   [-10, 6.6, 0.5], [-6, 6.4, 0.7], [-3, 6.2, 0.9], [3, 6.2, 0.9], [6, 6.4, 0.7], [10, 6.6, 0.5],
@@ -485,16 +518,24 @@ const smoke = new THREE.Points(smokeGeo, smokeMat);
 flowGroup.add(smoke);
 
 function updateSmoke(dt) {
+  const aRad = THREE.MathUtils.degToRad(flowAlpha + (wingIncidence - 0.5));
+  const liftBoost = 1.0 + Math.max(0, flowAlpha) * 0.09;
   for (let i = 0; i < N_SMOKE; i++) {
     const p = smokeSeed[i];
     p.x += dt * 9.0 * p.s;
     if (p.x > 26) { p.x = -14; p.y = (Math.random() - 0.5) * 26; p.z = 0.6 + Math.random() * 11; }
     let zz = p.z;
-    // اطراف بدنه/بال: ذرات نزدیک مسیر هواپیما به بالا/بیرون رانده می‌شوند
+    // شیب جریان ورودی با α: ذرات در مسیر پرواز بالا/پایین می‌شوند
+    zz += Math.tan(aRad) * (p.x - 9.2) * -0.55;
     const nearBody = Math.abs(p.y) < 13 && p.x > 0 && p.x < 17 && zz > 1.2 && zz < 8.5;
     if (nearBody) {
       const d = Math.hypot(p.y * 0.4, zz - 4.2);
-      zz += Math.max(0, (2.6 - d)) * 0.55 * Math.exp(-Math.pow((p.x - 11) / 4, 2));
+      zz += Math.max(0, (2.6 - d)) * 0.55 * liftBoost * Math.exp(-Math.pow((p.x - 11) / 4, 2));
+    }
+    // چرخ دماغهٔ منحرف: آشفتگی موضعی پشت چرخ (درگ جانبی)
+    const noseDeg = controlPartsNose.length ? Number(document.getElementById('slNose').value) : 0;
+    if (Math.abs(noseDeg) > 5 && Math.abs(p.y) < 1.2 && p.x > 2.4 && p.x < 5.5 && zz < 2.2) {
+      zz += Math.sin(THREE.MathUtils.degToRad(noseDeg)) * 0.35 * Math.exp(-Math.pow((p.x - 3.6) / 1.2, 2));
     }
     smokePos[i * 3] = p.x; smokePos[i * 3 + 1] = zz; smokePos[i * 3 + 2] = p.y;
   }
@@ -938,6 +979,46 @@ slRud.addEventListener('input', () => {
   document.getElementById('valRud').textContent = `${slRud.value}°`;
   setControlAngle('rudder', Number(slRud.value));
 });
+
+// چرخ دماغه: چرخش حول محور عمودی استرت (steering واقعی ±45°)
+const controlPartsNose = controlParts.nosewheel || [];
+const slNose = document.getElementById('slNose');
+function setNoseAngle(deg) {
+  const rad = THREE.MathUtils.degToRad(deg);
+  for (const item of controlPartsNose) {
+    item.pivot.quaternion.setFromAxisAngle(item.axis, rad * item.sign);
+  }
+}
+slNose.addEventListener('input', () => {
+  document.getElementById('valNose').textContent = `${slNose.value}°`;
+  setNoseAngle(Number(slNose.value));
+});
+
+// زاویه نصب بال و زاویه حمله: بدنه حول مرکز بال می‌چرخد و جریان واقعی می‌شود
+const slInc = document.getElementById('slInc');
+const slAoa = document.getElementById('slAoa');
+let wingIncidence = 0.5, flowAlpha = 0;
+const wingPivotPoint = new THREE.Vector3(9.2, 3.77, 0);
+function applyAoaIncidence() {
+  const total = THREE.MathUtils.degToRad(flowAlpha + (wingIncidence - 0.5));
+  aircraft.rotation.set(0, 0, 0);
+  aircraft.position.copy(wingPivotPoint);
+  aircraft.rotation.z = total;
+  const rotated = wingPivotPoint.clone().applyEuler(new THREE.Euler(0, 0, total));
+  aircraft.position.sub(rotated);
+  rebuildStreamlines();
+}
+slInc.addEventListener('input', () => {
+  wingIncidence = Number(slInc.value);
+  document.getElementById('valInc').textContent = `${wingIncidence.toFixed(1)}°`;
+  applyAoaIncidence();
+});
+slAoa.addEventListener('input', () => {
+  flowAlpha = Number(slAoa.value);
+  document.getElementById('valAoa').textContent = `${flowAlpha.toFixed(1)}°`;
+  applyAoaIncidence();
+});
+
 document.getElementById('btnResetCtrl').addEventListener('click', () => {
   slElev.value = 0; slAil.value = 0; slRud.value = 0;
   document.getElementById('valElev').textContent = '0°';
@@ -946,6 +1027,15 @@ document.getElementById('btnResetCtrl').addEventListener('click', () => {
   setControlAngle('elevator', 0);
   setControlAngle('aileron', 0);
   setControlAngle('rudder', 0);
+  if (typeof slNose !== 'undefined') {
+    slNose.value = 0; document.getElementById('valNose').textContent = '0°'; setNoseAngle(0);
+  }
+  if (typeof slInc !== 'undefined') {
+    slInc.value = 0.5; slAoa.value = 0;
+    document.getElementById('valInc').textContent = '0.5°';
+    document.getElementById('valAoa').textContent = '0°';
+    wingIncidence = 0.5; flowAlpha = 0; applyAoaIncidence();
+  }
 });
 
 // ---------------------------------------------------------------------------
