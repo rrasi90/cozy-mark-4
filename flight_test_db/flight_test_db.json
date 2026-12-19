@@ -472,6 +472,32 @@
    "ref_area_note": "Foiley ref S=10.675 m² / MAC 1.558 m (incl. carry-through) — برای ضرایب آیرودینامیک صریح ذکر شود"
   },
   {
+   "key": "crosswind_takeoff_limit",
+   "quantity": "حد باد عرضی برخاست (پلاکارد)",
+   "value": 15,
+   "unit": "kt",
+   "conditions": "دفترچه مالک Rev05 ص37 (N83MZ)",
+   "source_id": "owners_manual_limitations",
+   "source_title": "COZY Mark IV Owner's Manual, Flight Limitations/Placards p.36 (ManualsLib)",
+   "source_url": "https://www.manualslib.com/manual/4328745/Cozy-Mark-Iv.html?page=36",
+   "source_tier": "primary",
+   "calibration_tolerance": "پلاکارد — در آرشیو manuals_archive/ مستند",
+   "ref_area_note": "Foiley ref S=10.675 m² / MAC 1.558 m (incl. carry-through) — برای ضرایب آیرودینامیک صریح ذکر شود"
+  },
+  {
+   "key": "crosswind_landing_limit",
+   "quantity": "حد باد عرضی فرود (پلاکارد)",
+   "value": 20,
+   "unit": "kt",
+   "conditions": "دفترچه مالک Rev05 ص37",
+   "source_id": "owners_manual_limitations",
+   "source_title": "COZY Mark IV Owner's Manual, Flight Limitations/Placards p.36 (ManualsLib)",
+   "source_url": "https://www.manualslib.com/manual/4328745/Cozy-Mark-Iv.html?page=36",
+   "source_tier": "primary",
+   "calibration_tolerance": "پلاکارد؛ نمایشی تا 28kt (ص27)",
+   "ref_area_note": "Foiley ref S=10.675 m² / MAC 1.558 m (incl. carry-through) — برای ضرایب آیرودینامیک صریح ذکر شود"
+  },
+  {
    "key": "empty_weight",
    "quantity": "وزن خالی",
    "value": 1050.0,
