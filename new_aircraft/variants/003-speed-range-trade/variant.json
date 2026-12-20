@@ -1,0 +1,52 @@
+{
+  "schema": "new-aircraft-variant/1",
+  "id": "003-speed-range-trade",
+  "title_fa": "مطالعهٔ تعادل سرعت 600 km/h و برد 2000 km",
+  "parent": "001-cozy-copy",
+  "status": "measured",
+  "created": "2026-12-21",
+  "hypothesis_fa": "با موتورها/ملخ‌های امروزی و 52 گالن سوخت، رسیدن هم‌زمان به 600 km/h و 2000 km با رزرو ممکن نیست؛ جداسازی نقطهٔ کروز سریع از کروز اقتصادی/برد ضروری است.",
+  "changes": [
+    {
+      "id": 1,
+      "change_fa": "هیچ تغییر فیزیکی روی هواپیما اعمال نشد؛ مطالعهٔ تعادل مأموریت با مدل توان/درگ/BSFC (trade_study.py) روی مبنای 001",
+      "reason_fa": "کمّی‌سازی فاصلهٔ اهداف 600 km/h و 2000/3000 km قبل از هر بازطراحی؛ کارت‌های AERO-01/PROP-01/PROP-02",
+      "files": ["new_aircraft/tools/trade_study.py", "new_aircraft/variants/003-speed-range-trade/trade_study.json"]
+    }
+  ],
+  "research_cards": ["PROP-01", "PROP-02", "AERO-01"],
+  "metrics": {
+    "compare_to": "001-cozy-copy",
+    "expected": {
+      "note_fa": "فرض‌ها: S=10.675 m2، k=0.0767، W=2050 lb، eta_prop=0.85، باک 52 gal، رزرو 30 min + 10%؛ همه اعداد مدل‌اند.",
+      "shaft_hp_600kmh_18k": {"CD0_0.0187": 525, "CD0_0.013": 370, "CD0_0.011": 316, "unit": "hp", "label": "model"},
+      "cd0_required_600kmh_18k": {"300hp": 0.01043, "350hp": 0.01226, "180hp": 0.00602, "label": "model"},
+      "bsfc_required_2000km_600kmh_CD0_011_18k": {"jet-a": 0.265, "avgas": 0.237, "unit": "lb/hp/h", "label": "model"},
+      "bsfc_required_3000km_600kmh_CD0_011_18k": {"jet-a": 0.184, "avgas": 0.165, "unit": "lb/hp/h", "label": "model"},
+      "bsfc_required_2000km_600kmh_CD0_013_18k": {"jet-a": 0.226, "unit": "lb/hp/h", "label": "model"},
+      "bsfc_required_3000km_600kmh_CD0_013_18k": {"jet-a": 0.157, "unit": "lb/hp/h", "label": "model"}
+    },
+    "measured": {
+      "baseline_check_191kt_8000ft_1900lb": {"CL": 0.17, "CD": 0.0209, "shaft_hp": 161.4, "ff_gph_bsfc046": 12.37, "anchor_gph": 12.19, "label": "model"},
+      "best_range_scenarios": [
+        {"name": "baseline avgas BSFC 0.46", "cd0": 0.0187, "best_range_km": 1939, "best_speed_kmh": 210, "best_alt_ft": 8000, "shaft_hp": 63.7, "range_at_600kmh_18k_km": 432, "label": "model"},
+        {"name": "baseline avgas BSFC 0.38", "cd0": 0.0187, "best_range_km": 2367, "best_speed_kmh": 210, "best_alt_ft": 8000, "shaft_hp": 63.7, "range_at_600kmh_18k_km": 580, "label": "model"},
+        {"name": "CD0 0.013 + Jet-A + BSFC 0.38", "cd0": 0.013, "best_range_km": 3198, "best_speed_kmh": 230, "best_alt_ft": 8000, "shaft_hp": 58.1, "range_at_600kmh_18k_km": 1081, "label": "model"},
+        {"name": "CD0 0.013 + Jet-A + BSFC 0.34", "cd0": 0.013, "best_range_km": 3586, "best_speed_kmh": 230, "best_alt_ft": 8000, "shaft_hp": 58.1, "range_at_600kmh_18k_km": 1240, "label": "model"},
+        {"name": "CD0 0.011 + Jet-A + BSFC 0.34", "cd0": 0.011, "best_range_km": 3904, "best_speed_kmh": 240, "best_alt_ft": 8000, "shaft_hp": 55.8, "range_at_600kmh_18k_km": 1501, "label": "model"},
+        {"name": "CD0 0.011 + Jet-A + BSFC 0.26", "cd0": 0.011, "best_range_km": 5139, "best_speed_kmh": 250, "best_alt_ft": 8000, "shaft_hp": 58.1, "range_at_600kmh_18k_km": 2047, "label": "model"}
+      ],
+      "note_fa": "لنگر 75% کروز مبنا (1317 km با رزرو، W=1900 lb طبق requirements) با best-range اقتصادی مدل (1939 km @ 210 km/h، ~64 hp) یکی نیست؛ best-range در توان کمتر از 75% است. اعداد Jet-A با 348 lb سوخت (در برابر 312 lb avgas) و بدون جریمهٔ وزن +36 lb هستند."
+    },
+    "verdict": "negative for simultaneous 600 km/h + 2000 km on 52 gal with current engines; positive for 2000–3600 km at economical cruise with lower drag + diesel"
+  },
+  "artifacts": [
+    "new_aircraft/tools/trade_study.py",
+    "new_aircraft/variants/003-speed-range-trade/trade_study.json",
+    "new_aircraft/research/AERO/AERO-01-drag-budget.json",
+    "new_aircraft/research/PROP/PROP-01-engine.json",
+    "new_aircraft/research/PROP/PROP-02-propeller.json"
+  ],
+  "decision": "measured (negative/trade) — درخواست ADR-0005: جداسازی رسمی دو نقطهٔ طراحی (اسپرینت حداکثر سرعت در برابر کروز اقتصادی/برد) و بازتعریف هدف 600 km/h به‌عنوان سقف اختیاری نه کروز هم‌زمان با 2000 km",
+  "notes_fa": "هیچ تست پروازی یا CFD اجرا نشد؛ همه اعداد مدل با فرض eta_prop=0.85 و k ثابت‌اند. BSFC موتورهای دیزل از منابع ثانویه 0.32–0.38 است. برای 600 km/h حداقل 300–350 hp در 18k ft و CD0≈0.010–0.012 لازم است؛ برد همان نقطه با 52 gal حدود 1080–1240 km می‌شود. نتیجهٔ منفی ثبت شد."
+}

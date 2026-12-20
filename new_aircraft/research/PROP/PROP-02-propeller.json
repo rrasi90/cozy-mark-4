@@ -1,0 +1,35 @@
+{
+ "schema": "cozy-rr-research/1",
+ "id": "PROP-02",
+ "category": "PROP",
+ "title_fa": "بازده و طراحی ملخ پوشر",
+ "status": "in_progress",
+ "updated": "2026-12-21",
+ "sources": [
+  {"title": "Foiley README", "url": "foiley/README.md", "accessed": "2026-12-21", "ref": "Propeller: 3-blade Catto-type 68 in pusher، 74 in pitch twist", "type": "site"},
+  {"title": "Foiley COMPARISON_vs_flight_data", "url": "foiley/COMPARISON_vs_flight_data.md", "accessed": "2026-12-21", "ref": "جدول صعود: مدل 1854 fpm گروس @85 kt با eta=0.80 در برابر 1200 fpm منتشرشده (+55%)", "type": "site"},
+  {"title": "CAFE joint-fit summary", "url": "phase_completion/fixed_summary.json", "accessed": "2026-12-21", "ref": "eta_cruise cap 0.88؛ eta صعود مؤثر 0.53–0.61 در برابر BEMT 0.69", "type": "datasheet"},
+  {"title": "آرشیو COZY", "url": "COZY_ALL_TEXT_FOR_AI.md", "accessed": "2026-12-21", "ref": "گزارش سازنده 170 mph / 5.8 gph ±0.4؛ چرخش ~70 kt", "type": "poh"},
+  {"title": "Foiley prop CLI help/trial", "url": "new_aircraft/research/SEARCH_AUDIT.jsonl#S-0015", "accessed": "2026-12-21", "ref": "foiley prop --blades --radius --velocity --rpm --thrust --json؛ اجرای پیش‌فرض با R=0.127 m/rpm=9000 نتیجهٔ نامعتبر داد", "type": "site"}
+ ],
+ "findings": [
+  {"claim_fa": "ملخ مبنای مدل: پوشر ثابت ۳ پره، قطر 68 in (1.733 m)، Catto-type، twist 74 in؛ چرخش ~70 kt (گزارش سازنده)", "value": {"diameter_in": 68, "diameter_m": 1.733, "blades": 3, "rotation_kt": 70}, "unit": "mixed", "conditions": "COZY Mark IV مبنا", "label": "published", "source": 1, "confidence": "high"},
+  {"claim_fa": "مدل صعود گروس SL: 1854 fpm @85 kt با eta=0.80 فرضی در برابر 1200 fpm منتشرشده (+55% خوش‌بینی)؛ بخش عمدهٔ خطا از بازده پایین ملخ ثابت در سرعت صعود است", "value": {"model_fpm": 1854, "published_fpm": 1200, "bias_percent": 55}, "unit": "fpm", "conditions": "گراس، SL؛ مدل eta=0.80", "label": "model", "source": 2, "confidence": "med"},
+  {"claim_fa": "فیت CAFE: eta کروز تا سقف 0.88 (~0.85–0.88 در نقطهٔ کروز)، eta مؤثر صعود 0.53–0.61 در برابر BEMT 0.69؛ eta در 90 kt ≈0.61", "value": {"eta_cruise_cap": 0.88, "eta_climb_real": [0.53, 0.61], "eta_bemt": 0.69, "eta_90kt": 0.61}, "unit": "-", "conditions": "کالیبراسیون مشترک CAFE/دفترچه؛ مدل", "label": "model", "source": 3, "confidence": "med"},
+  {"claim_fa": "محدودیت سرعت نوک: 68 in در 2700 rpm → ωR≈245 m/s؛ در 18,000 ft (a≈295 m/s) و 600 km/h (166.7 m/s) سرعت نوک مارپیچ ≈296 m/s → Mach نوک ≈1.00؛ در 191 kt (98.3 m/s) Mach نوک ≈0.89", "value": {"omegaR_m_s": 245, "tip_mach_600kmh_18k": 1.00, "tip_mach_191kt_8k": 0.89}, "unit": "Mach", "conditions": "مدل هندسی ساده؛ ISA؛ بدون افت/چرخش؛ R=0.867 m, rpm=2700", "label": "model", "source": 1, "confidence": "med"},
+  {"claim_fa": "ابزار Foiley prop (QMIL/QPROP) فقط با پارامترهای پیش‌فرض (R=0.127 m, 9000 rpm, 3 پره, T=0 N) اجرا شد و نتیجهٔ آن برای ملخ هواپیما نامعتبر است؛ هنوز اجرای معتبر BEMT/QPROP با R=0.867/2700 rpm/توان واقعی انجام نشده", "value": {"radius_m": 0.127, "rpm": 9000, "valid": false}, "unit": "mixed", "conditions": "foiley 2.0.0 prop --json --blades 3 --radius 0.867 --velocity 98.35 --rpm 2700 --thrust 0", "label": "model", "source": 5, "confidence": "low"},
+  {"claim_fa": "دوگانگی نقطهٔ کاری: یک ملخ ثابت نمی‌تواند هم‌زمان در صعود 70–85 kt و کروز 170–190 kt بازده نزدیک بهینه بدهد؛ بهبود بالقوه با ملخ گام‌متغیر/کنستانت‌اسپید یا انتخاب بهینهٔ قطر/گام/تعداد پره", "value": null, "unit": "-", "conditions": "تحلیل کیفی بر پایهٔ شواهد CAFE/گزارش مدل", "label": "assumption", "source": 3, "confidence": "med"}
+ ],
+ "options": [
+  {"name_fa": "بهینه‌سازی ملخ ثابت (قطر/گام/پره) با BEMT معتبر", "pros_fa": "سادگی، وزن و هزینهٔ کم؛ بهبود کروز/صعود در بازهٔ محدود", "cons_fa": "نمی‌تواند همزمان صعود و کروز 600 km/h را بهینه کند؛ محدودیت Mach نوک در سرعت بالا", "delta_estimate": "نیازمند اجرای معتبر BEMT؛ احتمالاً چند درصد eta"},
+  {"name_fa": "ملخ گام‌متغیر/کنستانت‌اسپید (الکتریکی) یا PSRU", "pros_fa": "بهبود eta صعود (جبران بخشی از 0.53–0.61) و کروز؛ کنترل rpm برای Mach نوک در 600 km/h", "cons_fa": "وزن/هزینه/پیچیدگی/نگهداری؛ PSRU برای موتورهای RPM بالا", "delta_estimate": "ΔROC بالقوه +20..+40% (فرض)؛ Δeta کروز چند درصد"},
+  {"name_fa": "قطر بزرگ‌تر یا پره بیشتر برای 600 km/h", "pros_fa": "قطر بزرگ‌تر راندمان القایی بهتر در سرعت پایین", "cons_fa": "در 600 km/h Mach نوک بحرانی؛ نیاز به rpm پایین‌تر/چند پره؛ وزن/تداخل پوشر", "delta_estimate": "بررسی نشده"}
+ ],
+ "decision_fa": "خطای اصلی مدل صعود، بازده ملخ است (مدل 1854 در برابر 1200 fpm)؛ ملخ ثابت فعلی برای کروز ~191 kt کالیبره است و در 600 km/h با 68 in/2700 rpm به Mach نوک ~1 می‌رسد که نامطلوب/پرصدا و پرهزینه است. تا اجرای معتبر BEMT/QPROP هیچ عدد طراحی جدیدی پذیرفته نمی‌شود. گزینهٔ جدی برای 600 km/h: ملخ با rpm پایین‌تر/PSRU یا قطر کوچک‌تر/پره بیشتر + کنترل گام. کارت in_progress.",
+ "next_steps_fa": [
+  "ساخت جاب‌اسکریپت معتبر Foiley prop/QPROP برای R=0.867 m، 3 پره، 2700 rpm، توان/سرعت واقعی و مقایسه با لنگر صعود/کروز",
+  "سویپ قطر/rpm/گام و ارزیابی Mach نوک در 600 km/h",
+  "ارزیابی وزن/هزینه/سادگی ملخ گام‌متغیر الکتریکی در برابر ثابت"
+ ],
+ "size_note": "≤20 KB؛ خروجی خام ابزار در مخزن نیست"
+}

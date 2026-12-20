@@ -1,0 +1,1429 @@
+{
+ "schema": "cozy-rr-trade-study/1",
+ "label": "model",
+ "assumptions": {
+  "S_m2": 10.675,
+  "AR": 6.88,
+  "k": 0.0767,
+  "cd0_baseline": 0.0187,
+  "W_lb": 2050.0,
+  "eta_prop": 0.85,
+  "fuel_gal": 52.0,
+  "fuel_lb_avgas": 312.0,
+  "fuel_lb_jeta_a": 348.9,
+  "reserve_rule": "30 min hold + 10% trip (P4 rule)",
+  "note_fa": "مدل تعادل توان/برد؛ نه تست پروازی. eta=0.85 فرض کروز است (CAFE ~0.85-0.88)."
+ },
+ "baseline_check": {
+  "V_kt": 191.2,
+  "alt_ft": 8000,
+  "W_lb": 1900,
+  "CL": 0.17,
+  "CD": 0.0209,
+  "shaft_hp_model": 161.4,
+  "fuel_flow_gph_at_bsfc_0.46": 12.37,
+  "baseline_anchor_ff_gph": 12.19,
+  "label": "model"
+ },
+ "speed_goal_map": [
+  {
+   "cd0": 0.0187,
+   "label": "model",
+   "speeds": [
+    {
+     "V_kmh": 354.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.1835,
+       "CD": 0.02128,
+       "shaft_hp": 164.1
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.2081,
+       "CD": 0.02202,
+       "shaft_hp": 149.7
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.2292,
+       "CD": 0.02273,
+       "shaft_hp": 140.3
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.2531,
+       "CD": 0.02361,
+       "shaft_hp": 132.0
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.2707,
+       "CD": 0.02432,
+       "shaft_hp": 127.1
+      }
+     ]
+    },
+    {
+     "V_kmh": 450.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.1136,
+       "CD": 0.01969,
+       "shaft_hp": 311.8
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.1288,
+       "CD": 0.01997,
+       "shaft_hp": 278.9
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.1419,
+       "CD": 0.02024,
+       "shaft_hp": 256.6
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.1566,
+       "CD": 0.02058,
+       "shaft_hp": 236.3
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.1675,
+       "CD": 0.02085,
+       "shaft_hp": 223.8
+      }
+     ]
+    },
+    {
+     "V_kmh": 500.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.092,
+       "CD": 0.01935,
+       "shaft_hp": 420.3
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.1043,
+       "CD": 0.01953,
+       "shaft_hp": 374.2
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.1149,
+       "CD": 0.01971,
+       "shaft_hp": 342.8
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.1269,
+       "CD": 0.01993,
+       "shaft_hp": 314.0
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.1357,
+       "CD": 0.02011,
+       "shaft_hp": 296.2
+      }
+     ]
+    },
+    {
+     "V_kmh": 600.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.0639,
+       "CD": 0.01901,
+       "shaft_hp": 713.7
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.0724,
+       "CD": 0.0191,
+       "shaft_hp": 632.4
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.0798,
+       "CD": 0.01919,
+       "shaft_hp": 576.6
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.0881,
+       "CD": 0.0193,
+       "shaft_hp": 525.2
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.0942,
+       "CD": 0.01938,
+       "shaft_hp": 493.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cd0": 0.013,
+   "label": "model",
+   "speeds": [
+    {
+     "V_kmh": 354.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.1835,
+       "CD": 0.01558,
+       "shaft_hp": 120.1
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.2081,
+       "CD": 0.01632,
+       "shaft_hp": 111.0
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.2292,
+       "CD": 0.01703,
+       "shaft_hp": 105.1
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.2531,
+       "CD": 0.01791,
+       "shaft_hp": 100.1
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.2707,
+       "CD": 0.01862,
+       "shaft_hp": 97.3
+      }
+     ]
+    },
+    {
+     "V_kmh": 450.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.1136,
+       "CD": 0.01399,
+       "shaft_hp": 221.5
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.1288,
+       "CD": 0.01427,
+       "shaft_hp": 199.3
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.1419,
+       "CD": 0.01454,
+       "shaft_hp": 184.4
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.1566,
+       "CD": 0.01488,
+       "shaft_hp": 170.9
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.1675,
+       "CD": 0.01515,
+       "shaft_hp": 162.7
+      }
+     ]
+    },
+    {
+     "V_kmh": 500.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.092,
+       "CD": 0.01365,
+       "shaft_hp": 296.5
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.1043,
+       "CD": 0.01383,
+       "shaft_hp": 265.0
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.1149,
+       "CD": 0.01401,
+       "shaft_hp": 243.7
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.1269,
+       "CD": 0.01423,
+       "shaft_hp": 224.2
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.1357,
+       "CD": 0.01441,
+       "shaft_hp": 212.2
+      }
+     ]
+    },
+    {
+     "V_kmh": 600.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.0639,
+       "CD": 0.01331,
+       "shaft_hp": 499.7
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.0724,
+       "CD": 0.0134,
+       "shaft_hp": 443.7
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.0798,
+       "CD": 0.01349,
+       "shaft_hp": 405.3
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.0881,
+       "CD": 0.0136,
+       "shaft_hp": 370.0
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.0942,
+       "CD": 0.01368,
+       "shaft_hp": 348.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cd0": 0.011,
+   "label": "model",
+   "speeds": [
+    {
+     "V_kmh": 354.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.1835,
+       "CD": 0.01358,
+       "shaft_hp": 104.7
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.2081,
+       "CD": 0.01432,
+       "shaft_hp": 97.4
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.2292,
+       "CD": 0.01503,
+       "shaft_hp": 92.8
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.2531,
+       "CD": 0.01591,
+       "shaft_hp": 88.9
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.2707,
+       "CD": 0.01662,
+       "shaft_hp": 86.9
+      }
+     ]
+    },
+    {
+     "V_kmh": 450.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.1136,
+       "CD": 0.01199,
+       "shaft_hp": 189.9
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.1288,
+       "CD": 0.01227,
+       "shaft_hp": 171.4
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.1419,
+       "CD": 0.01254,
+       "shaft_hp": 159.0
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.1566,
+       "CD": 0.01288,
+       "shaft_hp": 147.9
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.1675,
+       "CD": 0.01315,
+       "shaft_hp": 141.2
+      }
+     ]
+    },
+    {
+     "V_kmh": 500.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.092,
+       "CD": 0.01165,
+       "shaft_hp": 253.1
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.1043,
+       "CD": 0.01183,
+       "shaft_hp": 226.7
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.1149,
+       "CD": 0.01201,
+       "shaft_hp": 208.9
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.1269,
+       "CD": 0.01223,
+       "shaft_hp": 192.7
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.1357,
+       "CD": 0.01241,
+       "shaft_hp": 182.8
+      }
+     ]
+    },
+    {
+     "V_kmh": 600.0,
+     "by_alt": [
+      {
+       "alt_ft": 8000,
+       "rho": 0.9629,
+       "CL": 0.0639,
+       "CD": 0.01131,
+       "shaft_hp": 424.7
+      },
+      {
+       "alt_ft": 12000,
+       "rho": 0.8491,
+       "CL": 0.0724,
+       "CD": 0.0114,
+       "shaft_hp": 377.5
+      },
+      {
+       "alt_ft": 15000,
+       "rho": 0.7708,
+       "CL": 0.0798,
+       "CD": 0.01149,
+       "shaft_hp": 345.2
+      },
+      {
+       "alt_ft": 18000,
+       "rho": 0.6981,
+       "CL": 0.0881,
+       "CD": 0.0116,
+       "shaft_hp": 315.6
+      },
+      {
+       "alt_ft": 20000,
+       "rho": 0.6527,
+       "CL": 0.0942,
+       "CD": 0.01168,
+       "shaft_hp": 297.2
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cd0_required_for_600": [
+  {
+   "alt_ft": 8000,
+   "shaft_hp": 180,
+   "CL": 0.0639,
+   "CDi": 0.00031,
+   "CD_total_available": 0.0048,
+   "CD0_required": 0.00448,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 8000,
+   "shaft_hp": 250,
+   "CL": 0.0639,
+   "CDi": 0.00031,
+   "CD_total_available": 0.00666,
+   "CD0_required": 0.00635,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 8000,
+   "shaft_hp": 300,
+   "CL": 0.0639,
+   "CDi": 0.00031,
+   "CD_total_available": 0.00799,
+   "CD0_required": 0.00768,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 8000,
+   "shaft_hp": 350,
+   "CL": 0.0639,
+   "CDi": 0.00031,
+   "CD_total_available": 0.00932,
+   "CD0_required": 0.00901,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 12000,
+   "shaft_hp": 180,
+   "CL": 0.0724,
+   "CDi": 0.0004,
+   "CD_total_available": 0.00544,
+   "CD0_required": 0.00504,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 12000,
+   "shaft_hp": 250,
+   "CL": 0.0724,
+   "CDi": 0.0004,
+   "CD_total_available": 0.00755,
+   "CD0_required": 0.00715,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 12000,
+   "shaft_hp": 300,
+   "CL": 0.0724,
+   "CDi": 0.0004,
+   "CD_total_available": 0.00906,
+   "CD0_required": 0.00866,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 12000,
+   "shaft_hp": 350,
+   "CL": 0.0724,
+   "CDi": 0.0004,
+   "CD_total_available": 0.01057,
+   "CD0_required": 0.01017,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 15000,
+   "shaft_hp": 180,
+   "CL": 0.0798,
+   "CDi": 0.00049,
+   "CD_total_available": 0.00599,
+   "CD0_required": 0.0055,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 15000,
+   "shaft_hp": 250,
+   "CL": 0.0798,
+   "CDi": 0.00049,
+   "CD_total_available": 0.00832,
+   "CD0_required": 0.00783,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 15000,
+   "shaft_hp": 300,
+   "CL": 0.0798,
+   "CDi": 0.00049,
+   "CD_total_available": 0.00998,
+   "CD0_required": 0.00949,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 15000,
+   "shaft_hp": 350,
+   "CL": 0.0798,
+   "CDi": 0.00049,
+   "CD_total_available": 0.01165,
+   "CD0_required": 0.01116,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 18000,
+   "shaft_hp": 180,
+   "CL": 0.0881,
+   "CDi": 0.0006,
+   "CD_total_available": 0.00661,
+   "CD0_required": 0.00602,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 18000,
+   "shaft_hp": 250,
+   "CL": 0.0881,
+   "CDi": 0.0006,
+   "CD_total_available": 0.00919,
+   "CD0_required": 0.00859,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 18000,
+   "shaft_hp": 300,
+   "CL": 0.0881,
+   "CDi": 0.0006,
+   "CD_total_available": 0.01102,
+   "CD0_required": 0.01043,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 18000,
+   "shaft_hp": 350,
+   "CL": 0.0881,
+   "CDi": 0.0006,
+   "CD_total_available": 0.01286,
+   "CD0_required": 0.01226,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 20000,
+   "shaft_hp": 180,
+   "CL": 0.0942,
+   "CDi": 0.00068,
+   "CD_total_available": 0.00707,
+   "CD0_required": 0.00639,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 20000,
+   "shaft_hp": 250,
+   "CL": 0.0942,
+   "CDi": 0.00068,
+   "CD_total_available": 0.00982,
+   "CD0_required": 0.00914,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 20000,
+   "shaft_hp": 300,
+   "CL": 0.0942,
+   "CDi": 0.00068,
+   "CD_total_available": 0.01179,
+   "CD0_required": 0.01111,
+   "feasible_positive": true,
+   "label": "model"
+  },
+  {
+   "alt_ft": 20000,
+   "shaft_hp": 350,
+   "CL": 0.0942,
+   "CDi": 0.00068,
+   "CD_total_available": 0.01375,
+   "CD0_required": 0.01307,
+   "feasible_positive": true,
+   "label": "model"
+  }
+ ],
+ "bsfc_required_for_range": [
+  {
+   "cd0": 0.0187,
+   "alt_ft": 12000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 632.4,
+   "CD": 0.0191,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.118,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 12000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 632.4,
+   "CD": 0.0191,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.082,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 12000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 632.4,
+   "CD": 0.0191,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.132,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 12000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 632.4,
+   "CD": 0.0191,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.092,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 15000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 576.6,
+   "CD": 0.01919,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.13,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 15000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 576.6,
+   "CD": 0.01919,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.09,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 15000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 576.6,
+   "CD": 0.01919,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.145,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 15000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 576.6,
+   "CD": 0.01919,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.101,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 18000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 525.2,
+   "CD": 0.0193,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.143,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 18000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 525.2,
+   "CD": 0.0193,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.099,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 18000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 525.2,
+   "CD": 0.0193,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.159,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 18000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 525.2,
+   "CD": 0.0193,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.111,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 20000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 493.2,
+   "CD": 0.01938,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.152,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 20000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 493.2,
+   "CD": 0.01938,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.105,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 20000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 493.2,
+   "CD": 0.01938,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.17,
+   "label": "model"
+  },
+  {
+   "cd0": 0.0187,
+   "alt_ft": 20000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 493.2,
+   "CD": 0.01938,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.118,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 12000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 443.7,
+   "CD": 0.0134,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.169,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 12000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 443.7,
+   "CD": 0.0134,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.117,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 12000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 443.7,
+   "CD": 0.0134,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.189,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 12000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 443.7,
+   "CD": 0.0134,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.131,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 15000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 405.3,
+   "CD": 0.01349,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.185,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 15000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 405.3,
+   "CD": 0.01349,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.128,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 15000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 405.3,
+   "CD": 0.01349,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.207,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 15000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 405.3,
+   "CD": 0.01349,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.143,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 18000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 370.0,
+   "CD": 0.0136,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.202,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 18000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 370.0,
+   "CD": 0.0136,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.141,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 18000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 370.0,
+   "CD": 0.0136,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.226,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 18000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 370.0,
+   "CD": 0.0136,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.157,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 20000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 348.1,
+   "CD": 0.01368,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.215,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 20000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 348.1,
+   "CD": 0.01368,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.149,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 20000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 348.1,
+   "CD": 0.01368,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.241,
+   "label": "model"
+  },
+  {
+   "cd0": 0.013,
+   "alt_ft": 20000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 348.1,
+   "CD": 0.01368,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.167,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 12000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 377.5,
+   "CD": 0.0114,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.198,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 12000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 377.5,
+   "CD": 0.0114,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.138,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 12000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 377.5,
+   "CD": 0.0114,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.222,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 12000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 377.5,
+   "CD": 0.0114,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.154,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 15000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 345.2,
+   "CD": 0.01149,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.217,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 15000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 345.2,
+   "CD": 0.01149,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.151,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 15000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 345.2,
+   "CD": 0.01149,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.243,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 15000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 345.2,
+   "CD": 0.01149,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.168,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 18000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 315.6,
+   "CD": 0.0116,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.237,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 18000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 315.6,
+   "CD": 0.0116,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.165,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 18000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 315.6,
+   "CD": 0.0116,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.265,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 18000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 315.6,
+   "CD": 0.0116,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.184,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 20000,
+   "fuel": "avgas",
+   "range_km": 2000.0,
+   "shaft_hp": 297.2,
+   "CD": 0.01168,
+   "T_h": 3.33,
+   "usable_fuel_lb": 249.6,
+   "bsfc_required_lb_hp_h": 0.252,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 20000,
+   "fuel": "avgas",
+   "range_km": 3000.0,
+   "shaft_hp": 297.2,
+   "CD": 0.01168,
+   "T_h": 5.0,
+   "usable_fuel_lb": 260.0,
+   "bsfc_required_lb_hp_h": 0.175,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 20000,
+   "fuel": "jet-a",
+   "range_km": 2000.0,
+   "shaft_hp": 297.2,
+   "CD": 0.01168,
+   "T_h": 3.33,
+   "usable_fuel_lb": 279.1,
+   "bsfc_required_lb_hp_h": 0.282,
+   "label": "model"
+  },
+  {
+   "cd0": 0.011,
+   "alt_ft": 20000,
+   "fuel": "jet-a",
+   "range_km": 3000.0,
+   "shaft_hp": 297.2,
+   "CD": 0.01168,
+   "T_h": 5.0,
+   "usable_fuel_lb": 290.8,
+   "bsfc_required_lb_hp_h": 0.196,
+   "label": "model"
+  }
+ ],
+ "mission_scenarios": [
+  {
+   "name": "baseline-avgas-bsfc046",
+   "cd0": 0.0187,
+   "bsfc": 0.46,
+   "fuel": "avgas",
+   "fuel_lb": 312.0,
+   "best_range": {
+    "range_km": 1939.0,
+    "speed_kmh": 210,
+    "alt_ft": 8000,
+    "shaft_hp": 63.7,
+    "CD": 0.0396
+   },
+   "range_at_600kmh_18k_km": 432.0,
+   "shaft_hp_at_600kmh_18k": 525.2,
+   "label": "model"
+  },
+  {
+   "name": "baseline-avgas-bsfc038",
+   "cd0": 0.0187,
+   "bsfc": 0.38,
+   "fuel": "avgas",
+   "fuel_lb": 312.0,
+   "best_range": {
+    "range_km": 2367.0,
+    "speed_kmh": 210,
+    "alt_ft": 8000,
+    "shaft_hp": 63.7,
+    "CD": 0.0396
+   },
+   "range_at_600kmh_18k_km": 580.0,
+   "shaft_hp_at_600kmh_18k": 525.2,
+   "label": "model"
+  },
+  {
+   "name": "cd0_013-jeta-bsfc038",
+   "cd0": 0.013,
+   "bsfc": 0.38,
+   "fuel": "jet-a",
+   "fuel_lb": 348.9,
+   "best_range": {
+    "range_km": 3198.0,
+    "speed_kmh": 230,
+    "alt_ft": 8000,
+    "shaft_hp": 58.1,
+    "CD": 0.0275
+   },
+   "range_at_600kmh_18k_km": 1081.0,
+   "shaft_hp_at_600kmh_18k": 370.0,
+   "label": "model"
+  },
+  {
+   "name": "cd0_013-jeta-bsfc034",
+   "cd0": 0.013,
+   "bsfc": 0.34,
+   "fuel": "jet-a",
+   "fuel_lb": 348.9,
+   "best_range": {
+    "range_km": 3586.0,
+    "speed_kmh": 230,
+    "alt_ft": 8000,
+    "shaft_hp": 58.1,
+    "CD": 0.0275
+   },
+   "range_at_600kmh_18k_km": 1240.0,
+   "shaft_hp_at_600kmh_18k": 370.0,
+   "label": "model"
+  },
+  {
+   "name": "cd0_011-jeta-bsfc034",
+   "cd0": 0.011,
+   "bsfc": 0.34,
+   "fuel": "jet-a",
+   "fuel_lb": 348.9,
+   "best_range": {
+    "range_km": 3904.0,
+    "speed_kmh": 240,
+    "alt_ft": 8000,
+    "shaft_hp": 55.8,
+    "CD": 0.0232
+   },
+   "range_at_600kmh_18k_km": 1501.0,
+   "shaft_hp_at_600kmh_18k": 315.6,
+   "label": "model"
+  },
+  {
+   "name": "cd0_011-jeta-bsfc030",
+   "cd0": 0.011,
+   "bsfc": 0.3,
+   "fuel": "jet-a",
+   "fuel_lb": 348.9,
+   "best_range": {
+    "range_km": 4439.0,
+    "speed_kmh": 240,
+    "alt_ft": 8000,
+    "shaft_hp": 55.8,
+    "CD": 0.0232
+   },
+   "range_at_600kmh_18k_km": 1737.0,
+   "shaft_hp_at_600kmh_18k": 315.6,
+   "label": "model"
+  },
+  {
+   "name": "cd0_011-jeta-bsfc026",
+   "cd0": 0.011,
+   "bsfc": 0.26,
+   "fuel": "jet-a",
+   "fuel_lb": 348.9,
+   "best_range": {
+    "range_km": 5139.0,
+    "speed_kmh": 250,
+    "alt_ft": 8000,
+    "shaft_hp": 58.1,
+    "CD": 0.0214
+   },
+   "range_at_600kmh_18k_km": 2047.0,
+   "shaft_hp_at_600kmh_18k": 315.6,
+   "label": "model"
+  }
+ ]
+}

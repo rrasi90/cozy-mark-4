@@ -75,6 +75,7 @@ def cmd_check(_args):
     for rel, label in [
         ("new_aircraft/README.md", "program README"),
         ("new_aircraft/PROGRAM_PLAN_FA.md", "program plan"),
+        ("new_aircraft/RESEARCH_EXECUTION_PLAN_FA.md", "research execution plan"),
         ("new_aircraft/RESEARCH_BACKLOG_FA.md", "research backlog doc"),
         ("new_aircraft/EXTERIOR_RESEARCH_FA.md", "exterior research plan"),
         ("new_aircraft/research/README.md", "research storage policy"),

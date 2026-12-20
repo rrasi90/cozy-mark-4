@@ -1,0 +1,37 @@
+{
+ "schema": "cozy-rr-research/1",
+ "id": "AERO-01",
+ "category": "AERO",
+ "title_fa": "تفکیک بودجهٔ درگ مبنای COZY",
+ "status": "done",
+ "updated": "2026-12-21",
+ "sources": [
+  {"title": "Foiley A4 drag budget", "url": "foiley/analysis_a4/SUMMARY.md", "accessed": "2026-12-21", "ref": "drag_budget.py; summary جدول 220 mph و 70 m/s", "type": "site"},
+  {"title": "Foiley vs flight data", "url": "foiley/COMPARISON_vs_flight_data.md", "accessed": "2026-12-21", "ref": "جدول کروز/صعود؛ فرض eta=0.80", "type": "site"},
+  {"title": "CAFE joint-fit summary", "url": "phase_completion/fixed_summary.json", "accessed": "2026-12-21", "ref": "JOINTFIT-CAFE-2026-12-20", "type": "datasheet"},
+  {"title": "آرشیو COZY (خبرنامه‌ها/دفترچه)", "url": "COZY_ALL_TEXT_FOR_AI.md", "accessed": "2026-12-21", "ref": "گزارش سازندگان: wheel pants +8–12 kt; مصرف اقتصادی", "type": "poh"},
+  {"title": "COZY RR trade study (مدل)", "url": "new_aircraft/tools/trade_study.py", "accessed": "2026-12-21", "ref": "baseline_check; speed_goal_map; cd0_required_for_600", "type": "site"}
+ ],
+ "findings": [
+  {"claim_fa": "بودجهٔ درگ در 220 mph / 8000 ft: القایی 0.0026، پروفیل بال+کانارد+وینگلت 0.0086، بدنه+کاپوت 0.0044، بستهٔ ارابه+ملخ+خنک‌کاری 0.0040 (جمع 0.0196)", "value": {"induced": 0.0026, "wing_system_profile": 0.0086, "fuselage_cowl": 0.0044, "gear_prop_cooling": 0.0040, "total": 0.0196}, "unit": "CD (Sref=10.675 m2)", "conditions": "W=2050 lb, V=98.35 m/s, rho 8000 ft, CL 0.184", "label": "model", "source": 1, "confidence": "med"},
+  {"claim_fa": "تفکیک بستهٔ 0.0040: ارابه ~0.0024، ملخ خاموش ~0.0012، خنک‌کاری+تداخل ~0.0004؛ سهم ارابهٔ دماغه down ~0.0005", "value": {"gear": 0.0024, "prop_windmill": 0.0012, "cooling_interference": 0.0004, "nose_gear": 0.0005}, "unit": "CD", "conditions": "98.35 m/s; روش wetted-area با Cf×FF×S/Sref؛ تخمین مرتبهٔ بزرگی", "label": "model", "source": 1, "confidence": "low"},
+  {"claim_fa": "در 70 m/s (کروز اقتصادی): ارابه ~0.0026، ملخ ~0.0012، خنک‌کاری+تداخل ~0.0002؛ جمع درگ 0.0210", "value": {"gear": 0.0026, "prop_windmill": 0.0012, "residual": 0.0002, "total": 0.0210}, "unit": "CD", "conditions": "70 m/s SL، CL 0.285", "label": "model", "source": 1, "confidence": "low"},
+  {"claim_fa": "کالیبراسیون CAFE: CD0≈0.0187؛ چک مبنای 191.2 kt / 8000 ft / 1900 lb: CL 0.170، CD 0.0209، توان شفت 161.4 hp، مصرف 12.37 gph با BSFC 0.46 در برابر لنگر 12.19 gph", "value": {"CD0": 0.0187, "CL": 0.17, "CD": 0.0209, "shaft_hp": 161.4, "ff_gph": 12.37, "anchor_gph": 12.19}, "unit": "mixed", "conditions": "W=1900 lb, eta_prop=0.85 (فرض), BSFC=0.46 lb/hp/h", "label": "model", "source": 3, "confidence": "med"},
+  {"claim_fa": "پتانسیل کاهش ≥30% بودجه شناسایی شد: بدنه+ارابه+ملخ+خنک‌کاری ≈43% و پروفیل بال‌سیستم ≈44% از درگ کل هستند؛ القایی فقط ~13%", "value": {"non_induced_profile_share": 0.87}, "unit": "نسبت به CD کل 0.0196", "conditions": "220 mph / 8000 ft", "label": "model", "source": 1, "confidence": "med"},
+  {"claim_fa": "گزارش سازنده: نصب شلوارک چرخ +8 تا +12 kt بهبود سرعت (شواهد ثانویه، بدون شرایط دقیق)", "value": [8, 12], "unit": "kt", "conditions": "COZY Mark IV موجود؛ گزارش خبرنامه/سازنده", "label": "published", "source": 4, "confidence": "low"},
+  {"claim_fa": "برای 600 km/h توان شفت لازم در 18,000 ft: CD0=0.0187→525 hp، CD0=0.013→370 hp، CD0=0.011→316 hp؛ در 20,000 ft: 493/348/297 hp", "value": {"18k_ft": {"0.0187": 525, "0.013": 370, "0.011": 316}, "20k_ft": {"0.0187": 493, "0.013": 348, "0.011": 297}}, "unit": "hp (shaft)", "conditions": "W=2050 lb, eta_prop=0.85, k=0.0767, آرام ISA", "label": "model", "source": 5, "confidence": "med"},
+  {"claim_fa": "CD0 لازم برای 600 km/h: با 300 hp در 18k→0.01043 و در 20k→0.01111؛ با 350 hp در 18k→0.01226 و در 20k→0.01307؛ با 180 hp→0.00602/0.00639 (غیرعملی)", "value": {"300hp_18k": 0.01043, "300hp_20k": 0.01111, "350hp_18k": 0.01226, "350hp_20k": 0.01307, "180hp_18k": 0.00602, "180hp_20k": 0.00639}, "unit": "CD0", "conditions": "W=2050 lb, eta=0.85, k=0.0767", "label": "model", "source": 5, "confidence": "med"}
+ ],
+ "options": [
+  {"name_fa": "پاک‌سازی بدنه/ارابه/ملخ/خنک‌کاری (بدون تغییر پیکربندی)", "pros_fa": "بیشترین سهم قابل‌دسترس (~43% بودجه)؛ هم‌راستا با سادگی ساخت؛ کاهش درگ هم‌زمان با حفظ پیکربندی", "cons_fa": "شلوارک چرخ اثر واقعی محدود (+8–12 kt گزارش سازنده)؛ بخش عمده نیاز به مهندسی دقیق درز/تداخل/خروجی دارد", "delta_estimate": "ΔCD0 حدود -0.001 تا -0.003 (فرض/مدل)"},
+  {"name_fa": "بهینه‌سازی پروفیل بال/کانارد/وینگلت", "pros_fa": "حدود 44% بودجه؛ NLF(1)-0416 در 2D حدود 12–18% CD کمتر نشان داد", "cons_fa": "جریمهٔ Cm و نیاز به تریم/زاویهٔ نصب مجدد؛ حساسیت به گذار/آلودگی", "delta_estimate": "ΔCD0≈-0.0009 تا -0.0011 (مدل 2D تعمیم‌یافته؛ AERO-05)"},
+  {"name_fa": "کاهش درگ القایی (دهانه/توزیع بار/وینگلت)", "pros_fa": "کم‌ریسک‌تر از تغییر پیکربندی؛ بهبود گلاید", "cons_fa": "سهم کنونی فقط ~13%؛ محدود به افزایش دهانه یا بازطراحی وینگلت", "delta_estimate": "ΔCDi چند صد‌دهم count؛ نیاز به VLM"}
+ ],
+ "decision_fa": "AERO-01 کامل شد: بودجهٔ درگ تفکیک و با CAFE کالیبره شد؛ هدف شناسایی ≥30% محقق شد (بدنه+ارابه+ملخ+خنک‌کاری ≈43%). اولویت‌های کاهش درگ: 1) پروفیل بال/کانارد/وینگلت، 2) بدنه+کاپوت، 3) ارابه/ملخ/خنک‌کاری. 600 km/h با 180 hp ممکن نیست؛ حداقل 300–350 hp در ارتفاع بالا همراه CD0≤0.010–0.013 لازم است. هیچ عددی تست پروازی نیست.",
+ "next_steps_fa": [
+  "سویپ Foiley/VLM برای تفکیک دقیق‌تر ارابه/ملخ/کاناپی و بررسی چالهٔ چرخ",
+  "به‌روزرسانی بودجه پس از NLF(1)-0416 و کاپوت/خنک‌کاری جدید در واریانت‌های بعدی",
+  "استفاده از trade_study.py برای هر تغییر ΔCD0 (اثر بر توان/برد)"
+ ],
+ "size_note": "≤20 KB؛ خلاصهٔ مدل؛ خروجی خام پولار در مخزن نیست"
+}

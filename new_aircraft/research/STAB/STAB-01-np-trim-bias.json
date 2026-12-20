@@ -1,0 +1,34 @@
+{
+ "schema": "cozy-rr-research/1",
+ "id": "STAB-01",
+ "category": "STAB",
+ "title_fa": "رفع بایاس NP و تریم الویتور مدل با دادهٔ پرواز",
+ "status": "in_progress",
+ "updated": "2026-12-21",
+ "sources": [
+  {"title": "آرشیو COZY (خبرنامه‌ها/گزارش‌ها)", "url": "COZY_ALL_TEXT_FOR_AI.md", "accessed": "2026-12-21", "ref": "Newsletter #44: NP پروازی ~105.4 in؛ #81: تنظیم incidence میدانی +1.4..+2.5°؛ #84: تست PFA G-BYLZ canard bobbing 60–64 KIAS؛ #41: wheelpants", "type": "poh"},
+  {"title": "Foiley VLM analysis", "url": "foiley/analysis_t1_vlm2.json", "accessed": "2026-12-21", "ref": "NP VLM ~112 in (22.6% MAC)", "type": "datasheet"},
+  {"title": "Baseline anchors", "url": "new_aircraft/baseline/baseline.json", "accessed": "2026-12-21", "ref": "CG 98.41 in، SM 11.4% MAC، MAC 61.32 in → NP 105.4 in", "type": "datasheet"},
+  {"title": "Foiley COMPARISON_vs_flight_data", "url": "foiley/COMPARISON_vs_flight_data.md", "accessed": "2026-12-21", "ref": "تریم/کالیبراسیون مدل", "type": "site"}
+ ],
+ "findings": [
+  {"claim_fa": "NP پروازی از تست‌های COZY: ~105.4 in (11.4% MAC نسبت به CG 98.41 in؛ MAC 61.32 in)", "value": 105.4, "unit": "in", "conditions": "CG 98.41 in؛ دادهٔ تست پروازی/خبرنامه #44", "label": "published", "source": 1, "confidence": "med"},
+  {"claim_fa": "NP مدل VLM: ~112 in (~22.6% MAC)؛ اختلاف با پرواز ≈6.6 in ≈10.8% MAC", "value": {"vlm_in": 112.0, "vlm_percent_mac": 22.6, "delta_in": 6.6, "delta_percent_mac": 10.8}, "unit": "in / %MAC", "conditions": "مدل VLM فعلی Foiley، پیکربندی مبنای COZY Mark IV", "label": "model", "source": 2, "confidence": "med"},
+  {"claim_fa": "مدل تریم الویتور کروز +12 تا +22° می‌دهد در حالی که هواپیمای واقعی در-تریل پرواز می‌کند (نزدیک 0°)", "value": [12, 22], "unit": "deg", "conditions": "مدل Foiley در برابر گزارش پروازی/در-تریل؛ شرایط وزن/سرعت یکسان نیست", "label": "model", "source": 4, "confidence": "med"},
+  {"claim_fa": "تنظیم incidence میدانی کانارد/بال +1.4 تا +2.5° در گزارش‌های سازندگان ثبت شده؛ نشان می‌دهد بایاس مدل حساس به زاویهٔ نصب واقعی و تداخل ویک/بدنه است", "value": [1.4, 2.5], "unit": "deg", "conditions": "خبرنامه #81؛ COZY ناوگان سازندگان", "label": "published", "source": 1, "confidence": "low"},
+  {"claim_fa": "تست PFA G-BYLZ: canard bobbing در 60–64 KIAS (پدیدهٔ استال/بازگشت کانارد)؛ مرز استال کانارد-اول برای تغییر ایرفویل بال باید بازبررسی شود", "value": [60, 64], "unit": "KIAS", "conditions": "Newsletter #84؛ G-BYLZ؛ وزن/CG نامشخص", "label": "published", "source": 1, "confidence": "low"},
+  {"claim_fa": "گزارش سازنده: 170 mph با 5.8 gph ±0.4؛ شلوارک چرخ +8–12 kt؛ این داده‌ها لنگرهای مستقل برای اعتبارسنجی مدل درگ/تریم هستند", "value": {"speed_mph": 170, "ff_gph": 5.8, "ff_tol": 0.4}, "unit": "mixed", "conditions": "COZY Mark IV ناوگان؛ گزارش ثانویه", "label": "published", "source": 1, "confidence": "low"},
+  {"claim_fa": "پیامد: NP و تریم باید به‌صورت باند عدم‌قطعیت کالیبره شوند، نه یک عدد قطعی؛ مدل VLM فعلی برای قضاوت دربارهٔ SM≈6.8–11.4% و تغییرات CG کافی نیست تا این بایاس مستند شود", "value": null, "unit": "-", "conditions": "تحلیل کیفی", "label": "assumption", "source": 2, "confidence": "high"}
+ ],
+ "options": [
+  {"name_fa": "کالیبراسیون شفاف VLM با incidence/ویک/ملخ و باند NP", "pros_fa": "حفظ ابزار سریع؛ امکان مقایسهٔ واریانت‌ها؛ ثبت فرض‌ها", "cons_fa": "نیاز به دادهٔ پروازی بیشتر برای تفکیک اثرات؛ ریسک برون‌یابی", "delta_estimate": "کاهش بایاس NP از ~11% MAC به باند هدف ~±3–5% MAC (هدف)"},
+  {"name_fa": "تغییر هندسهٔ کانارد/دما (دهانه/مساحت/بازوی دم) برای NP هدف و SM بیشتر", "pros_fa": "کاهش حساسیت CG و افزایش پایداری؛ امکان CG عقب‌تر", "cons_fa": "اثر بر تریم/درگ/استال؛ نیاز به VLM کالیبره و تست پروازی", "delta_estimate": "نیازمند مدل"}
+ ],
+ "decision_fa": "بایاس مدل/پرواز تأیید شد: VLM NP≈112 in در برابر پرواز ~105.4 in و تریم الویتور مدل +12..+22° در برابر در-تریل واقعی؛ تغییر incidence میدانی 1.4–2.5° در ناوگان نشان می‌دهد بخشی از شکاف ناشی از زاویهٔ نصب/ویک/ملخ است. تصمیم: تا کالیبراسیون، NP به‌صورت باند (مثلاً 105–112 in) گزارش شود و برای SM اهداف جدید فقط پس از کالیبراسیون تصمیم گرفته شود. کارت in_progress.",
+ "next_steps_fa": [
+  "حساسیت VLM به incidence کانارد/بال/بدنه و فاصلهٔ بال-کانارد/ملخ برای تطبیق NP با 105.4 in",
+  "مقایسهٔ منحنی تریم الویتور-سرعت مدل با دادهٔ Patton/دفترچه و ثبت باند",
+  "بررسی استال کانارد-اول برای NLF(1)-0416 (نیازمند بازتنظیم incidence)"
+ ],
+ "size_note": "≤20 KB؛ خلاصهٔ شواهد بدون کپی کامل خبرنامه"
+}

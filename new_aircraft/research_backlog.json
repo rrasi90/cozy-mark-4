@@ -1,17 +1,53 @@
 {
   "schema": "new-aircraft-research-backlog/1",
-  "status_values": ["open", "in_progress", "done", "rejected"],
-  "priority_values": ["P1", "P2", "P3"],
+  "status_values": [
+    "open",
+    "in_progress",
+    "done",
+    "rejected"
+  ],
+  "priority_values": [
+    "P1",
+    "P2",
+    "P3"
+  ],
   "categories": [
-    {"code": "AERO", "name_fa": "آیرودینامیک و درگ"},
-    {"code": "PROP", "name_fa": "پیشران، موتور و ملخ"},
-    {"code": "STRUCT", "name_fa": "سازه، مواد و فلاتر"},
-    {"code": "STAB", "name_fa": "پایداری، تریم و کنترل"},
-    {"code": "WEIGHT", "name_fa": "وزن، CG و چیدمان"},
-    {"code": "SYSTEMS", "name_fa": "سامانه‌ها و تجهیزات"},
-    {"code": "MFG", "name_fa": "ساخت، مونتاژ و هزینه"},
-    {"code": "OPS", "name_fa": "عملیات، ایمنی و دسترسی‌پذیری"},
-    {"code": "DATA", "name_fa": "داده، کالیبراسیون و صحت‌سنجی"}
+    {
+      "code": "AERO",
+      "name_fa": "آیرودینامیک و درگ"
+    },
+    {
+      "code": "PROP",
+      "name_fa": "پیشران، موتور و ملخ"
+    },
+    {
+      "code": "STRUCT",
+      "name_fa": "سازه، مواد و فلاتر"
+    },
+    {
+      "code": "STAB",
+      "name_fa": "پایداری، تریم و کنترل"
+    },
+    {
+      "code": "WEIGHT",
+      "name_fa": "وزن، CG و چیدمان"
+    },
+    {
+      "code": "SYSTEMS",
+      "name_fa": "سامانه‌ها و تجهیزات"
+    },
+    {
+      "code": "MFG",
+      "name_fa": "ساخت، مونتاژ و هزینه"
+    },
+    {
+      "code": "OPS",
+      "name_fa": "عملیات، ایمنی و دسترسی‌پذیری"
+    },
+    {
+      "code": "DATA",
+      "name_fa": "داده، کالیبراسیون و صحت‌سنجی"
+    }
   ],
   "cards": [
     {
@@ -22,8 +58,10 @@
       "question_fa": "سهم بدنه، ارابه، خنک‌کاری، تداخل و ملخ خاموش از CD0≈0.0184 چقدر است و کدام مؤلفه بیشترین پتانسیل کاهش را دارد؟",
       "method_fa": "روی پچ‌های درگ موجود + اجرای سویپ Foiley (ارابه بالا/پایین، بدون شلوارک، بدون کاناپی) و مقایسه با Hoerner/A4",
       "metric_fa": "ΔCD0 و Δتوان لازم در 75% @8000 ft نسبت به مبنا؛ هدف اولیه: شناسایی ≥30% از بودجهٔ درگ",
-      "status": "open",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "new_aircraft/research/AERO/AERO-01-drag-budget.json"
+      ]
     },
     {
       "id": "AERO-02",
@@ -66,8 +104,11 @@
       "question_fa": "کدام گزینهٔ پیشران در توان/ارتفاع مأموریت، BSFC و دسترسی سوخت را به‌ترتیب بهتر می‌کند و با وزن و خنک‌کاری COZY سازگار است؟",
       "method_fa": "مدل توان/BSFC با فرض‌های صریح (وزن، ارتفاع بحرانی، مصرف)؛ بررسی موتورهای موجود در آرشیو و داده‌های عمومی",
       "metric_fa": "Δمصرف در 75% و Δبرد روی باک؛ محدودیت‌ها و ریسک‌های تأمین سوخت/قطعات ثبت شود",
-      "status": "open",
-      "evidence": []
+      "status": "in_progress",
+      "evidence": [
+        "new_aircraft/research/PROP/PROP-01-engine.json",
+        "new_aircraft/variants/003-speed-range-trade/trade_study.json"
+      ]
     },
     {
       "id": "PROP-02",
@@ -77,8 +118,10 @@
       "question_fa": "چرا BEMT فعلی بازده واقعی را در صعود کم و در کروز بالا می‌بیند و طراحی ملخ (قطر/گام/پره/نسبت سرعت نوک) چقدر قابل بهبود است؟",
       "method_fa": "مقایسهٔ BEMT با نقاط CAFE/صعود؛ حساسیت قطر و گام؛ ملخ 2/3/4 پره",
       "metric_fa": "η کروز و η صعود؛ ΔROC و Δتوان لازم",
-      "status": "open",
-      "evidence": []
+      "status": "in_progress",
+      "evidence": [
+        "new_aircraft/research/PROP/PROP-02-propeller.json"
+      ]
     },
     {
       "id": "STRUCT-01",
@@ -110,8 +153,10 @@
       "question_fa": "چرا VLM مدل NP≈112 in و تریم الویتور +12..+22° می‌دهد در حالی که تست پروازی NP≈105.4 in و تریم در-تریل دارد؟",
       "method_fa": "حساسیت به incidence کانارد/بدنه/گپ/ملخ و مقایسه با منحنی الویتور-سرعت Patton؛ کالیبراسیون شفاف و مستند",
       "metric_fa": "باند عدم‌قطعیت NP هم‌گرا با پرواز و تریم کروز نزدیک 0°؛ هر اصلاح با برچسب مدل/فرض",
-      "status": "open",
-      "evidence": []
+      "status": "in_progress",
+      "evidence": [
+        "new_aircraft/research/STAB/STAB-01-np-trim-bias.json"
+      ]
     },
     {
       "id": "STAB-02",
@@ -188,7 +233,9 @@
       "method_fa": "کارت‌های FT-0..FT-6 در FLIGHT_PROFILE_FA.md؛ ثبت دادهٔ خام با منبع و روش؛ تست‌های فیزیکی/T1/T2/T4/GVT در صورت دسترسی",
       "metric_fa": "همهٔ کارت‌های FT با داده یا وضعیت «اجرا نشده» صادقانه؛ باند عدم‌قطعیت به‌جای عدد نقطه‌ای",
       "status": "in_progress",
-      "evidence": ["FLIGHT_PROFILE_FA.md"]
+      "evidence": [
+        "FLIGHT_PROFILE_FA.md"
+      ]
     },
     {
       "id": "AERO-05",
@@ -198,8 +245,11 @@
       "question_fa": "کدام ایرفویل/پولار برای بال اصلی (در Re کروز و صعود COZY RR) کمترین CD کروز را با حفظ CLmax و حاشیهٔ استال کانارد-اول می‌دهد؟",
       "method_fa": "مقایسهٔ E1230 اصلاح‌شده با کاندیدهای منتشرشده (از جمله جریان آرام/مدرن) با پولار دوبعدی و VLM Foiley؛ ثبت منبع و برچسب هر عدد",
       "metric_fa": "ΔCD کروز در Re و CL طراحی، ΔL/D، ΔCLmax؛ شرط پذیرش: استال کانارد‑اول و تریم حفظ شود",
-      "status": "open",
-      "evidence": []
+      "status": "in_progress",
+      "evidence": [
+        "new_aircraft/research/AERO/AERO-05-main-wing-airfoil.json",
+        "new_aircraft/variants/002-nlf-wing-airfoil/variant.json"
+      ]
     },
     {
       "id": "AERO-06",

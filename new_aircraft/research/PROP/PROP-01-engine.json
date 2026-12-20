@@ -1,0 +1,41 @@
+{
+ "schema": "cozy-rr-research/1",
+ "id": "PROP-01",
+ "category": "PROP",
+ "title_fa": "موتور جایگزین و گزینه‌های پیشران (O-360 در برابر توربو/دیزل/دیگر)",
+ "status": "in_progress",
+ "updated": "2026-12-21",
+ "sources": [
+  {"title": "Thielert Centurion (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Thielert_Centurion", "accessed": "2026-12-21", "ref": "CD-300/Centurion 1.7/3.0/4.0/CD-155/CD-170؛ داده‌های ثانویه با ارجاع TAE/FlightGlobal", "type": "site"},
+  {"title": "Rotax 916 iS (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Rotax_916_iS", "accessed": "2026-12-21", "ref": "توان، وزن، ارتفاع، PSRU، TBO؛ داده ثانویه", "type": "site"},
+  {"title": "SMA SR305-230 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/SMA_SR305-230", "accessed": "2026-12-21", "ref": "توان/وزن/مصرف؛ EASA TCDS ارجاع‌شده (خوانده نشد)", "type": "site"},
+  {"title": "آرشیو COZY و مدل مبنا", "url": "COZY_ALL_TEXT_FOR_AI.md", "accessed": "2026-12-21", "ref": "N83MZ POH: 75% 12.19 gph @8000 ft؛ economy 6.58 gph @12000 ft؛ O-360 180 hp", "type": "poh"},
+  {"title": "Foiley CAFE joint-fit", "url": "phase_completion/fixed_summary.json", "accessed": "2026-12-21", "ref": "BSFC لنگر 0.44–0.50 lb/hp/h؛ eta_cruise 0.88", "type": "datasheet"},
+  {"title": "COZY RR trade study", "url": "new_aircraft/tools/trade_study.py", "accessed": "2026-12-21", "ref": "bsfc_required_for_range; speed_goal_map", "type": "site"}
+ ],
+ "findings": [
+  {"claim_fa": "مبنای فعلی: Lycoming O-360، 180 hp، جرم مدل 95 kg؛ BSFC لنگر 0.44–0.50 lb/hp/h؛ 75% کروز 12.19 gph @8000 ft و کروز اقتصادی 6.58 gph @12000 ft", "value": {"hp": 180, "mass_kg": 95, "bsfc": [0.44, 0.50], "ff75_gph": 12.19, "ff_econ_gph": 6.58}, "unit": "mixed", "conditions": "POH N83MZ/مدل Foiley؛ وزن 1900 lb برای نقطهٔ 75%", "label": "published", "source": 4, "confidence": "high"},
+  {"claim_fa": "Thielert Centurion 1.7 (دیزل): در FL175 حدود 72 kW (97 hp) با مصرف 17.5 L/h → BSFC محاسبه‌شده ≈0.32 lb/hp/h (Jet-A 0.804 kg/L)", "value": {"power_kw": 72, "ff_lph": 17.5, "bsfc_calc": 0.319}, "unit": "lb/hp/h", "conditions": "کروز FL175؛ منبع ویکی ثانویه؛ محاسبهٔ مدل از L/h", "label": "published", "source": 1, "confidence": "low"},
+  {"claim_fa": "Thielert Centurion 4.0: جرم خشک 283.5 kg، حداکثر 228 kW، کروز 176 kW با 29.5 L/h، بهترین اقتصاد 208 g/kWh (منبع ثانویه؛ سازگاری اعداد توان/مصرف نیازمند دیتاشیت اصلی)", "value": {"dry_kg": 283.5, "max_kw": 228, "cruise_kw": 176, "cruise_lph": 29.5, "best_bsfc_g_kwh": 208}, "unit": "mixed", "conditions": "دیتاشیت اصلی خوانده نشد", "label": "published", "source": 1, "confidence": "low"},
+  {"claim_fa": "CD-300: 300 hp (224 kW) @2300 rpm، 6 سیلندر 3.0 L دیزل؛ DA50 کروز 34.8 L/h (9.2 US gal/h)؛ Centurion 3.0 جرم خشک 265 kg، 221 kW (300 hp) برای 5 دقیقه، 202 kW (272 hp) پیوسته", "value": {"hp_max": 300, "kw_max": 224, "dry_kg": 265, "rpm": 2300, "da50_cruise_lph": 34.8}, "unit": "mixed", "conditions": "منبع ویکی ثانویه؛ DA50 یک هواپیمای دیگر با کروز متفاوت", "label": "published", "source": 1, "confidence": "low"},
+  {"claim_fa": "Rotax 916 iS: 160 hp (119 kW) takeoff @5800 rpm، 137 hp (102 kW) پیوسته @5500 rpm؛ جرم خشک 85.8 kg شامل گیربکس/توربو/اینترکولر/اگزوز؛ سقف 23,000 ft؛ PSRU 2.54:1؛ TBO 2000 h؛ مصرف 10–20% کمتر از 915 iS در همان توان پیوسته (بدون BSFC عددی)", "value": {"hp_to": 160, "hp_cont": 137, "dry_kg": 85.8, "alt_ft": 23000, "psru": 2.54, "tbo_h": 2000}, "unit": "mixed", "conditions": "منبع ثانویه", "label": "published", "source": 2, "confidence": "low"},
+  {"claim_fa": "SMA SR305-230 دیزل: 227–260 hp @2200 rpm، جرم خشک 195–207 kg، سوخت Jet-A، direct drive، تمام‌گاز تا 10,000 ft؛ تبدیل C182 مصرف کروز ~38 L/h در برابر ~51 L/h اصلی (در ویکی با citation needed)", "value": {"hp": [227, 260], "dry_kg": [195, 207], "rpm": 2200}, "unit": "mixed", "conditions": "مصرف C182 کم‌اعتماد", "label": "published", "source": 3, "confidence": "low"},
+  {"claim_fa": "نیاز 600 km/h در 18,000 ft: 316–525 hp بسته به CD0 (0.011–0.0187)؛ 300–350 hp نیازمند CD0≈0.0104–0.0123 در 18k ft", "value": {"hp_range_18k": [316, 525], "cd0_required": [0.01043, 0.01226]}, "unit": "hp / CD0", "conditions": "W=2050 lb، eta=0.85، k=0.0767", "label": "model", "source": 6, "confidence": "med"},
+  {"claim_fa": "BSFC لازم برای 2000 km در 600 km/h: CD0=0.011 @18k با Jet-A ≈0.265 lb/hp/h (بنزین ≈0.237)؛ برای 3000 km ≈0.184 (بنزین ≈0.165)؛ با CD0=0.013: 2000 km ≈0.226، 3000 km ≈0.157", "value": {"cd0_011": {"2000km_jeta": 0.265, "3000km_jeta": 0.184, "2000km_avgas": 0.237, "3000km_avgas": 0.165}, "cd0_013": {"2000km_jeta": 0.226, "3000km_jeta": 0.157}}, "unit": "lb/hp/h", "conditions": "باک 52 gal (312 lb avgas / ~348 lb Jet-A)، رزرو 30 min + 10%، W=2050 lb، eta=0.85", "label": "model", "source": 6, "confidence": "med"},
+  {"claim_fa": "در کروز اقتصادی (~200–280 km/h) با CD0=0.013 + Jet-A + BSFC 0.34–0.38: برد بهترین ~3200–3600 km (رزرو شامل)؛ در 600 km/h برد ~1080–1240 km. مبنای فعلی با BSFC 0.46 در 600 km/h ~430 km", "value": {"econ_range_km": {"CD0_013_jet_bfsc038": 3198, "CD0_013_jet_bfsc034": 3586, "base_bfsc046": 1939}, "range_600kmh_km": {"CD0_013_jet_bfsc038": 1081, "CD0_013_jet_bfsc034": 1240, "base_bfsc046": 432}}, "unit": "km", "conditions": "مدل trade_study؛ altitude sweep 8–18k ft، speeds 180–420 km/h؛ رزرو 30min+10%؛ 52 gal؛ Jet-A 348 lb", "label": "model", "source": 6, "confidence": "med"},
+  {"claim_fa": "جرم موتورهای دیزل 230–300 hp حدود 100–190 kg بیش از O-360 است (CD-300 265 kg ≈ +170 kg؛ SR305 ~200 kg ≈ +105 kg) و مستقیماً بار مفید/CG/سازه را تحت تأثیر قرار می‌دهد؛ Rotax 916 با 85.8 kg سبک‌تر است ولی توان پیوستهٔ 137 hp برای 600 km/h و احتمالاً کروز مبنای 191 kt کافی نیست", "value": {"cd300_delta_kg": 170, "sr305_delta_kg": 105, "rotax_cont_hp": 137}, "unit": "kg / hp", "conditions": "مقایسه با جرم مدل O-360=95 kg", "label": "assumption", "source": 1, "confidence": "med"}
+ ],
+ "options": [
+  {"name_fa": "O-360/موتور پیستونی 180–200 hp (حفظ مبنا)", "pros_fa": "سبک، ساده، در دسترس، سازگار با سازه/خنک‌کاری موجود", "cons_fa": "BSFC 0.44–0.50؛ 600 km/h غیرممکن؛ برد 2000 km فقط با کروز اقتصادی", "delta_estimate": "مبنا"},
+  {"name_fa": "دیزل هوایی 230–300 hp (SMA SR305 / CD-300/Centurion)", "pros_fa": "BSFC ~0.32–0.34، سوخت Jet-A، برد بالقوه 3000+ km در کروز اقتصادی؛ توان 600 km/h sprint بالقوه", "cons_fa": "+100..+170 kg وزن، خنک‌کاری/گیربکس/تأمین/هزینه/پیچیدگی؛ Centurion 4.0 283.5 kg؛ نیاز به بازطراحی CG/سازه", "delta_estimate": "BSD ~-25% تا -30% (منبع ثانویه)؛ Δبرد بالقوه +1000..+1500 km (مدل)"},
+  {"name_fa": "Rotax 916 iS توربوشارژ", "pros_fa": "سبک 85.8 kg، توربو تا 23k ft، مدرن/ارزان‌تر", "cons_fa": "توان پیوسته 137 hp؛ برای 600 km/h کافی نیست؛ نیاز به PSRU/ملخ پرسرعت؛ BSFC عددی منتشرنشده", "delta_estimate": "Δتوان پیوسته -43 hp نسبت به O-360؛ برای کروز مرجع محدودکننده (مدل)"},
+  {"name_fa": "هیبرید/الکتریک", "pros_fa": "انعطاف معماری/توزیع توان", "cons_fa": "چگالی انرژی باتری برای 2000 km با 4 سرنشین نامناسب؛ وزن بالا؛ بررسی نشده", "delta_estimate": "نامعلوم/رد اولیه برای برد بلند"}
+ ],
+ "decision_fa": "هیچ موتور امروزی هم‌زمان 600 km/h و 2000 km با 52 gal و محدودیت وزن/سادگی را نمی‌دهد: برای 600 km/h حداقل ~300 hp و CD0≈0.011–0.013 لازم است؛ سپس برد 600 km/h حدود 1100–1750 km می‌شود مگر BSFC≈0.26–0.30 (فراتر از موتورهای فعلی). در کروز اقتصادی، دیزل Jet-A با BSFC 0.34–0.38 و CD0≈0.013 می‌تواند 3200–3600 km بدهد (مدل). پیشنهاد: جداسازی دو نقطهٔ طراحی (اسپرینت سریع در برابر کروز اقتصادی/برد) و تصمیم مالک در ADR؛ ادامهٔ کارت در انتظار دیتاشیت‌های اصلی و تصمیم موتور.",
+ "next_steps_fa": [
+  "خواندن دیتاشیت اصلی موتورها (TAE/SMA/Rotax) برای BSFC/توان پیوسته/ارتفاع بحرانی",
+  "مدل‌سازی CG و سازه برای +100..+170 kg در صورت انتخاب دیزل",
+  "بررسی موتور 200–260 hp سبک‌تر (دیزل/توربو) و امکان جداسازی نقطهٔ طراحی"
+ ],
+ "size_note": "≤20 KB؛ داده‌های ویکی ثانویه؛ دیتاشیت‌ها دانلود نشد"
+}

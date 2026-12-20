@@ -19,3 +19,7 @@
 3. شواهد کلیدی را در `findings` با برچسب و شرط بیاورید؛ گزینه‌ها/نتیجه و گام بعدی را در `decision_fa` و `next_steps_fa` بنویسید.
 4. مسیر فایل را در `evidence` کارت بک‌لاگ اضافه کنید و در پایان `status` را `done` یا `rejected` کنید.
 5. `python new_aircraft\tools\program.py check` را اجرا کنید.
+
+## ممیزی جستجو
+
+هر جستجوی وب یا آرشیو محلی (موفق یا ناموفق) باید یک ردیف JSON در [`SEARCH_AUDIT.jsonl`](SEARCH_AUDIT.jsonl) بگیرد: شناسه، زمان، ابزار، عبارت جستجو، هدف، تعداد نتایج بررسی‌شده، لینک‌ها، تاریخ دسترسی، یادداشت استفاده‌شده و حکم (`used` / `background` / `rejected` / `failed`). جزئیات پروتکل در [`../RESEARCH_EXECUTION_PLAN_FA.md`](../RESEARCH_EXECUTION_PLAN_FA.md) است.

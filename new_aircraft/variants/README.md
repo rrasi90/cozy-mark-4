@@ -25,3 +25,5 @@ python new_aircraft\tools\program.py new-variant --name "alam-lower-drag" --titl
 | شناسه | والد | کارت(ها) | وضعیت | تصمیم | خلاصه |
 |:--|:--|:--|:--|:--|:--|
 | `001-cozy-copy` | baseline | — | reference | accepted (baseline copy) | کپی دقیق و بدون تغییر COZY Mark IV v1؛ نقطهٔ صفر برنامه |
+| [`002-nlf-wing-airfoil`](002-nlf-wing-airfoil/README.md) | 001 | AERO-05, AERO-02 | in_progress | در انتظار G3 (VLM/تریم/استال) | NLF(1)-0416 برای بال: CD پروفیل 2D ۱۲–۱۸٪ کمتر، اما Cm ~۰.۰۴ منفی‌تر |
+| [`003-speed-range-trade`](003-speed-range-trade/README.md) | 001 | PROP-01, PROP-02, AERO-01 | measured | negative/trade — ADR-0005 proposed | هم‌زمانی ۶۰۰ km/h + ۲۰۰۰ km با ۵۲ گالن ممکن نیست؛ جداسازی دو نقطهٔ طراحی |

@@ -1,0 +1,51 @@
+{
+  "schema": "new-aircraft-variant/1",
+  "id": "002-nlf-wing-airfoil",
+  "title_fa": "ایرفویل NLF(1)-0416 برای بال اصلی",
+  "parent": "001-cozy-copy",
+  "status": "in_progress",
+  "created": "2026-12-21",
+  "hypothesis_fa": "جایگزینی E1230 با NLF(1)-0416 در بال اصلی، در Re واقعی 2–9.5M حدود 12–18% CD پروفیل کمتر می‌دهد؛ اگر VLM/تریم/استال کانارد-اول بدون جریمهٔ خالص تأیید شود، ΔCD0≈-0.0009..-0.0011 و توان کروز کمتر می‌شود.",
+  "changes": [
+    {
+      "id": 1,
+      "change_fa": "مقطع بال اصلی: E1230 → NLF(1)-0416 (m-selig.ae.illinois.edu/ads/coord/nlf416.dat)",
+      "reason_fa": "کارت AERO-05/AERO-02؛ کاهش CD پروفیل جریان آرام در Re واقعی",
+      "files": ["new_aircraft/research/data/airfoils/nlf416.dat", "new_aircraft/research/AERO/AERO-05-main-wing-airfoil.json"]
+    },
+    {
+      "id": 2,
+      "change_fa": "تنظیم مجدد زاویهٔ نصب بال/کانارد و بازتوزیع بار تریم (هنوز اعمال نشده؛ پیش‌نیاز گیت G3)",
+      "reason_fa": "NLF صفر-لیفت ~0.6° منفی‌تر و Cm ~0.04 منفی‌تر دارد؛ بدون جبران، تریم/استال بدتر می‌شود",
+      "files": []
+    }
+  ],
+  "research_cards": ["AERO-05", "AERO-02"],
+  "metrics": {
+    "compare_to": "001-cozy-copy",
+    "expected": {
+      "note_fa": "مقادیر expected برچسب مدل/فرض دارند؛ خروجی VLM/DELTA هنوز اجرا نشده.",
+      "CL_cruise_018_0285": {"parent": "CL 0.18–0.285 (191 kt / 70 m/s، Re 2–9.5M)", "variant": "همان CL", "label": "model"},
+      "CD_profile_2d_re5m_cl0285": {"parent": 0.00625, "variant": 0.00511, "delta": -0.00114, "delta_pct": -18.2, "label": "model"},
+      "CD_profile_2d_re2m_cl0285": {"parent": 0.00656, "variant": 0.00578, "delta": -0.00078, "delta_pct": -11.9, "label": "model"},
+      "CD_profile_2d_re9_5m_cl0285": {"parent": 0.00606, "variant": 0.00500, "delta": -0.00106, "delta_pct": -17.5, "label": "model"},
+      "CD0_whole_aircraft_est": {"parent": 0.0187, "variant": 0.0176, "delta": -0.001, "range": [-0.0011, -0.0009], "label": "assumption"},
+      "shaft_hp_at_191kt_8000ft": {"parent": 161.4, "variant": 153.7, "delta": -7.7, "delta_pct": -4.8, "label": "model"},
+      "trim_penalty": {"parent": "Cm ~ -0.061..-0.067", "variant": "Cm ~ -0.101..-0.110 (Δ≈-0.04)", "label": "model"},
+      "CLmax_sampled": {"parent": [1.812, 1.822, 1.849], "variant": [1.712, 1.781, 1.826], "note_fa": "سویپ α تا 10–14°، Re 2/5/9.5M؛ استال کامل بررسی نشده", "label": "model"},
+      "stall_margin": {"verdict": "نامعلوم — نیازمند VLM کانارد-اول"},
+      "SM_CG": {"verdict": "نامعلوم — وابسته به NP/تریم؛ کالیبراسیون STAB-01 لازم است"}
+    },
+    "measured": {
+      "note_fa": "فقط پولار 2D XFoil (Foiley 2.0.0) اجرا شد: Re 2/5/9.5M، Mach 0، Ncrit 9؛ Ncrit 11 برای 5/9.5M؛ Mach 0.5 Re3M. خروجی خام در پوشهٔ موقت است و در مخزن ذخیره نشد؛ خلاصه در یادداشت AERO-05.",
+      "label": "model"
+    },
+    "verdict": "pending — 2D مثبت (CD کمتر 12–18%)، ولی G3 (تریم/استال) و VLM اجرا نشده؛ جریمهٔ Cm منفی‌تر می‌تواند بخشی از سود را مصرف کند"
+  },
+  "artifacts": [
+    "new_aircraft/research/AERO/AERO-05-main-wing-airfoil.json",
+    "new_aircraft/research/data/airfoils/nlf416.dat"
+  ],
+  "decision": "in_progress — NLF(1)-0416 به‌عنوان نامزد اصلی بال برای مطالعهٔ VLM پذیرفته شد؛ پذیرش نهایی مشروط به G3 (تریم کروز نزدیک 0° و استال کانارد-اول) است",
+  "notes_fa": "خروجی‌های 2D مدل هستند نه تست پروازی. جریان آرام به آلودگی/باران/کیفیت سطح حساس است (حساسیت Ncrit 9→11: CD در α2/Re9.5M از 0.0048 به 0.0047 بهبود جزئی). زاویهٔ نصب باید بازتنظیم شود. گام بعد: VLM با پولار NLF و کانارد R1145MS."
+}

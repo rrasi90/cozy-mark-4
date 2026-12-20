@@ -86,6 +86,7 @@ COZY RR قرار نیست «COZY Mark IV با چند درصد بهبود» یا 
 | مسیر | محتوا |
 |:--|:--|
 | [`PROGRAM_PLAN_FA.md`](PROGRAM_PLAN_FA.md) | نقشهٔ راه فازی، دسته‌بندی تحقیق، چرخهٔ کار و گیت‌ها |
+| [`RESEARCH_EXECUTION_PLAN_FA.md`](RESEARCH_EXECUTION_PLAN_FA.md) | پلن اجرایی تحقیق: اهداف RO، حلقهٔ علمی، اولویت دورها، پروتکل ممیزی جستجو |
 | [`requirements.json`](requirements.json) | مأموریت، اهداف تأییدشده، قیود و قواعد ارزیابی |
 | [`EXTERIOR_RESEARCH_FA.md`](EXTERIOR_RESEARCH_FA.md) | صف تحقیق طراحی بیرونی (۱۴ محور)، هواپیماهای مرجع و حوزه‌های بعدی |
 | [`research/`](research/) | یادداشت‌های تحقیق کم‌حجم JSON + [`README.md`](research/README.md) قاعدهٔ ذخیره‌سازی + [`TEMPLATE.json`](research/TEMPLATE.json) |
@@ -113,4 +114,4 @@ python new_aircraft\tools\program.py show-backlog
 python new_aircraft\tools\program.py new-variant --name "lower-drag" --title-fa "کاهش درگ" --card AERO-01 --hypothesis "..."
 ```
 
-گام بعد از آماده‌سازی: شروع فاز اول تحقیق از طراحی بیرونی — طبق [`EXTERIOR_RESEARCH_FA.md`](EXTERIOR_RESEARCH_FA.md) کارت `AERO-05` (پروفیل بال اصلی) یا `AERO-01` (بودجهٔ درگ) — ثبت یادداشت کم‌حجم JSON در `research/` و سپس ساخت واریانت `002` با همان قالب.
+دور ۱ تحقیق (۲۰۲۶-۱۲-21) اجرا شد: یادداشت‌های کم‌حجم `AERO-01` (done)، `AERO-05`، `PROP-01`، `PROP-02` و `STAB-01` در [`research/`](research/) ثبت شدند، همهٔ جستجوها/فراخوانی‌ها در [`research/SEARCH_AUDIT.jsonl`](research/SEARCH_AUDIT.jsonl) ممیزی شدند (۲۰ ردیف)، ابزار [`tools/trade_study.py`](tools/trade_study.py) ساخته شد و دو واریانت `002-nlf-wing-airfoil` و `003-speed-range-trade` ثبت شدند. یافتهٔ کلیدی: ۶۰۰ km/h و ۲۰۰۰ km با ۵۲ گالن و موتورهای امروزی هم‌زمان دست‌یافتنی نیستند؛ [ADR-0005](decisions/0005-split-speed-and-range-design-points.md) (proposed) جداسازی نقطهٔ اسپرینت سرعت و کروز اقتصادی/برد را پیشنهاد می‌کند. گام بعد: تصمیم مالک روی ADR-0005 و سپس VLM/تریم برای NLF(1)-0416 (بستن G3 واریانت 002) و ادامهٔ صف طراحی بیرونی ([`EXTERIOR_RESEARCH_FA.md`](EXTERIOR_RESEARCH_FA.md)) از `AERO-06` (کانارد).

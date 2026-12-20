@@ -1,0 +1,36 @@
+{
+ "schema": "cozy-rr-research/1",
+ "id": "AERO-05",
+ "category": "AERO",
+ "title_fa": "پروفیل آیرودینامیکی بال اصلی — نامزد NLF(1)-0416 در برابر E1230",
+ "status": "in_progress",
+ "updated": "2026-12-21",
+ "sources": [
+  {"title": "UIUC NLF(1)-0416 coordinates", "url": "https://m-selig.ae.illinois.edu/ads/coord/nlf416.dat", "accessed": "2026-12-21", "ref": "NASA/Langley NLF(1)-0416؛ فایل محلی research/data/airfoils/nlf416.dat", "type": "datasheet"},
+  {"title": "AirfoilTools NLF(1)-0416", "url": "http://airfoiltools.com/airfoil/details?airfoil=nlf416-il", "accessed": "2026-12-21", "ref": "هندسه: ضخامت 15.9% در 30.4%، کامبر 2.5% در 34.8%", "type": "site"},
+  {"title": "Foiley a1 E1230 polars", "url": "foiley/analysis_a1/SUMMARY.md", "accessed": "2026-12-21", "ref": "a1_e1230_re2/5/9.5.json؛ Mach 0.5 Re3M", "type": "site"},
+  {"title": "Foiley 2.0.0 XFoil model runs (NLF)", "url": "new_aircraft/research/SEARCH_AUDIT.jsonl#S-0020", "accessed": "2026-12-21", "ref": "6 polar: Re 2/5/9.5M، Mach 0 و 0.5، Ncrit 9 (و 11 برای 5/9.5M)؛ بازه α -4..14", "type": "datasheet"}
+ ],
+ "findings": [
+  {"claim_fa": "هندسه: NLF(1)-0416 ضخامت 15.9% در 30.4% و کامبر 2.5% در 34.8% دارد؛ E1230 حدود 12.3% ضخیم است (max y +0.12325 / -0.05162)", "value": {"nlf_tc": 0.159, "nlf_camber": 0.025, "e1230_tc_approx": 0.123}, "unit": "c", "conditions": "مختصات UIUC/E1230.dat", "label": "published", "source": 2, "confidence": "high"},
+  {"claim_fa": "CD کروز (Re 5M، Ncrit 9) NLF در برابر E1230: CL0.18: 0.00560 vs 0.00674 (−16.9%)؛ CL0.285: 0.00511 vs 0.00625 (−18.2%)؛ CL0.4: 0.00484 vs 0.00580 (−16.6%)؛ CL0.6: 0.00505 vs 0.00603 (−16.3%)", "value": {"CL0.18": [0.00560, 0.00674], "CL0.285": [0.00511, 0.00625], "CL0.40": [0.00484, 0.00580], "CL0.60": [0.00505, 0.00603]}, "unit": "CD", "conditions": "Re 5M, Mach 0، XFoil Ncrit 9؛ [NLF, E1230]", "label": "model", "source": 4, "confidence": "med"},
+  {"claim_fa": "CD کروز (Re 2M / 9.5M): NLF در CL0.285: 0.00578/0.00500 در برابر E1230 0.00656/0.00606 (−11.9% تا −17.5%)", "value": {"Re2M": [0.00578, 0.00656], "Re9.5M": [0.00500, 0.00606]}, "unit": "CD", "conditions": "Mach 0، Ncrit 9، CL 0.285؛ [NLF, E1230]", "label": "model", "source": 4, "confidence": "med"},
+  {"claim_fa": "Cm منفی‌تر NLF حدود −0.101 تا −0.110 در برابر E1230 حدود −0.061 تا −0.067 (Δ≈−0.04): بار تریم کانارد/الویتور بیشتر می‌شود", "value": {"nlf_cm": [-0.110, -0.101], "e1230_cm": [-0.067, -0.061], "delta_approx": -0.04}, "unit": "Cm (c/4)", "conditions": "Re 2–9.5M، CL 0.18–0.6", "label": "model", "source": 4, "confidence": "med"},
+  {"claim_fa": "CLmax در سویپ نمونه (α تا 10–14°): NLF 1.712/1.781/1.826 در برابر E1230 1.812/1.822/1.849 در Re 2/5/9.5M؛ اندکی کمتر و نیازمند بررسی کامل استال", "value": {"nlf_maxcl": [1.712, 1.781, 1.826], "e1230_maxcl": [1.812, 1.822, 1.849]}, "unit": "CLmax", "conditions": "سویپ α -4..14 در گام 1°، Mach 0، Ncrit 9؛ استال کامل/کانارد-اول بررسی نشده", "label": "model", "source": 4, "confidence": "low"},
+  {"claim_fa": "صفر-لیفت NLF حدود 0.55–0.65° منفی‌تر از E1230 است (زاویهٔ نصب بال باید بازتنظیم شود)؛ در α=2°، Re 5M: NLF CL0.717 CD0.0053 در برابر E1230 CL≈0.598 CD≈0.0060 (NLF در زاویهٔ یکسان لیفت بیشتر و درگ کمتر دارد)", "value": {"zero_lift_shift_deg": -0.6, "alpha2_nlf": [0.717, 0.0053], "alpha2_e1230_approx": [0.598, 0.0060]}, "unit": "deg / [CL, CD]", "conditions": "Re 5M، Mach 0، Ncrit 9؛ [CL, CD]؛ E1230 از درون‌یابی پولار a1", "label": "model", "source": 4, "confidence": "med"},
+  {"claim_fa": "اثر تراکم‌پذیری: Mach 0.5، Re 3M، α=2°: NLF CL0.830 CD0.0065 در برابر E1230 CL0.701 CD0.0075؛ حساسیت Ncrit 11 NLF در α2 / Re 5M و 9.5M: CD 0.0052 / 0.0047", "value": {"nlf_m05": {"CL": 0.830, "CD": 0.0065}, "e1230_m05": {"CL": 0.701, "CD": 0.0075}, "nlf_n11_cd_alpha2": {"Re5M": 0.0052, "Re9.5M": 0.0047}}, "unit": "mixed", "conditions": "Mach 0.5، α=2°؛ Ncrit 11 for sensitivity", "label": "model", "source": 4, "confidence": "med"},
+  {"claim_fa": "تعمیم به کل هواپیما (فرض: سهم پروفیل بال ~70% از 0.0086): ΔCD0≈−0.0009 تا −0.0011 (بهبود ~5% CD0)؛ جریمهٔ تریم Cm منفی‌تر می‌تواند بخشی از آن را تا انجام VLM/تریم کم کند", "value": {"delta_cd0_est": [-0.0011, -0.0009], "percent_of_cd0": "-5% تا -6%"}, "unit": "CD0", "conditions": "برون‌یابی مدل 2D به CD0=0.0187؛ بدون VLM/تریم/استال", "label": "assumption", "source": 4, "confidence": "low"}
+ ],
+ "options": [
+  {"name_fa": "NLF(1)-0416 برای بال اصلی", "pros_fa": "کاهش CD کروز 2D 12–18% در Re واقعی؛ ضخامت 15.9% اجازهٔ سازهٔ مشابه/کمی سبک‌تر می‌دهد؛ CLmax قابل‌قبول در نمونه", "cons_fa": "Cm منفی‌تر (تریم سنگین‌تر)؛ CLmax کمی پایین‌تر در سویپ؛ حساسیت جریان آرام به آلودگی/باران و کیفیت سطح؛ نیاز به تنظیم مجدد incidence", "delta_estimate": "ΔCD0≈−0.0009..−0.0011 (مدل)؛ Δتریم نامعلوم تا VLM"},
+  {"name_fa": "حفظ E1230", "pros_fa": "مدل/تریم/استال کالیبره‌شده؛ ریسک کمتر", "cons_fa": "CD بالاتر؛ اهداف 600 km/h و برد دشوارتر", "delta_estimate": "مبنا"},
+  {"name_fa": "ایرفویل جریان آرام دیگر (SHM-1/NASA/Langley یا مقطع نازک‌تر)", "pros_fa": "گزینهٔ مقایسه برای Cm/CLmax", "cons_fa": "نیاز به تولید پولار و VLM؛ هنوز بررسی نشده", "delta_estimate": "بررسی نشده"}
+ ],
+ "decision_fa": "NLF(1)-0416 نامزد اصلی بال اصلی است ولی هنوز پذیرفته نشده: بهبود 2D کروز 12–18% CD روشن است، اما Cm منفی‌تر (~−0.04) بار تریم را بالا می‌برد و CLmax/استال کانارد-اول باید در VLM و با incidence اصلاح‌شده بررسی شود. وضعیت کارت: in_progress تا G3 (تریم/استال) بسته شود؛ واریانت 002 برای این تغییر ثبت شد.",
+ "next_steps_fa": [
+  "اجرای VLM Foiley با پولار NLF برای بال + کانارد R1145MS و تنظیم incidence جهت تریم 0° و استال کانارد-اول",
+  "محاسبهٔ خالص ΔCD0 با احتساب تریم اضافی کانارد",
+  "حساسیت به Ncrit/آلودگی سطح و مقایسه با یک نامزد دوم (مثلاً مقطع نازک‌تر جریان آرام)"
+ ],
+ "size_note": "≤20 KB؛ خروجی خام Foiley در پوشهٔ موقت؛ فقط خلاصه"
+}
