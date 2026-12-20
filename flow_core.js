@@ -7,7 +7,7 @@
 //     ailerons, canard, elevators, winglets and split rudders
 //   * slender-body source line along the fuselage/canopy for displacement
 //   * pusher-propeller slipstream (axial jet + swirl) when the prop is spinning
-//   * local nosewheel-steering wake
+//   * local nosewheel-steering wake (suppressed when the nose gear is retracted)
 // The linear system is re-solved on every parameter change; the velocity
 // field is evaluated directly (streamlines) or from a coarse precomputed
 // grid with trilinear interpolation (smoke particles).
@@ -520,8 +520,8 @@ function createCozyFlow(geom) {
         }
       }
     }
-    // nosewheel steering local wake
-    if (opts && Math.abs(opts.noseDeg) > 3) {
+    // nosewheel steering local wake — only when the nose gear is down
+    if (opts && !opts.gearUp && Math.abs(opts.noseDeg) > 3) {
       const gx = geom.gear.nose_x_ft, gy = 0.55;
       const dx = px - gx;
       if (dx > 0.15 && dx < 6.5) {

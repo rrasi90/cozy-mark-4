@@ -21,7 +21,11 @@ Everything is a closed solid in the .foiley project:
     (twist from 74 in pitch), blades clear of the spinner.
   * Landing gear - airfoil-section main struts, wheelpants + 500x5 tyres,
     nose strut + wheel/pant, all triangulated solids; the retractable nose
-    gear is manual (hand crank on the instrument panel) in the standard plans.
+    gear is manual in the standard plans: a hand crank on the centre
+    instrument panel, ratchet drum, NG-61 torque tube, coupling/over-center
+    block and nose spur/worm gears modelled as triangulated solids (separate
+    fuse, 1.0 kg carved from the 6.0 kg nose-gear closure; gross mass/CG
+    unchanged).  Electric nose lift (Wilhelmson/Orr) is an aftermarket option.
   * Masses - structure in wing/fuse masses + engine, fuel (52 US gal split
     left/right at the POH W&B arm FS 103 in), 4 occupants, baggage, and a
     detailed interior/internal-systems breakdown from cozy_design_spec.json
@@ -333,6 +337,89 @@ def brake_tris(center, disc_r, side):
     return tris
 
 
+def rod_tris(p0, p1, r, npts=10, r1=None):
+    """Closed cylinder (rod) between two 3D points with end caps."""
+    p0 = tuple(float(v) for v in p0)
+    p1 = tuple(float(v) for v in p1)
+    t = _norm(_sub(p1, p0))
+    ref = (0.0, 1.0, 0.0) if abs(t[1]) < 0.9 else (1.0, 0.0, 0.0)
+    u = _norm(_cross(t, ref))
+    v = _cross(t, u)
+    rr1 = r if r1 is None else r1
+    rings = []
+    for p, rr in ((p0, r), (p1, rr1)):
+        ring = []
+        for k in range(npts):
+            a = 2.0 * math.pi * k / npts
+            ca, sa = math.cos(a), math.sin(a)
+            ring.append(tuple(p[j] + rr * (ca * u[j] + sa * v[j]) for j in range(3)))
+        rings.append(ring)
+    return loft_tris(rings)
+
+
+def box_tris(cx, cy, cz, hx, hy, hz):
+    """Closed axis-aligned box with half-sizes hx, hy, hz."""
+    pts = [(cx + sx * hx, cy + sy * hy, cz + sz * hz)
+           for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+    # index = (sx>0)*4 + (sy>0)*2 + (sz>0)
+    quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1),
+             (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    tris = []
+    for a, b, c, d in quads:
+        tris.append((pts[a], pts[b], pts[c]))
+        tris.append((pts[a], pts[c], pts[d]))
+    if signed_volume(tris) < 0:
+        tris = [(a, c, b) for a, b, c in tris]
+    return tris
+
+
+def nose_retract_tris(pn, lg):
+    """Manual nose-gear retraction mechanism (standard plans): hand crank +
+    ratchet on the centre instrument panel, NG-61 torque tube down the nose,
+    coupling/over-center block and nose-gear spur/worm gears.  Positions come
+    from cozy_design_spec.json (panel.nose_gear_crank, landing_gear.nose_retract);
+    geometry is an approximate derivation, not a plan-exact mechanism."""
+    nc = pn["nose_gear_crank"]
+    cxp = pn["x_front"] * FT
+    y, z = nc["y"] * FT, nc["z"] * FT
+    hy_g, hz_g = nc["handle_y"] * FT, nc["handle_z"] * FT
+    knob_x = nc["knob_x"] * FT
+    rx0, rx1 = nc["ratchet_x0"] * FT, nc["ratchet_x1"] * FT
+    rr = nc["ratchet_radius"] * FT
+    t1 = tuple(v * FT for v in nc["torque_tube_end"])
+    hub_x = cxp - 0.08 * FT
+    tris = []
+    # panel bearing block + crank shaft through the IP
+    tris += box_tris(cxp + 0.035 * FT, y, z, 0.035 * FT, 0.06 * FT, 0.06 * FT)
+    hub = (hub_x, y, z)
+    tris += rod_tris(hub, (rx1, y, z), 0.022 * FT, 8)
+    # crank arm + grip/knob
+    arm_end = (hub_x, hy_g, hz_g)
+    tris += rod_tris(hub, arm_end, 0.020 * FT, 6)
+    tris += rod_tris(arm_end, (knob_x, hy_g, hz_g), 0.030 * FT, 8)
+    # ratchet drum (locks the crank up/down)
+    tris += rod_tris((rx0, y, z), (rx1, y, z), rr, 16)
+    # NG-61 torque tube from the ratchet to the nose compartment
+    t0 = (rx1, y, z)
+    tris += rod_tris(t0, t1, 0.028 * FT, 8)
+    # coupling / over-center block at the torque-tube nose end
+    tris += box_tris(t1[0], t1[1], t1[2], 0.05 * FT, 0.05 * FT, 0.05 * FT)
+    # nose-gear spur gear on the hinge axis + worm/pinion on the tube axis
+    ret = lg["nose_retract"]
+    hx, hy, hz = (ret["hinge_x_ft"] * FT, ret["hinge_y_ft"] * FT,
+                  ret["hinge_z_ft"] * FT)
+    tris += rod_tris((hx, hy - 0.035 * FT, hz), (hx, hy + 0.035 * FT, hz),
+                     0.17 * FT, 20)
+    tris += rod_tris((t1[0] + 0.05 * FT, 0.0, t1[2] - 0.02 * FT),
+                     (t1[0] - 0.07 * FT, 0.0, t1[2] - 0.20 * FT),
+                     0.065 * FT, 12)
+    # over-center down-lock link from the coupling to the nose strut
+    tris += rod_tris((t1[0], 0.0, t1[2] - 0.05 * FT), (hx, 0.0, hz - 0.16 * FT),
+                     0.030 * FT, 8)
+    tris += box_tris(hx + 0.02 * FT, 0.0, hz, 0.07 * FT, 0.09 * FT, 0.05 * FT)
+    return tris
+
+
 def build(src: Path, ballast_x: float):
     spec = json.loads((src / "cozy_design_spec.json").read_text(encoding="utf-8"))
     g = spec["corrected_geometry"]
@@ -525,7 +612,12 @@ def build(src: Path, ballast_x: float):
     ntris += hub_tris(nwc, NOSE_RIM, NOSE_W, +1)
     ntris += pant_loft((nwc[0], 0.0, nwc[2] + 0.07*FT), length=1.7*FT,
                        hw=0.20*FT, hh=0.42*FT)
-    fuses.append(fuse_from_tris("Nose gear (extended) + wheel", ntris, 6.0))
+    # 6.0 kg nose-gear closure split 5.0 kg gear+wheel / 1.0 kg manual retract
+    # mechanism so the gross mass and trimmed CG stay unchanged.
+    fuses.append(fuse_from_tris("Nose gear (extended) + wheel", ntris, 5.0))
+    fuses.append(fuse_from_tris(
+        "Manual nose-gear retract (crank + ratchet + NG-61)", 
+        nose_retract_tris(pn, lg), 1.0))
 
     # ---- masses -------------------------------------------------------------
     pr = g["propulsion"]; ie = g["internal_envelopes"]
@@ -556,6 +648,13 @@ def build(src: Path, ballast_x: float):
                              "3-blade pusher prop. Fully volumetric: triangulated "
                              "fuselage/cowl/spinner loft, prop blades, landing gear with "
                              "wheelpants; thick wings on Eppler 1230 / Roncz R1145MS. "
+                             "Nose gear retracts manually in the standard plans: hand crank "
+                             "+ ratchet on the centre instrument panel, NG-61 torque tube, "
+                             "coupling/over-center lock and nose spur/worm gears are modelled "
+                             "as a separate solid fuse (1.0 kg carved from the 6.0 kg nose-gear "
+                             "closure; gross mass/CG unchanged). On the ground the nose must be "
+                             "held up by hand - never crank with weight on the nose wheel; the "
+                             "electric nose lift (Wilhelmson/Orr) is an aftermarket option. "
                              "Built from the DXF loft in this repository; see README.md."),
              "wings": wings, "fuses": fuses, "point_masses": points}
     return {"format": 2, "name": "COZY Mark IV", "foils": foils,

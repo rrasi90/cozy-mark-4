@@ -243,6 +243,33 @@
         </div>
       </div>
 
+      <!-- Manual Nose Gear: hand crank + ratchet + over-center lock -->
+      <div class="section" id="noseGearSection">
+        <div class="section-title">
+          <span>ارابهٔ دماغهٔ دستی (Hand Crank + NG-61)</span>
+          <span style="font-size:10.5px;color:#38bdf8" id="gearStatus">باز و قفل over-center</span>
+        </div>
+        <div style="font-size:10.5px;color:var(--muted);line-height:1.65;margin-bottom:8px">
+          در پلن استاندارد Cozy Mark IV ارابهٔ دماغه با <strong>دستهٔ چرخشی روی مرکز داشبورد</strong> جمع می‌شود:
+          دسته ← رچت ← میل گشتاور NG-61 ← چرخ‌دندهٔ سیبکی/حلزونی و کوپلینگ over-center روی استرت.
+          رچت دسته را در حالت بالا و پایین قفل می‌کند و قفل over-center ارابه را در حالت باز نگه می‌دارد.
+          روی زمین باید دماغه را دستی بالا نگه داشت و <strong>با وزن روی چرخ دماغه دسته را نچرخاند</strong>.
+          بالابر الکتریکی (Wilhelmson/Orr) و سوئیچ ارابهٔ N83MZ نصب بعدازفروش است، نه بخشی از پلن استاندارد.
+          نسبت ۳ دور دسته به ۱۰۰ درجهٔ جمع‌شدن، نمایشی/تقریبی برای همین مدل است.
+        </div>
+        <div class="slider-row">
+          <div class="slider-lbl"><span>چرخش دستهٔ دستی (دور)</span><span class="val" id="valCrank">0.00 دور</span></div>
+          <input type="range" id="slCrank" min="0" max="3" value="0" step="0.05">
+        </div>
+        <div class="btn-grid" style="margin-bottom:8px">
+          <button class="pill" id="btnGearUp">جمع کردن (Crank Up)</button>
+          <button class="pill" id="btnGearDown">باز کردن (Crank Down)</button>
+        </div>
+        <label style="font-size:11px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px;line-height:1.5">
+          <input type="checkbox" id="cbGearWeight"> وزن روی چرخ دماغه است (زمین) — قفل ایمنی دسته
+        </label>
+      </div>
+
       <!-- Live Flow Readout (VLM) -->
       <div class="section" id="flowReadoutSection">
         <div class="section-title">
@@ -55140,7 +55167,7 @@ try {
 // ورودی یکتای حل‌گر؛ همهٔ اسلایدرها/کلیدها این شیء را به‌روز می‌کنند.
 const flowInput = {
   alphaDeg: 0, wingInc: 0.5, elevDeg: 0, ailDeg: 0, rudDeg: 0,
-  propOn: true, noseDeg: 0,
+  propOn: true, noseDeg: 0, gearUp: false,
 };
 let flowResult = null;
 let flowRefreshPending = false;
@@ -55167,7 +55194,7 @@ function rebuildSolverStreamlines() {
   flowLines.length = 0;
   if (!cozyFlow) return;
   const aRad = flowInput.alphaDeg * Math.PI / 180;
-  const opts = { propOn: flowInput.propOn, noseDeg: flowInput.noseDeg };
+  const opts = { propOn: flowInput.propOn, noseDeg: flowInput.noseDeg, gearUp: flowInput.gearUp };
   const v = [0, 0, 0];
   const X0 = -13, X1 = 27, STEP = 0.28;
   for (const [y0, z0] of streamlineSeeds) {
@@ -55301,7 +55328,7 @@ function refreshFlow() {
   }
   if (flowOn) {
     // شبکهٔ سرعت به گاماهای پنل‌ها (از همین حل) وابسته است؛ با هر تغییر بازسازی می‌شود
-    cozyFlow.buildGrid({ propOn: flowInput.propOn, noseDeg: flowInput.noseDeg });
+    cozyFlow.buildGrid({ propOn: flowInput.propOn, noseDeg: flowInput.noseDeg, gearUp: flowInput.gearUp });
     rebuildSolverStreamlines();
   }
   updateFlowReadout();
@@ -55447,7 +55474,8 @@ for (const key of Object.keys(groupLabels)) {
 }
 
 const allMeshes = [];
-const controlParts = { elevator: [], aileron: [], rudder: [], prop: [], nosewheel: [] };
+const controlParts = { elevator: [], aileron: [], rudder: [], prop: [], nosewheel: [], crank: [] };
+const gearRetractParts = [];   // لولاهای جمع‌شدن ارابهٔ دماغه (دستی)
 // نکته: هر نوع کنترل جدید در build_aircraft_html.py باید همین‌جا هم کلید داشته باشد،
 // وگرنه controlParts[type].push خطای undefined می‌دهد و کل اسکریپت از کار می‌افتد.
 
@@ -55483,18 +55511,42 @@ for (const m of DATA.meshes) {
   const moveToWingPivot = isMainWing || isAileron;
   const targetParent = moveToWingPivot ? wingIncPivot : parentGroup;
 
+  // لایهٔ جمع‌شدن ارابه (retract) بیرون از لایهٔ فرمان چرخ (steering) قرار می‌گیرد
+  let pivotParent = targetParent;
+  let retractPivot = null;
+  if (m.retract) {
+    retractPivot = new THREE.Group();
+    retractPivot.position.set(m.retract.pivot[0], m.retract.pivot[1], m.retract.pivot[2]);
+    targetParent.add(retractPivot);
+    gearRetractParts.push({
+      pivot: retractPivot,
+      axis: new THREE.Vector3(m.retract.axis[0], m.retract.axis[1], m.retract.axis[2]).normalize(),
+      sign: (m.retract.sign == null ? 1 : m.retract.sign),
+      maxDeg: m.retract.maxDeg || 100,
+    });
+    pivotParent = retractPivot;
+  }
   if (m.pivot && m.axis && m.control) {
-    // Wrap in a pivot group centered at the hinge/hub point
+    // Wrap in a pivot group centered at the hinge/hub point (inside retract group if present)
     const piv = new THREE.Group();
-    piv.position.set(m.pivot[0], m.pivot[1], m.pivot[2]);
+    if (m.retract) {
+      piv.position.set(
+        m.pivot[0] - m.retract.pivot[0],
+        m.pivot[1] - m.retract.pivot[1],
+        m.pivot[2] - m.retract.pivot[2]
+      );
+    } else {
+      piv.position.set(m.pivot[0], m.pivot[1], m.pivot[2]);
+    }
     mesh.position.set(-m.pivot[0], -m.pivot[1], -m.pivot[2]);
     piv.add(mesh);
-    targetParent.add(piv);
+    pivotParent.add(piv);
     if (moveToWingPivot) wingIncMoved.push({ obj: piv, group: m.group, hidden: !!m.hiddenByDefault });
     const axisVec = new THREE.Vector3(m.axis[0], m.axis[1], m.axis[2]).normalize();
     controlParts[m.control.type].push({ pivot: piv, axis: axisVec, sign: m.control.sign });
   } else {
-    targetParent.add(mesh);
+    if (m.retract) mesh.position.set(-m.retract.pivot[0], -m.retract.pivot[1], -m.retract.pivot[2]);
+    pivotParent.add(mesh);
     if (moveToWingPivot) wingIncMoved.push({ obj: mesh, group: m.group, hidden: !!m.hiddenByDefault });
   }
 }
@@ -55812,6 +55864,83 @@ slNose.addEventListener('input', () => {
   scheduleFlowRefresh();
 });
 
+// ارابهٔ دماغهٔ دستی: دستهٔ چرخشی داشبورد + رچت + میل گشتاور NG-61 + قفل over-center
+// (نسبت ۳ دور دسته به ۱۰۰ درجهٔ جمع‌شدن نمایشی/تقریبی است؛ بالابر الکتریکی بعدازفروش است.)
+const GC = DATA.meta.gearControl || { turnsFull: 3, maxRetractDeg: 100 };
+const slCrank = document.getElementById('slCrank');
+const cbGearWeight = document.getElementById('cbGearWeight');
+let gearCrankTurns = 0, gearRetractDeg = 0, gearWeightOnWheel = false, gearWarning = '';
+
+function gearStateLabel() {
+  const eps = 0.02;
+  if (gearWeightOnWheel) return ['وزن روی چرخ — قفل ایمنی دسته', '#fbbf24'];
+  if (gearCrankTurns <= eps) return ['باز و قفل over-center (Down & Locked)', '#86efac'];
+  if (gearCrankTurns >= GC.turnsFull - eps) return ['جمع‌شده و قفل رچت بالا (Up & Locked)', '#38bdf8'];
+  return ['در حال حرکت — رچت درگیر (In Transit)', '#fbbf24'];
+}
+function updateGearUI(syncSlider) {
+  if (syncSlider) slCrank.value = gearCrankTurns.toFixed(2);
+  document.getElementById('valCrank').textContent = `${gearCrankTurns.toFixed(2)} از ${GC.turnsFull.toFixed(1)} دور`;
+  const [txt, col] = gearStateLabel();
+  const el = document.getElementById('gearStatus');
+  el.textContent = gearWarning || txt;
+  el.style.color = col;
+  el.title = txt;
+}
+function applyCrankMechanism(turns) {
+  const t = Math.max(0, Math.min(GC.turnsFull, Number(turns) || 0));
+  gearCrankTurns = t;
+  gearRetractDeg = (t / GC.turnsFull) * GC.maxRetractDeg;
+  // دستهٔ چرخشی: هر دور = ۳۶۰ درجه حول محور میل دسته (project X / Three X)
+  setControlAngle('crank', t * 360);
+  for (const item of gearRetractParts) {
+    // منفی حول محور عرضی = چرخش استرت/چرخ به جلو و بالا (جمع‌شدن در دماغه)
+    const rot = THREE.MathUtils.degToRad(-gearRetractDeg);
+    item.pivot.quaternion.setFromAxisAngle(item.axis, rot);
+  }
+  // با جمع‌شدن ارابه، بیداروی چرخ دماغه در حل‌گر جریان اعمال نمی‌شود
+  flowInput.gearUp = gearRetractDeg > 45;
+  scheduleFlowRefresh();
+  updateGearUI(true);
+}
+function requestCrankTurns(turns) {
+  if (gearWeightOnWheel) {
+    gearWarning = 'قفل ایمنی: ابتدا دماغه را دستی بلند کنید (وزن روی چرخ نباشد)';
+    updateGearUI(true);
+    return;
+  }
+  gearWarning = '';
+  applyCrankMechanism(turns);
+}
+slCrank.addEventListener('input', () => {
+  if (gearWeightOnWheel) {
+    requestCrankTurns(gearCrankTurns);
+    return;
+  }
+  requestCrankTurns(Number(slCrank.value));
+});
+document.getElementById('btnGearUp').addEventListener('click', () => requestCrankTurns(GC.turnsFull));
+document.getElementById('btnGearDown').addEventListener('click', () => requestCrankTurns(0));
+cbGearWeight.addEventListener('change', () => {
+  gearWeightOnWheel = cbGearWeight.checked;
+  if (gearWeightOnWheel) {
+    // با بار روی چرخ، ارابه باید باز و قفل over-center باشد؛ چرخاندن دسته ممنوع است
+    gearWarning = '';
+    applyCrankMechanism(0);
+    gearWarning = 'وزن روی چرخ است — Safety: دماغه را دستی بلند کنید تا دسته آزاد شود';
+  } else {
+    gearWarning = '';
+  }
+  updateGearUI(true);
+});
+function resetNoseGear() {
+  gearWeightOnWheel = false;
+  cbGearWeight.checked = false;
+  gearWarning = '';
+  applyCrankMechanism(0);
+}
+applyCrankMechanism(0);
+
 // زاویه نصب بال و زاویه حمله: بدنه حول محور بال می‌چرخد و جریان واقعی از حل‌گر می‌آید
 const slInc = document.getElementById('slInc');
 const slAoa = document.getElementById('slAoa');
@@ -55860,13 +55989,14 @@ document.getElementById('btnResetCtrl').addEventListener('click', () => {
   if (typeof slNose !== 'undefined') {
     slNose.value = 0; document.getElementById('valNose').textContent = '0°'; setNoseAngle(0);
   }
+  if (typeof resetNoseGear === 'function') resetNoseGear();
   if (typeof slInc !== 'undefined') {
     slInc.value = 0.5; slAoa.value = 0;
     document.getElementById('valInc').textContent = '0.5°';
     document.getElementById('valAoa').textContent = '0°';
     wingIncidence = 0.5; flowAlpha = 0;
   }
-  Object.assign(flowInput, { elevDeg: 0, ailDeg: 0, rudDeg: 0, noseDeg: 0, alphaDeg: 0, wingInc: 0.5 });
+  Object.assign(flowInput, { elevDeg: 0, ailDeg: 0, rudDeg: 0, noseDeg: 0, alphaDeg: 0, wingInc: 0.5, gearUp: false });
   applyAoaIncidence();
   refreshFlow();
 });
@@ -55875,8 +56005,16 @@ document.getElementById('btnResetCtrl').addEventListener('click', () => {
 applyAoaIncidence();
 refreshFlow();
 window.__cozyDebug = {
-  aircraft, wingIncPivot, flowGroup, groupNodes, controlParts, allMeshes,
+  aircraft, wingIncPivot, flowGroup, groupNodes, controlParts, allMeshes, gearRetractParts,
   get flowOn() { return flowOn; },
+  get gear() {
+    return {
+      crankTurns: gearCrankTurns, retractDeg: gearRetractDeg,
+      weightOnWheel: gearWeightOnWheel, gearUp: flowInput.gearUp,
+      turnsFull: GC.turnsFull, maxRetractDeg: GC.maxRetractDeg,
+    };
+  },
+  setGearTurns: requestCrankTurns, resetNoseGear,
 };
 
 // ---------------------------------------------------------------------------

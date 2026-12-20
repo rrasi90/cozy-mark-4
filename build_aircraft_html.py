@@ -544,6 +544,7 @@ def add_interior_parts(meshes, spec, cg, body_secs, canopy_secs, w_secs, wing_z,
     # manual nose-gear retract: hand crank on centre IP, ratchet + NG-61 torque tube to nose gear
     nc = pn["nose_gear_crank"]
     cxp = pn["x_front"]
+    crank_start = len(meshes)
     _add_rod(meshes, "بلبرینگ دستهٔ ارابه دماغه", "interior", "engine_metal",
              (cxp + 0.01, nc["y"], nc["z"]), (cxp + 0.06, nc["y"], nc["z"]), 0.045, n=10)
     _add_rod(meshes, "میل دستهٔ دستی ارابه دماغه", "interior", "polished_metal",
@@ -563,6 +564,14 @@ def add_interior_parts(meshes, spec, cg, body_secs, canopy_secs, w_secs, wing_z,
     _add_box(meshes, "کوپلینگ/اورسنتر ارابه دماغه", "interior", "engine_metal",
              nc["torque_tube_end"][0] - 0.05, nc["torque_tube_end"][0] + 0.05,
              -0.05, 0.05, nc["torque_tube_end"][2] - 0.05, nc["torque_tube_end"][2] + 0.05)
+    # crank arm + grip + ratchet drum rotate with the panel shaft (type 'crank')
+    crank_hub = to_three(cxp - 0.08, nc["y"], nc["z"])
+    for mi in range(crank_start, len(meshes)):
+        if "بازوی دستهٔ" in meshes[mi]["name"] or "گریپ دستهٔ" in meshes[mi]["name"] \
+                or "رچت دستهٔ" in meshes[mi]["name"]:
+            meshes[mi]["pivot"] = crank_hub
+            meshes[mi]["axis"] = [1.0, 0.0, 0.0]   # crank shaft = project X
+            meshes[mi]["control"] = {"type": "crank", "sign": 1}
     _add_rod(meshes, "سوئیچ ترمز فرود", "interior", "control_accent",
              (cxp - 0.01, nc["landing_brake_switch_y"], nc["landing_brake_switch_z"]),
              (cxp - 0.07, nc["landing_brake_switch_y"], nc["landing_brake_switch_z"] + 0.04), 0.016, n=6)
@@ -1173,6 +1182,14 @@ def build_aircraft_data():
         ))
 
     # چرخ دماغه با Pivot عمودی (قابل چرخش حول محور Z از مرکز استرت) — تایر واقعی 10x3.50-4
+    # + کینماتیک جمع‌شدن دستی حول لولای بالای استرت (محور عرضی؛ forward/up)
+    ret = lg["nose_retract"]
+    nose_retract_meta = {
+        "pivot": to_three(ret["hinge_x_ft"], ret["hinge_y_ft"], ret["hinge_z_ft"]),
+        "axis": [0.0, 0.0, 1.0],   # project +Y (lateral) -> Three Z
+        "maxDeg": ret["max_angle_deg"],
+        "sign": -1.0,              # منفی حول +Z سه‌بعدی = چرخش به جلو/بالا
+    }
     nose_mesh_start = len(meshes)
     add_wheel_and_pant("دماغه", lg["nose_x_ft"], 0.0, lg["nose_wheel_diameter_ft"], 1.30)
     for mi in range(nose_mesh_start, len(meshes)):
@@ -1191,6 +1208,8 @@ def build_aircraft_data():
         "پایه ارابه فرود دماغه", "gear", "dark_carbon",
         nose_strut_rings, cap_start=True, cap_end=True,
     ))
+    for mi in range(nose_mesh_start, len(meshes)):
+        meshes[mi]["retract"] = dict(nose_retract_meta)
 
     # Main gear wheels + swept fiberglass bow legs
     main_z0 = lg["main_wheel_diameter_ft"] / 2.0
@@ -1303,6 +1322,11 @@ def build_aircraft_data():
         },
         "interior": spec["interior"]["spec_rows"],
         "interiorNote": spec["interior"]["note"],
+        "gearControl": {
+            "turnsFull": spec["interior"]["geometry"]["panel"]["nose_gear_crank"]["crank_turns_full"],
+            "maxRetractDeg": cg["landing_gear"]["nose_retract"]["max_angle_deg"],
+            "hinge": list(nose_retract_meta["pivot"]),
+        },
         "cg_envelope": {
             "fwd_x": fc_data["cg_envelope"]["approved_forward_x_ft"],
             "aft_x": fc_data["cg_envelope"]["approved_aft_x_ft"],

@@ -1,21 +1,21 @@
 # فهرست COZY_ALL_TEXT_FOR_AI.md
 
-- اسناد یکتا: 306 | تکراری حذف‌شده: 106 | مجموع نویسه: 41,243,446
+- اسناد یکتا: 306 | تکراری حذف‌شده: 106 | مجموع نویسه: 41,347,506
 
 1. `airfoil/e1230.dat` — DAT — 1,520 نویسه
 2. `airfoil/r1145ms.dat` — DAT — 3,729 نویسه
 3. `body_loft.json` — JSON — 10,409 نویسه
 4. `build_ai_singlefile.py` — PY — 7,095 نویسه
-5. `build_aircraft_html.py` — PY — 57,986 نویسه
+5. `build_aircraft_html.py` — PY — 59,134 نویسه
 6. `canopy_loft.json` — JSON — 2,345 نویسه
 7. `complete_all_phases.py` — PY — 13,193 نویسه
-8. `COMPLETE_PLAN_FA.md` — MD — 33,803 نویسه
+8. `COMPLETE_PLAN_FA.md` — MD — 34,727 نویسه
 9. `complete_remaining_phases.py` — PY — 15,423 نویسه
 10. `COZY3V_digitized.json` — JSON — 217,817 نویسه
-11. `cozy_design_spec.json` — JSON — 32,457 نویسه
-12. `cozy_mark4_view.html` — HTML — 1,113 نویسه
+11. `cozy_design_spec.json` — JSON — 33,377 نویسه
+12. `cozy_mark4_view.html` — HTML — 1,839 نویسه
 13. `Cozy_MKIV_M-Sup_1.2_Draft.pdf` — PDF — 2,356 نویسه
-14. `COZY_REFERENCE_DATA.md` — MD — 13,678 نویسه
+14. `COZY_REFERENCE_DATA.md` — MD — 14,536 نویسه
 15. `digitize_dxf.py` — PY — 14,335 نویسه
 16. `dimensions.json` — JSON — 38,368 نویسه
 17. `DIMENSIONS.md` — MD — 17,271 نویسه
@@ -77,10 +77,10 @@
 73. `foiley/analysis_t5_sideslip.json` — JSON — 2,560,365 نویسه
 74. `foiley/analysis_t7_stability.json` — JSON — 968,238 نویسه
 75. `foiley/analysis_t9_trimmed.json` — JSON — 1,984,785 نویسه
-76. `foiley/build_cozy_mk4.py` — PY — 25,711 نویسه
+76. `foiley/build_cozy_mk4.py` — PY — 29,986 نویسه
 77. `foiley/COMPARISON_vs_flight_data.md` — MD — 6,082 نویسه
 78. `foiley/cozy_mark4.avl` — AVL — 4,466 نویسه
-79. `foiley/cozy_mark4.foiley` — FOILEY — 1,918,088 نویسه
+79. `foiley/cozy_mark4.foiley` — FOILEY — 2,005,034 نویسه
 80. `foiley/cozy_mark4.mass` — MASS — 275 نویسه
 81. `foiley/cozy_mark4.xml` — XML — 15,808 نویسه
 82. `foiley/E1230.dat` — DAT — 1,853 نویسه
@@ -90,7 +90,7 @@
 86. `foiley/E1230L_(rudder).dat` — DAT — 1,872 نویسه
 87. `foiley/R1145MS.dat` — DAT — 3,442 نویسه
 88. `foiley/R1145MS_(elevator).dat` — DAT — 3,453 نویسه
-89. `foiley/README.md` — MD — 5,521 نویسه
+89. `foiley/README.md` — MD — 6,316 نویسه
 90. `make_offline_viewer.py` — PY — 3,253 نویسه
 91. `make_offline_viewer2.py` — PY — 3,141 نویسه
 92. `manuals_archive/cad_templates/3_8_tables.pdf` — PDF — 1,278 نویسه
@@ -240,9 +240,9 @@
 236. `phase_completion/p3_climb_bemt_table.csv` — CSV — 504 نویسه
 237. `phase_completion/p5_performance_tables.csv` — CSV — 1,526 نویسه
 238. `phase_completion/provenance_I2.csv` — CSV — 424 نویسه
-239. `phase_completion/remaining_phases_summary.json` — JSON — 4,689 نویسه
+239. `phase_completion/remaining_phases_summary.json` — JSON — 4,690 نویسه
 240. `PLAN.md` — MD — 6,924 نویسه
-241. `README.md` — MD — 11,333 نویسه
+241. `README.md` — MD — 11,737 نویسه
 242. `render_dxf_preview.py` — PY — 4,131 نویسه
 243. `run_regression.py` — PY — 2,014 نویسه
 244. `structures/canard/canard_sets.json` — JSON — 6,435 نویسه
@@ -275,11 +275,11 @@
 271. `structures/sandwich-wing/wing_thin_coarse_sets.json` — JSON — 34,006 نویسه
 272. `structures/sandwich-wing/wing_thin_fine_sets.json` — JSON — 64,544 نویسه
 273. `verify_ai_file.py` — PY — 2,276 نویسه
-274. `verify_viewer.py` — PY — 7,552 نویسه
+274. `verify_viewer.py` — PY — 11,656 نویسه
 275. `versions/README.md` — MD — 2,816 نویسه
 276. `versions/TEMPLATE/README.md` — MD — 1,033 نویسه
 277. `versions/v2-performance-study/README.md` — MD — 3,251 نویسه
-278. `WORKLOG.md` — MD — 41,285 نویسه
+278. `WORKLOG.md` — MD — 44,244 نویسه
 279. `manuals_archive/cad_templates/bklgb.zip::BKLGB.DXF` — DXF-in-ZIP — 109,198 نویسه
 280. `manuals_archive/cad_templates/c4tmpdxf.zip::C4TMP.DXF` — DXF-in-ZIP — 286,931 نویسه
 281. `manuals_archive/cad_templates/Chapter-13_%20Cozy-MKIV.zip::Chapter-13_ Cozy-MKIV.dxf` — DXF-in-ZIP — 74,920 نویسه

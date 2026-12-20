@@ -25,7 +25,7 @@ def click_real(page, sel):
         let r = e.getBoundingClientRect();
         // فقط اگر بیرون کادر است، با موس چرخ صفحه را اسکرول نمی‌کنیم؛ کانتینر داخلی را جابه‌جا می‌کنیم
         if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) {
-          const p = e.closest('#sidebar') || document.scrollingElement;
+          const p = e.closest('.sb-body') || e.closest('#sidebar') || document.scrollingElement;
           if (p) p.scrollTop += r.top - innerHeight / 2;
           r = e.getBoundingClientRect();
         }
@@ -121,7 +121,72 @@ def test(page, url, offline):
     page.wait_for_timeout(400)
     vals = page.evaluate("() => ({nose: valNose.textContent, aoa: valAoa.textContent, inc: valInc.textContent, elev: valElev.textContent, ail: valAil.textContent, rud: valRud.textContent})")
     print("  slider values:", json.dumps(vals, ensure_ascii=False))
+    # --- manual nose gear: crank -> retract -> safety interlock -> down ---
+    gear_ok = True
+    g0 = page.evaluate("() => window.__cozyDebug && window.__cozyDebug.gear")
+    print("  gear initial (after button loop):", g0)
+    gear_ok &= bool(g0) and abs(g0["crankTurns"]) < 1e-3 and g0["gearUp"] is False
+    gear_parts = page.evaluate("() => ({crank: (window.__cozyDebug.controlParts.crank||[]).length, retract: (window.__cozyDebug.gearRetractParts||[]).length})")
+    print("  gear parts:", gear_parts)
+    gear_ok &= gear_parts["crank"] >= 1 and gear_parts["retract"] >= 1
+    # crank slider to full: hand crank rotates, gear retracts, wake suppressed
+    page.evaluate("""() => {
+      const s = document.getElementById('slCrank'); s.value = 3; s.dispatchEvent(new Event('input', {bubbles:true}));
+    }""")
+    page.wait_for_timeout(350)
+    g_up = page.evaluate("""() => ({
+      g: window.__cozyDebug.gear,
+      val: document.getElementById('valCrank').textContent,
+      status: document.getElementById('gearStatus').textContent,
+      crankRot: (window.__cozyDebug.controlParts.crank[0]||{}).pivot ? window.__cozyDebug.controlParts.crank[0].pivot.rotation.x : null,
+      retractRot: (window.__cozyDebug.gearRetractParts[0]||{}).pivot ? Math.abs(window.__cozyDebug.gearRetractParts[0].pivot.rotation.z) : null
+    })""")
+    print("  gear crank full:", json.dumps(g_up, ensure_ascii=False))
+    crank_rot = g_up["crankRot"]
+    # Three axis-angle: rotation.x ~ 3*2*pi -> cos(rotation.x) = cos(0) = 1 (3 full turns); check via debug angle instead
+    crank_angle = page.evaluate("() => { const c = window.__cozyDebug.controlParts.crank[0]; if (!c) return null; const e = new THREE.Euler().setFromQuaternion(c.pivot.quaternion, 'XYZ'); return e.x; }")
+    gear_ok &= abs(g_up["g"]["crankTurns"] - 3.0) < 0.05 and abs(g_up["g"]["retractDeg"] - 100.0) < 1.5 \
+        and g_up["g"]["gearUp"] is True and "جمع" in g_up["status"] \
+        and abs(crank_angle) < 0.05 and g_up["retractRot"] is not None and abs(g_up["retractRot"] - 1.745) < 0.05
+    print("  crank euler.x (3 full turns -> 0):", crank_angle)
+    click_real(page, "#btnGearDown")
+    page.wait_for_timeout(250)
+    g_dn = page.evaluate("() => window.__cozyDebug.gear")
+    gear_ok &= abs(g_dn["crankTurns"]) < 0.05 and abs(g_dn["retractDeg"]) < 1.0 and g_dn["gearUp"] is False
+    # safety interlock: weight on nose wheel locks the crank and forces gear down
+    click_real(page, "#btnGearUp")
+    page.wait_for_timeout(200)
+    hit_w, top_w = click_real(page, "#cbGearWeight")
+    page.wait_for_timeout(250)
+    g_w = page.evaluate("""() => ({g: window.__cozyDebug.gear, checked: document.getElementById('cbGearWeight').checked,
+      status: document.getElementById('gearStatus').textContent})""")
+    print("  gear weight interlock:", hit_w, top_w, json.dumps(g_w, ensure_ascii=False))
+    gear_ok &= bool(g_w["checked"]) and g_w["g"]["weightOnWheel"] is True \
+        and abs(g_w["g"]["crankTurns"]) < 0.05 and abs(g_w["g"]["retractDeg"]) < 1.0 \
+        and g_w["g"]["gearUp"] is False and "وزن" in g_w["status"]
+    page.evaluate("""() => {
+      const s = document.getElementById('slCrank'); s.value = 3; s.dispatchEvent(new Event('input', {bubbles:true}));
+      window.__cozyDebug.setGearTurns(3);
+    }""")
+    click_real(page, "#btnGearUp")
+    page.wait_for_timeout(200)
+    g_w2 = page.evaluate("() => window.__cozyDebug.gear")
+    print("  gear locked while weighted:", g_w2)
+    gear_ok &= abs(g_w2["crankTurns"]) < 0.05 and abs(g_w2["retractDeg"]) < 1.0 and g_w2["gearUp"] is False
+    # uncheck weight, crank up with the real button, then down
+    click_real(page, "#cbGearWeight")
+    page.wait_for_timeout(150)
+    click_real(page, "#btnGearUp")
+    page.wait_for_timeout(250)
+    g_up2 = page.evaluate("() => window.__cozyDebug.gear")
+    gear_ok &= abs(g_up2["crankTurns"] - 3.0) < 0.05 and abs(g_up2["retractDeg"] - 100.0) < 1.5 and g_up2["gearUp"] is True
+    # reset also returns the nose gear to down & locked
     click_real(page, "#btnResetCtrl")
+    page.wait_for_timeout(250)
+    g_r = page.evaluate("() => window.__cozyDebug.gear")
+    print("  gear after reset:", g_r, "gear_ok:", gear_ok)
+    gear_ok &= abs(g_r["crankTurns"]) < 0.05 and abs(g_r["retractDeg"]) < 1.0 \
+        and g_r["gearUp"] is False and g_r["weightOnWheel"] is False
     page.wait_for_timeout(250)
     reset_nose = page.evaluate("() => valNose.textContent")
     print("  after reset nose:", reset_nose)
@@ -144,7 +209,7 @@ def test(page, url, offline):
     print("  failed requests:", [f[:160] for f in failed])
     return (not errs and not failed and collapse_ok is not False
             and all(h and a for _, h, a in cam_changes) and len(toggles) >= 3 and not misses
-            and reset_nose != "-25°")
+            and reset_nose != "-25°" and gear_ok)
 
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome", headless=True, args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader"])

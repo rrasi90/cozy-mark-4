@@ -160,6 +160,13 @@
       "nose_x_ft": 2.45,
       "nose_wheel_diameter_ft": 0.834941,
       "nose_strut_top_z_ft": 2.45,
+      "nose_retract": {
+        "hinge_x_ft": 2.67,
+        "hinge_y_ft": 0.0,
+        "hinge_z_ft": 2.45,
+        "max_angle_deg": 100.0,
+        "note": "Kinematics for the interactive model only: strut + wheel + pant rotate forward/up about a lateral hinge at the strut top; 0 deg = down & over-center locked, 100 deg = stowed up inside the nose. Approximate derived geometry, not a certified retraction path or well clearances."
+      },
       "main_x_ft": 8.15,
       "main_track_ft": 5.884759,
       "main_wheel_diameter_ft": 0.865234,
@@ -545,6 +552,8 @@
           ],
           "landing_brake_switch_y": -0.24,
           "landing_brake_switch_z": 3.5,
+          "crank_turns_full": 3.0,
+          "crank_turns_note": "Model-only gearing: 3.0 handle turns = 100 deg nose-gear retraction (display ratio, not a plans gear ratio); handle rotates 360 deg per turn about the panel shaft.",
           "source": "Standard plans: manual hand-crank nose-gear retract on centre IP through NG-61 torque tube to nose-gear spur/worm gears, coupling/over-center stop; builder ratchet locks up/down (Newsletter #29/#41/#73, FAQ). Derivation/position approximate; N83MZ POH electric gear switch is aftermarket, not standard.",
           "approx": true
         },
@@ -1144,6 +1153,6 @@
         "ناحیه پای سرنشین عقب (بازوی FS 90 in)"
       ]
     ],
-    "foiley_mass_notes": "Interior point masses are added without changing gross mass or target CG: instrument panel 14 + batteries 4.4 + nose ballast 9.6 = 28.0 kg replace the former 28 kg instrument closure; engine mount 5 + exhaust 6 + baffles 2 + starter/alternators 8 = 21.0 kg are carved from the 110 kg aft-systems closure (residual 89 kg stays the CG-trim ballast, iterated); seats 7.6 + seatback bulkhead 2.34 + F22/F28 1.41 + firewall 3.18 + landing-gear bulkhead 2.21 + fuel-tank shells 5.0 + landing brake 2.5 = 24.24 kg are carved from the 122 kg fuselage structure closure (now 97.76 kg). Fuel 141.5 kg is split left/right at POH W&B arm FS 103 in and y = +/-2.55 ft. Resulting model: mass 929.86 kg, CoG x 2.4996 m (FS 98.41 in), Ixx 492.6 / Iyy 878.7 / Izz 1289.6 / Ixz 52.2 kg.m2. Part positions use the shared interior.geometry; seats use POH W&B arms FS 57/101 in."
+    "foiley_mass_notes": "Interior point masses are added without changing gross mass or target CG: instrument panel 14 + batteries 4.4 + nose ballast 9.6 = 28.0 kg replace the former 28 kg instrument closure; engine mount 5 + exhaust 6 + baffles 2 + starter/alternators 8 = 21.0 kg are carved from the 110 kg aft-systems closure (residual 89 kg stays the CG-trim ballast, iterated); seats 7.6 + seatback bulkhead 2.34 + F22/F28 1.41 + firewall 3.18 + landing-gear bulkhead 2.21 + fuel-tank shells 5.0 + landing brake 2.5 = 24.24 kg are carved from the 122 kg fuselage structure closure (now 97.76 kg). Fuel 141.5 kg is split left/right at POH W&B arm FS 103 in and y = +/-2.55 ft. Resulting model: mass 929.86 kg, CoG x 2.4996 m (FS 98.41 in), Ixx 492.6 / Iyy 878.7 / Izz 1289.6 / Ixz 52.2 kg.m2. Part positions use the shared interior.geometry; seats use POH W&B arms FS 57/101 in. The manual nose-gear retract mechanism is a separate solid fuse (1.0 kg carved from the 6.0 kg nose-gear closure, 5.0 kg gear+wheel remains), built from panel.nose_gear_crank and landing_gear.nose_retract; model mass 929.86 kg, CoG x 2.4996 m, z 1.0960 m, Ixx 491.8 / Iyy 877.0 / Izz 1288.7 / Ixz 50.9 kg.m2."
   }
 }
