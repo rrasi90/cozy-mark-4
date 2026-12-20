@@ -8,7 +8,8 @@ ROOT = Path(__file__).resolve().parent
 env = dict(__import__("os").environ); env["PYTHONIOENCODING"] = "utf-8"
 
 def run(cmd, timeout=600):
-    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout, env=env)
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=timeout, env=env)
     return r.returncode, (r.stdout or "")[-1200:], (r.stderr or "")[-600:]
 
 checks = []
@@ -25,6 +26,9 @@ try:
     checks.append(("P4 manual FF anchor ±15%", abs(s["P4_range_BSFCmap"]["manual_N83MZ_166kt_8500ft_LOP"]["ff_gph"] - 8.3) / 8.3 < 0.15, str(s["P4_range_BSFCmap"]["manual_N83MZ_166kt_8500ft_LOP"])))
 except Exception as e:
     checks.append(("summary readable", False, str(e)))
+
+rc, out, err = run([sys.executable, "new_aircraft/tools/program.py", "check"])
+checks.append(("NEW-AIRCRAFT program check", rc == 0 and "RESULT: PASS" in out, (out + err)[-300:]))
 
 ok = True
 print("=== I3 REGRESSION ===")

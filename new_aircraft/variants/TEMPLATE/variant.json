@@ -1,0 +1,20 @@
+{
+  "schema": "new-aircraft-variant/1",
+  "id": "{{ID}}",
+  "title_fa": "{{TITLE_FA}}",
+  "parent": "{{PARENT}}",
+  "status": "draft",
+  "created": "{{DATE}}",
+  "hypothesis_fa": "{{HYPOTHESIS_FA}}",
+  "changes": [],
+  "research_cards": [],
+  "metrics": {
+    "compare_to": "{{PARENT}}",
+    "expected": {},
+    "measured": {},
+    "verdict": "pending"
+  },
+  "artifacts": [],
+  "decision": "pending",
+  "notes_fa": ""
+}

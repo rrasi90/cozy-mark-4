@@ -1,0 +1,347 @@
+{
+  "schema": "new-aircraft-baseline/1",
+  "baseline_id": "cozy-mk4-v1",
+  "title_fa": "مبنای فریزشدهٔ COZY Mark IV (مدل v1)",
+  "created": "2026-12-21",
+  "frozen_commit": "a95a4d9",
+  "status": "MODEL BASELINE — calibrated model + published data, NOT real flight-test data",
+  "source_files": {
+    "design_spec": {
+      "path": "cozy_design_spec.json",
+      "sha256": "8837ce222350dd441d7d63035d71ae8683a16ac2ed6b1747123b0d0736e7c1a6"
+    },
+    "design_spec_snapshot": {
+      "path": "new_aircraft/baseline/baseline_spec.json",
+      "sha256": "8837ce222350dd441d7d63035d71ae8683a16ac2ed6b1747123b0d0736e7c1a6"
+    },
+    "flight_conditions": {
+      "path": "flight_conditions.json",
+      "sha256": "b51a1942a7cd9a0d78f272595c4637aa2eff500f92d6e8e1fa51b434021c431e"
+    },
+    "flight_profile": {
+      "path": "flight_test_db/flight_profile.json",
+      "sha256": "42e831da1487e7c6ce490b1804fad310b5204536db266d9271e2da4e9094d915"
+    },
+    "foiley_project": {
+      "path": "foiley/cozy_mark4.foiley",
+      "sha256": "daeb66cf300b0f81e01a0ff7913ddbda78dd840ec90d64d1206b983f05a576e4"
+    }
+  },
+  "anchors": {
+    "geometry_weights": {
+      "S_ref_m2": 10.675,
+      "b_ref_m": 8.5725,
+      "MAC_m": 1.5576,
+      "MAC_in": 61.32,
+      "AR": 6.88,
+      "note": "مرجع Foiley شامل carry-through است (S=10.675 m²)؛ بال نمایان 88.55 ft² (8.23 m²). در مقایسهٔ ضرایب همیشه مرجع ذکر شود.",
+      "empty_weight_lb": 1050.0,
+      "gross_weight_lb": 2050.0,
+      "payload_lb": 1000.0,
+      "fuel_full_gal": 52.0,
+      "fuel_full_lb": 312,
+      "wing_loading_gross_lb_ft2": 23.2,
+      "power_loading_gross_lb_hp": 11.4
+    },
+    "cg_stability": {
+      "cg_flight_range_fs_in": "97.5–102.1",
+      "cg_approved_fs_in": [
+        97.0,
+        102.0
+      ],
+      "cg_cases": [
+        {
+          "id": "forward_cg_2front",
+          "description": "حالت جلو (۲ سرنشین جلو + ۲۵ گالن)",
+          "total_weight_lb": 1750.0,
+          "cg_fs_in": 97.8,
+          "cg_x_ft": 8.15,
+          "cg_z_ft": 3.85
+        },
+        {
+          "id": "cruise_nominal",
+          "description": "کروز نامینال (۳ سرنشین + ۴۰ گالن)",
+          "total_weight_lb": 1950.0,
+          "cg_fs_in": 98.41,
+          "cg_x_ft": 8.201,
+          "cg_z_ft": 3.85
+        },
+        {
+          "id": "aft_cg_gross",
+          "description": "حداکثر وزن / عقب (۴ سرنشین + ۵۲ گالن)",
+          "total_weight_lb": 2050.0,
+          "cg_fs_in": 101.2,
+          "cg_x_ft": 8.433,
+          "cg_z_ft": 3.85
+        }
+      ],
+      "neutral_point_adopted_in": 105.4,
+      "neutral_point_band_in": [
+        100.1,
+        112.3
+      ],
+      "neutral_point_foiley_uncoupled_in": 112.3,
+      "static_margin_pct_mac_at_cg": {
+        "at_97.5": 12.9,
+        "at_98.41": 11.4,
+        "at_102.1": 5.4,
+        "band_at_98.41": [
+          2.8,
+          22.7
+        ]
+      },
+      "note": "SM با NP پروازی 105.4 in و MAC مرجع 61.32 in. مدل بدون کوپلینگ بدنه 22.6% MAC می‌دهد (~11% MAC بیش‌پایدارتر از پرواز). تریم الویتور مدل در کروز +12..+22° TE-down در برابر in-trail در پرواز — باقیماندهٔ توضیح‌داده‌نشده؛ هندسه دست‌کاری نشد."
+    },
+    "vspeeds": [
+      {
+        "id": "Vne",
+        "name_fa": "Vne (حد بالای سرعت)",
+        "published": 195,
+        "unit": "KIAS",
+        "source": "عدد 195 ثانویه است؛ پلاکارد هواپیمای مشخص ملاک است",
+        "model": null
+      },
+      {
+        "id": "Vno",
+        "name_fa": "Vno (حد بالای کروز)",
+        "published": 170,
+        "unit": "KIAS",
+        "source": "ثانویه",
+        "model": null
+      },
+      {
+        "id": "Va",
+        "name_fa": "Va (مانوری)",
+        "published": "140 (دفترچه) / 120 (راهنمای احتیاطی N86)",
+        "unit": "KIAS",
+        "source": "دفترچه مالک ص36 / Newsletter #86",
+        "model": null
+      },
+      {
+        "id": "Vge",
+        "name_fa": "Vge (حداکثر با چرخ دماغه باز)",
+        "published": 160,
+        "unit": "KIAS",
+        "source": "پلاکارد دفترچه",
+        "model": null
+      },
+      {
+        "id": "Vlo",
+        "name_fa": "Vlo (حداکثر برای باز/بسته کردن چرخ دماغه)",
+        "published": 140,
+        "unit": "KIAS",
+        "source": "پلاکارد دفترچه — چرخ دماغه دستی (دست‌چرخ + جغجغه، قفل over-center)",
+        "model": null
+      },
+      {
+        "id": "Vs1",
+        "name_fa": "Vs1 / کمینهٔ سرعت",
+        "published": "64 KIAS (ثانویه)؛ 64 mph (سازنده)؛ 60–64 KIAS تست UK تا 1800 lb",
+        "unit": "KIAS",
+        "source": "ثانویه/سازنده/UK test",
+        "model": "70.9 kt @2050 lb، 68.3 @1903 (CAFE 71.4)، 64.0 @1672 (CAFE 61.5)"
+      },
+      {
+        "id": "Vr",
+        "name_fa": "Vr (چرخش)",
+        "published": 70,
+        "unit": "kt",
+        "source": "گزارش سازندگان، وابسته به CG",
+        "model": null
+      },
+      {
+        "id": "Vx",
+        "name_fa": "Vx (بهترین زاویهٔ صعود)",
+        "published": "80 KIAS (CAFE 75.6)",
+        "unit": "KIAS",
+        "source": "تست CAFE + منابع ثانویه",
+        "model": "80 kt @SL gross، 58 @SL solo (جدول کلایم)"
+      },
+      {
+        "id": "Vy",
+        "name_fa": "Vy (بهترین نرخ صعود)",
+        "published": "95 KIAS (CAFE 91)",
+        "unit": "KIAS",
+        "source": "تست CAFE + منابع ثانویه",
+        "model": "100 kt @SL gross (+9.9% vs CAFE 91)"
+      },
+      {
+        "id": "Vbg",
+        "name_fa": "بهترین سرعت گلاید",
+        "published": "90 KIAS (CAFE 92.2)",
+        "unit": "KIAS",
+        "source": "تست CAFE + منابع ثانویه",
+        "model": "T9-cal: 116.6 kt @60 m/s (LD 14.25)؛ پولار فیت: 98.0 kt @1857 lb (+6.3% vs CAFE 92.2) — پراکندگی پولار"
+      },
+      {
+        "id": "Vapp",
+        "name_fa": "سرعت اپروچ",
+        "published": "80–85 KIAS",
+        "unit": "KIAS",
+        "source": "ثانویه",
+        "model": "1.3·Vs: 83 kt @1672 lb، 89 @1903، 92 @2050"
+      }
+    ],
+    "climb_sl": [
+      {
+        "weight": "gross",
+        "altitude_ft": 0,
+        "Vy_kt": 100,
+        "Vx_kt": 80,
+        "ROC_fpm": 1132,
+        "eta_at_Vy": 0.65
+      },
+      {
+        "weight": "solo_mid",
+        "altitude_ft": 0,
+        "Vy_kt": 100,
+        "Vx_kt": 58,
+        "ROC_fpm": 1753,
+        "eta_at_Vy": 0.65
+      }
+    ],
+    "cruise_range_cases": {
+      "cruise75_191kt_8000ft": {
+        "V_kt": 191.2,
+        "alt_ft": 8000,
+        "W_lb": 1900,
+        "ff_gph": 12.19,
+        "range_no_reserve_nm": 816,
+        "range_with_reserve_nm": 711
+      },
+      "cafe_wot8000_198mph": {
+        "V_kt": 172.4,
+        "alt_ft": 8000,
+        "W_lb": 1867,
+        "ff_gph": 10.28,
+        "range_no_reserve_nm": 872,
+        "range_with_reserve_nm": 777
+      },
+      "economy_148kt_12000ft": {
+        "V_kt": 148,
+        "alt_ft": 12000,
+        "W_lb": 1875,
+        "ff_gph": 6.59,
+        "range_no_reserve_nm": 1167,
+        "range_with_reserve_nm": 1086
+      },
+      "economy_170mph_12000ft": {
+        "V_kt": 147.7,
+        "alt_ft": 12000,
+        "W_lb": 1875,
+        "ff_gph": 6.58,
+        "range_no_reserve_nm": 1167,
+        "range_with_reserve_nm": 1086
+      },
+      "manual_162kt_8500_LOP": {
+        "V_kt": 162,
+        "alt_ft": 8500,
+        "W_lb": 1900,
+        "ff_gph": 7.87,
+        "range_no_reserve_nm": 1071,
+        "range_with_reserve_nm": 981
+      },
+      "vmax_209.8mph": {
+        "V_kt": 182.3,
+        "alt_ft": 854,
+        "W_lb": 1668,
+        "ff_gph": 12.44,
+        "range_no_reserve_nm": 762,
+        "range_with_reserve_nm": 662
+      }
+    },
+    "glide_best": {
+      "V_ms": 60.0,
+      "V_kt": 116.6,
+      "CL": 0.3868,
+      "CD_T9": 0.03029,
+      "CD_cal": 0.02714,
+      "LD_T9": 12.77,
+      "LD_cal": 14.25,
+      "elevator_deg_T9": 20.0
+    },
+    "glide_published": {
+      "glide_angle_deg": 3.7,
+      "ld": 15.5,
+      "best_glide_speed_kias": 90
+    },
+    "stall": {
+      "CLmax_1903": 0.96,
+      "CLmax_1672": 1.136,
+      "CLmax_adopted": 1.048,
+      "rows": [
+        {
+          "weight_lb": 2050,
+          "Vs_model_kt": 70.9,
+          "Vs_CAFE_kt": "",
+          "label": "gross model"
+        },
+        {
+          "weight_lb": 1903,
+          "Vs_model_kt": 68.3,
+          "Vs_CAFE_kt": 71.4,
+          "label": "CAFE 1903"
+        },
+        {
+          "weight_lb": 1672,
+          "Vs_model_kt": 64.0,
+          "Vs_CAFE_kt": 61.5,
+          "label": "CAFE 1672"
+        }
+      ]
+    },
+    "takeoff_model": {
+      "gross@0ft_wind0": {
+        "distance_ft": 1701,
+        "distance_m": 519
+      },
+      "gross@0ft_wind10": {
+        "distance_ft": 1238,
+        "distance_m": 377
+      },
+      "solo@0ft_wind0": {
+        "distance_ft": 1414,
+        "distance_m": 431
+      },
+      "solo@0ft_wind10": {
+        "distance_ft": 995,
+        "distance_m": 303
+      }
+    },
+    "handling_H1": {
+      "status": "MODEL-ONLY (no flight-test calibration data for dutch-roll/spiral in C1)",
+      "dutch_roll_zeta": 0.09,
+      "spiral": "mildly unstable, T_double~60 s @71 m/s (T5/T7)",
+      "short_period_zeta": 0.36,
+      "verdict": "Qualitatively consistent with 'positive dynamic stability, benign' reports; quantitative calibration pending real flight data"
+    },
+    "residuals_pct": {
+      "climb_gross_pct": -5.7,
+      "climb_solo_pct": -12.3,
+      "Vy_pct_vs_CAFE91": 9.9,
+      "Vx_pct_vs_CAFE75.6": 5.8,
+      "ceiling_pct": -3.8,
+      "range75_pct": -6.1,
+      "range_econ_pct": 3.4,
+      "ff_econ_pct": 13.4,
+      "ff_manual_pct": -5.2,
+      "ff_vmax_pct": -3.6,
+      "glide_LD_pct": 0.0,
+      "glide_V_pct": 6.3,
+      "stall1903_pct": -4.3,
+      "stall1672_pct": 4.1
+    },
+    "open_gates": [
+      "تست‌های فیزیکی T1/T2/T4 و GVT — بدون هواپیمای واقعی/آزمایشگاه قابل اجرا نیست",
+      "CFD/RANS (D5 واقعی) و C4 VSPAERO — OpenVSP روی این ماشین نیست",
+      "S3/S4/S6 FEA — باینری FieldCraft موجود نیست؛ فقط تخمین تحلیلی PRELIMINARY",
+      "تست پروازی واقعی FT-0..FT-6 — اجرا نشده؛ کارت‌ها با معیار پذیرش ثبت شده‌اند",
+      "تریم الویتور مدل (+12..+22°) و حاشیهٔ پایداری (22.6% مدل vs 11.4% پرواز) — بایاس روش VLM، توضیح‌داده‌نشده و دست‌نخورده"
+    ]
+  },
+  "notes_fa": [
+    "این فایل یک عکس لحظه‌ای فریزشده از مدل v1 است؛ تغییرهای هواپیمای جدید نباید فایل‌های ریشه را عوض کنند.",
+    "همهٔ اعداد لنگر از مدل کالیبره‌شده و دادهٔ منتشرشده آمده‌اند، نه تست پروازی فیزیکی.",
+    "برای هر ادعای بهبود، Δ نسبت به همین لنگرها گزارش می‌شود."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "new-aircraft-variant/1",
+  "id": "001-cozy-copy",
+  "title_fa": "کپی مبنای COZY Mark IV",
+  "parent": "baseline",
+  "status": "reference",
+  "created": "2026-12-21",
+  "hypothesis_fa": "کپی دقیق و بدون تغییر COZY Mark IV v1 است؛ نقطهٔ صفر برنامه برای مقایسهٔ همهٔ واریانت‌های بعدی.",
+  "changes": [],
+  "research_cards": [],
+  "metrics": {
+    "compare_to": "baseline",
+    "expected": {},
+    "measured": {
+      "note_fa": "این واریانت خودِ مبناست؛ همهٔ لنگرها عیناً برابر new_aircraft/baseline/baseline.json است."
+    },
+    "verdict": "identical to baseline (by design)"
+  },
+  "artifacts": [
+    "new_aircraft/baseline/baseline.json"
+  ],
+  "decision": "accepted — کپی دقیق مبنا، بدون تغییر",
+  "notes_fa": "مدل/هندسه/جرم این واریانت همان فایل‌های فریزشدهٔ مبنا است: foiley/cozy_mark4.foiley، cozy_design_spec.json، flight_test_db/flight_profile.json. هیچ فایل مبنایی برای این واریانت بازنویسی نشد."
+}
