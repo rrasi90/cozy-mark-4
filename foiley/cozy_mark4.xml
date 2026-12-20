@@ -10,12 +10,30 @@
         <Description>4-place composite canard pusher, Lycoming O-360, Catto 68in 3-blade pusher prop. Fully volumetric: triangulated fuselage/cowl/spinner loft, prop blades, landing gear with wheelpants; thick wings on Eppler 1230 / Roncz R1145MS. Built from the DXF loft in this repository; see README.md.</Description>
         <Inertia>
             <Point_Mass><Tag>Lycoming O-360 engine</Tag><Mass>95</Mass><coordinates>3.87096,0,1.18872</coordinates></Point_Mass>
-            <Point_Mass><Tag>Fuel 52 US gal (both strakes, lumped)</Tag><Mass>141.5</Mass><coordinates>2.19456,0,1.1490960000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Fuel 52 US gal - left strake (FS 103 in)</Tag><Mass>70.75</Mass><coordinates>2.6162000000000005,0.7772399999999999,1.1490960000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Fuel 52 US gal - right strake (FS 103 in)</Tag><Mass>70.75</Mass><coordinates>2.6162000000000005,-0.7772399999999999,1.1490960000000001</coordinates></Point_Mass>
             <Point_Mass><Tag>Front occupants 2x78 kg</Tag><Mass>156</Mass><coordinates>1.4173200000000001,0,1.08204</coordinates></Point_Mass>
             <Point_Mass><Tag>Rear occupants 2x74 kg</Tag><Mass>148</Mass><coordinates>2.14884,0,1.08204</coordinates></Point_Mass>
-            <Point_Mass><Tag>Instruments / battery / nose ballast</Tag><Mass>28</Mass><coordinates>1.016,0,1.08204</coordinates></Point_Mass>
-            <Point_Mass><Tag>Engine mount / exhaust / aft systems (empty-weight closure)</Tag><Mass>110</Mass><coordinates>3.741288668923639,0,1.15</coordinates></Point_Mass>
-            <Point_Mass><Tag>Baggage behind rear seats (gross-weight closure)</Tag><Mass>9.56435850000014</Mass><coordinates>3.6576000000000004,0,1.15824</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: instrument panel + dual EFIS + avionics</Tag><Mass>14</Mass><coordinates>1.2679680000000002,0,1.12776</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: batteries + ATO/ground fuse buses</Tag><Mass>2.2</Mass><coordinates>1.53924,0.19507200000000002,0.8351520000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: batteries + ATO/ground fuse buses</Tag><Mass>2.2</Mass><coordinates>1.53924,-0.19507200000000002,0.8351520000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: nose ballast / nose equipment</Tag><Mass>9.6</Mass><coordinates>0.2919984,0,0.908304</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: engine mount</Tag><Mass>5</Mass><coordinates>3.4137600000000003,0,1.1826240000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: exhaust system</Tag><Mass>6</Mass><coordinates>3.93192,0,1.045464</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: cooling baffles</Tag><Mass>2</Mass><coordinates>3.87096,0,1.2557759999999998</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: starter + alternators</Tag><Mass>8</Mass><coordinates>3.71856,0,1.0850879999999998</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: front seats (2)</Tag><Mass>4</Mass><coordinates>1.4478,0,0.9753600000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: rear seats (2)</Tag><Mass>3.6</Mass><coordinates>2.5654,0,0.96012</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: front seatback bulkhead</Tag><Mass>2.34</Mass><coordinates>1.7343119999999999,0,1.167384</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: bulkhead F22</Tag><Mass>1.11</Mass><coordinates>0.559816,0,0.9753600000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: bulkhead F28</Tag><Mass>0.3</Mass><coordinates>0.7112,0,0.9753600000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: firewall</Tag><Mass>3.18</Mass><coordinates>3.176016,0,1.161288</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: landing-gear bulkhead</Tag><Mass>2.21</Mass><coordinates>2.4841200000000003,0,1.1033760000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: strake fuel-tank shells</Tag><Mass>2.5</Mass><coordinates>2.6162000000000005,0.7772399999999999,1.2251564015999998</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: strake fuel-tank shells</Tag><Mass>2.5</Mass><coordinates>2.6162000000000005,-0.7772399999999999,1.2251564015999998</coordinates></Point_Mass>
+            <Point_Mass><Tag>Interior: landing brake + actuator</Tag><Mass>2.5</Mass><coordinates>2.08788,0,0.7345680000000001</coordinates></Point_Mass>
+            <Point_Mass><Tag>Aft systems / empty-weight closure (residual, CG trimmed)</Tag><Mass>89</Mass><coordinates>3.131034904961798,0,1.15</coordinates></Point_Mass>
+            <Point_Mass><Tag>Baggage behind rear seats (gross-weight closure)</Tag><Mass>9.564358499999912</Mass><coordinates>3.6576000000000004,0,1.15824</coordinates></Point_Mass>
         </Inertia>
         <has_body>true</has_body>
         <wing>

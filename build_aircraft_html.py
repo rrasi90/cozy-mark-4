@@ -237,6 +237,499 @@ def build_pod_rings(x0, y0, z0, length, diameter, n_circ=28, fineness_nose=0.25,
 
 
 # ---------------------------------------------------------------------------
+# Detailed Interior / Internal Systems
+# ---------------------------------------------------------------------------
+def _interp_sec(secs, x, key):
+    if not secs or x < secs[0]["station_ft"] or x > secs[-1]["station_ft"]:
+        return None
+    for a, b in zip(secs, secs[1:]):
+        if a["station_ft"] <= x <= b["station_ft"]:
+            t = 0.0 if b["station_ft"] == a["station_ft"] else (x - a["station_ft"]) / (b["station_ft"] - a["station_ft"])
+            return a[key] + t * (b[key] - a[key])
+    return secs[-1][key]
+
+
+def _outer_half_width(body_secs, canopy_secs, x, z):
+    """Max |y| of the fuselage + canopy outer surface at station x, height z."""
+    lim = 0.0
+    hw = _interp_sec(body_secs, x, "half_width_ft")
+    if hw is not None and hw > 1e-5:
+        zt = _interp_sec(body_secs, x, "z_top_ft")
+        zb = _interp_sec(body_secs, x, "z_bot_ft")
+        cz, hh = 0.5 * (zt + zb), 0.5 * (zt - zb)
+        if hh > 1e-5 and zb <= z <= zt:
+            az = abs(z - cz) / hh
+            if z >= cz:
+                f = math.sqrt(max(0.0, 1.0 - az * az))
+            else:
+                f = max(0.0, 1.0 - az ** (2.0 / 0.88)) ** (0.88 / 2.0)
+            lim = max(lim, hw * f)
+    cw = _interp_sec(canopy_secs, x, "width_ft")
+    if cw is not None and cw > 1e-4:
+        czt = _interp_sec(canopy_secs, x, "z_top_ft")
+        czb = _interp_sec(canopy_secs, x, "z_bot_ft")
+        hcw = 0.5 * cw
+        if czb - 0.07 <= z <= czt:
+            if z <= czb:
+                lim = max(lim, hcw)
+            else:
+                az = (z - czb) / max(czt - czb, 1e-5)
+                lim = max(lim, hcw * math.sqrt(max(0.0, 1.0 - az * az)))
+    return lim
+
+
+def _fit_y(body_secs, canopy_secs, x, z, y, margin=0.02):
+    lim = max(_outer_half_width(body_secs, canopy_secs, x, z) - margin, 0.02)
+    return math.copysign(min(abs(y), lim), y if y != 0 else 1.0)
+
+
+def _add_box(meshes, name, group, mat, x0, x1, y0, y1, z0, z1):
+    rings = [
+        [(x0, y0, z0), (x0, y1, z0), (x0, y1, z1), (x0, y0, z1)],
+        [(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)],
+    ]
+    meshes.append(make_loft_mesh(name, group, mat, rings, cap_start=True, cap_end=True))
+
+
+def _add_fitted_box(meshes, name, group, mat, x0, x1, y0, y1, z0, z1,
+                    body_secs, canopy_secs, margin=0.02):
+    rings = []
+    for x in (x0, x1):
+        yi0, yi1 = _fit_y(body_secs, canopy_secs, x, z0, y0, margin), _fit_y(body_secs, canopy_secs, x, z0, y1, margin)
+        yt0, yt1 = _fit_y(body_secs, canopy_secs, x, z1, y0, margin), _fit_y(body_secs, canopy_secs, x, z1, y1, margin)
+        rings.append([(x, yi0, z0), (x, yi1, z0), (x, yt1, z1), (x, yt0, z1)])
+    meshes.append(make_loft_mesh(name, group, mat, rings, cap_start=True, cap_end=True))
+
+
+def _add_rod(meshes, name, group, mat, p0, p1, radius, n=8):
+    ax, ay, az = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+    L = math.sqrt(ax * ax + ay * ay + az * az)
+    if L < 1e-5:
+        return
+    a = (ax / L, ay / L, az / L)
+    ref = (0.0, 0.0, 1.0) if abs(a[2]) < 0.9 else (1.0, 0.0, 0.0)
+    ux = a[1] * ref[2] - a[2] * ref[1]
+    uy = a[2] * ref[0] - a[0] * ref[2]
+    uz = a[0] * ref[1] - a[1] * ref[0]
+    ul = math.sqrt(ux * ux + uy * uy + uz * uz) or 1.0
+    u = (ux / ul, uy / ul, uz / ul)
+    v = (a[1] * u[2] - a[2] * u[1], a[2] * u[0] - a[0] * u[2], a[0] * u[1] - a[1] * u[0])
+    rings = []
+    for t in (0.0, 0.5, 1.0):
+        c = (p0[0] + ax * t, p0[1] + ay * t, p0[2] + az * t)
+        ring = []
+        for k in range(n):
+            th = 2.0 * math.pi * k / n
+            cs, sn = math.cos(th), math.sin(th)
+            ring.append((c[0] + radius * (cs * u[0] + sn * v[0]),
+                         c[1] + radius * (cs * u[1] + sn * v[1]),
+                         c[2] + radius * (cs * u[2] + sn * v[2])))
+        rings.append(ring)
+    meshes.append(make_loft_mesh(name, group, mat, rings, cap_start=True, cap_end=True))
+
+
+def _add_profile_plate(meshes, name, group, mat, x0, x1, y_scale, z0, z1, profile,
+                       y_center=0.0, body_secs=None, canopy_secs=None):
+    """Extruded plate; if body/canopy sections are given, edges are trimmed to the skin."""
+    right, left = [], []
+    for v, f in profile:
+        z = z0 + v * (z1 - z0)
+        dy = y_scale * f
+        if body_secs is not None:
+            lim = max(min(_outer_half_width(body_secs, canopy_secs or [], x0, z),
+                          _outer_half_width(body_secs, canopy_secs or [], x1, z)) - 0.05, 0.02)
+            dy = min(dy, lim - abs(y_center))
+        right.append((y_center + dy, z))
+    left = [(2.0 * y_center - y, z) for y, z in reversed(right)]
+    ring0 = [(x0, y, z) for y, z in right + left]
+    ring1 = [(x1, y, z) for y, z in right + left]
+    meshes.append(make_loft_mesh(name, group, mat, [ring0, ring1], cap_start=True, cap_end=True))
+
+
+def _add_ellipse_plate(meshes, name, group, mat, body_secs, x_center, thick, scale, z_override=None):
+    # interpolate body section at station
+    hw = body_secs[-1]["half_width_ft"]
+    zb, zt = body_secs[-1]["z_bot_ft"], body_secs[-1]["z_top_ft"]
+    for a, b in zip(body_secs, body_secs[1:]):
+        if a["station_ft"] <= x_center <= b["station_ft"]:
+            t = (x_center - a["station_ft"]) / (b["station_ft"] - a["station_ft"])
+            hw = a["half_width_ft"] + t * (b["half_width_ft"] - a["half_width_ft"])
+            zb = a["z_bot_ft"] + t * (b["z_bot_ft"] - a["z_bot_ft"])
+            zt = a["z_top_ft"] + t * (b["z_top_ft"] - a["z_top_ft"])
+            break
+    if z_override:
+        zb, zt = z_override
+    zc = 0.5 * (zb + zt)
+    hh = 0.5 * (zt - zb)
+    n = 24
+    prof = []
+    for k in range(n):
+        th = 2.0 * math.pi * k / n
+        prof.append((hw * scale * math.cos(th), zc + hh * scale * math.sin(th)))
+    x0, x1 = x_center - thick / 2.0, x_center + thick / 2.0
+    ring0 = [(x0, y, z) for y, z in prof]
+    ring1 = [(x1, y, z) for y, z in prof]
+    meshes.append(make_loft_mesh(name, group, mat, [ring0, ring1], cap_start=True, cap_end=True))
+
+
+def add_interior_parts(meshes, spec, cg, body_secs, canopy_secs, w_secs, wing_z, e1230_up, e1230_lo):
+    it = spec["interior"]["geometry"]
+    fl = it["floor"]
+
+    # ---------------- cabin floor (follows lower fuselage width) ----------------
+    floor_rings = []
+    xs = [fl["x0"], 4.2, 4.8, 5.4, 6.0, 6.6, 7.2, 7.8, 8.4, 8.9, fl["x1"]]
+    z0, z1 = fl["z0"], fl["z1"]
+    for x in xs:
+        hw = min(_outer_half_width(body_secs, [], x, z1) - fl["side_inset"], fl["max_half_width"])
+        hw = max(hw, 0.9)
+        floor_rings.append([(x, -hw, z0), (x, hw, z0), (x, hw, z1), (x, -hw, z1)])
+    meshes.append(make_loft_mesh("کف کابین (Cabin Floor)", "interior", "interior_dark",
+                                 floor_rings, cap_start=True, cap_end=True))
+
+    # ---------------- seats (semi-reclined cushions + headrests) ----------------
+    for row_key, row_fa in (("front", "جلو"), ("rear", "عقب")):
+        s = it["seats"][row_key]
+        hw = s["half_width"]
+        for sgn in (1, -1):
+            yc = sgn * s["y_offset"]
+            label = f"{row_fa} ({'راست' if sgn > 0 else 'چپ'})"
+            # seat pan (slightly crowned cushion)
+            x0, x1, z0, z1 = s["pan_x0"], s["pan_x1"], s["pan_z0"], s["pan_z1"]
+            pan_rings = []
+            for xf, dz in ((x0, -0.015), (0.5 * (x0 + x1), 0.035), (x1, 0.0)):
+                pan_rings.append([(xf, yc - hw, z0), (xf, yc + hw, z0),
+                                  (xf, yc + hw, z1 + dz), (xf, yc - hw, z1 + dz)])
+            meshes.append(make_loft_mesh(f"صندلی {label} — کف", "interior", "seat_leather",
+                                         pan_rings, cap_start=True, cap_end=True))
+            # reclined backrest, 3 rings (bolster bulge at mid height)
+            xb, zb = s["back_x_bottom"], s["back_z_bottom"]
+            xt, zt = s["back_x_top"], s["back_z_top"]
+            t = s["back_thickness"]
+            back_rings = []
+            for frac, bulge in ((0.0, 0.0), (0.5, 0.035), (1.0, 0.0)):
+                xc = xb + (xt - xb) * frac + bulge
+                zc = zb + (zt - zb) * frac
+                thick = t * (1.0 + 0.5 * bulge / 0.035 * 0.4)
+                back_rings.append([(xc - thick / 2, yc - hw, zc), (xc + thick / 2, yc - hw, zc),
+                                   (xc + thick / 2, yc + hw, zc), (xc - thick / 2, yc + hw, zc)])
+            meshes.append(make_loft_mesh(f"صندلی {label} — پشتی", "interior", "seat_leather",
+                                         back_rings, cap_start=True, cap_end=True))
+            hrw = s["headrest_half_width"]
+            _add_box(meshes, f"صندلی {label} — زیرسری", "interior", "seat_leather",
+                     s["headrest_x0"], s["headrest_x1"], yc - hrw, yc + hrw,
+                     s["headrest_z0"], s["headrest_z1"])
+
+        # structural seatback bulkhead (hidden until X-ray)
+        _add_profile_plate(
+            meshes, f"بالکهد پشتی صندلی {row_fa}", "internal", "interior_dark",
+            s["bulkhead_x0"], s["bulkhead_x1"], s["bulkhead_half_width"],
+            s["bulkhead_z0"], s["bulkhead_z1"], s["bulkhead_profile"],
+            body_secs=body_secs, canopy_secs=canopy_secs,
+        )
+
+    # center panel between front seats (carries fuel selector)
+    scp = it["seatback_center_panel"]
+    _add_fitted_box(meshes, "پنل مرکزی پشتی جلو", "interior", "interior_dark",
+                    scp["x0"], scp["x1"], -scp["half_width"], scp["half_width"], scp["z0"], scp["z1"],
+                    body_secs, canopy_secs)
+
+    # ---------------- armrest consoles + storage pockets + side sticks ----------------
+    ar = it["armrests"]
+    st = ar["stick"]
+    for sgn in (1, -1):
+        y0, y1 = sorted((sgn * ar["y_inner"], sgn * ar["y_outer"]))
+        side_fa = "راست" if sgn > 0 else "چپ"
+        # armrest console: taper the top/sides to the cabin wall
+        rings = []
+        for x, ztop in ((ar["x0"], ar["z_front"]), (ar["x1"], ar["z_aft"])):
+            z0 = ar["z0"]
+            yi0, yi1 = _fit_y(body_secs, canopy_secs, x, z0, y0), _fit_y(body_secs, canopy_secs, x, z0, y1)
+            yt0, yt1 = _fit_y(body_secs, canopy_secs, x, ztop, y0), _fit_y(body_secs, canopy_secs, x, ztop, y1)
+            rings.append([(x, yi0, z0), (x, yi1, z0), (x, yt1, ztop), (x, yt0, ztop)])
+        meshes.append(make_loft_mesh(f"کنسول دسته ({side_fa})", "interior", "interior_dark",
+                                     rings, cap_start=True, cap_end=True))
+        # storage pocket lid/outline on top
+        zp = ar["z_front"] + (ar["pocket_x0"] - ar["x0"]) / (ar["x1"] - ar["x0"]) * (ar["z_aft"] - ar["z_front"])
+        _add_fitted_box(meshes, f"جیب کنسول ({side_fa})", "interior", "seat_leather",
+                        ar["pocket_x0"], ar["pocket_x1"], y0 + 0.04, y1 - 0.04, zp + 0.005, zp + 0.025,
+                        body_secs, canopy_secs)
+        # wrist-action side stick
+        ys = _fit_y(body_secs, canopy_secs, st["x_top"], st["z_top"] + 0.20, sgn * st["y"], margin=0.09)
+        ys = math.copysign(max(abs(ys), 1.05), sgn)
+        _add_rod(meshes, f"استیک کناری ({side_fa}) — پایه", "interior", "polished_metal",
+                 (st["x"], sgn * ar["y_inner"] + sgn * 0.10, st["z0"]),
+                 (st["x_top"], ys, st["z_top"]), 0.032)
+        _add_box(meshes, f"استیک کناری ({side_fa}) — گریپ", "interior", "dark_carbon",
+                 st["x_top"] - 0.055, st["x_top"] + 0.055, ys - 0.045, ys + 0.045,
+                 st["z_top"] - 0.02, st["z_top"] + 0.20)
+        _add_box(meshes, f"استیک کناری ({side_fa}) — دکمه تریم/PTT", "interior", "control_accent",
+                 st["x_top"] - 0.03, st["x_top"] + 0.01, ys - 0.03, ys + 0.03,
+                 st["z_top"] + 0.20, st["z_top"] + 0.235)
+        # rudder pedals: two plates per seat side
+        pd = it["pedals"]
+        yc = sgn * pd["y_center"]
+        for dy in (-pd["pair_dy"], pd["pair_dy"]):
+            yp = yc + dy
+            _add_box(meshes, f"پدال رودر ({side_fa})", "interior", "polished_metal",
+                     pd["x"], pd["x"] + 0.055, yp - pd["plate_half_w"], yp + pd["plate_half_w"],
+                     pd["z0"], pd["z1"])
+        _add_rod(meshes, f"میل پدال ({side_fa})", "interior", "engine_metal",
+                 (pd["x"] + 0.06, yc - 0.30, pd["z0"] - 0.06),
+                 (pd["x"] + 0.28, yc - 0.30, pd["z0"] + 0.10), 0.022, n=6)
+
+    # ---------------- center console + levers ----------------
+    cc = it["center_console"]
+    hw = cc["half_width"]
+    cc_rings = [
+        [(cc["x0"], -hw, cc["z0"]), (cc["x0"], hw, cc["z0"]),
+         (cc["x0"], hw, cc["z_front"]), (cc["x0"], -hw, cc["z_front"])],
+        [(5.02, -hw, cc["z0"]), (5.02, hw, cc["z0"]),
+         (5.02, hw, cc["z_aft"]), (5.02, -hw, cc["z_aft"])],
+        [(cc["x1"], -hw, cc["z0"]), (cc["x1"], hw, cc["z0"]),
+         (cc["x1"], hw, cc["z_aft"]), (cc["x1"], -hw, cc["z_aft"])],
+    ]
+    meshes.append(make_loft_mesh("کنسول مرکزی", "interior", "interior_dark",
+                                 cc_rings, cap_start=True, cap_end=True))
+    for lv in cc["levers"]:
+        xl, yl = lv["x"], lv["y"]
+        _add_rod(meshes, f"اهرم {lv['name']}", "interior", "polished_metal",
+                 (xl, yl, cc["z_aft"] - 0.02), (xl + 0.07, yl, cc["z_aft"] + 0.24), 0.022, n=6)
+        _add_box(meshes, f"دسته {lv['name']}", "interior", lv["mat"],
+                 xl + 0.04, xl + 0.11, yl - 0.035, yl + 0.035,
+                 cc["z_aft"] + 0.23, cc["z_aft"] + 0.29)
+
+    # ---------------- instrument panel, EFIS screens, center stack, switches ----------------
+    pn = it["panel"]
+    _add_fitted_box(meshes, "داشبورد کابین (Instrument Panel)", "interior", "interior_dark",
+                    pn["x_front"], pn["x_back"], -pn["half_width"], pn["half_width"],
+                    pn["z_bottom"], pn["z_top"], body_secs, canopy_secs)
+    gs = pn["glare_shield"]
+    _add_fitted_box(meshes, "سایه‌بان داشبورد (Glare Shield)", "interior", "dark_carbon",
+                    gs["x0"], gs["x1"], -gs["half_width"], gs["half_width"], gs["z0"], gs["z1"],
+                    body_secs, canopy_secs)
+    for idx, sc in enumerate(pn["screens"]):
+        yc = sc["y"]
+        # keep screens on the panel face where the tapered panel is wide enough
+        _add_box(meshes, "قاب نمایشگر EFIS", "interior", "dark_carbon",
+                 pn["x_front"] - 0.026, pn["x_front"] - 0.004,
+                 yc - sc["half_width"] - 0.03, yc + sc["half_width"] + 0.03,
+                 sc["z0"] - 0.03, sc["z1"] + 0.03)
+        _add_box(meshes, "نمایشگر EFIS", "interior", "display_glow",
+                 pn["x_front"] - 0.036, pn["x_front"] - 0.024,
+                 yc - sc["half_width"], yc + sc["half_width"], sc["z0"], sc["z1"])
+    # center avionics stack + switches (gear + landing brake at centre IP)
+    _add_box(meshes, "استک اویونیک مرکزی", "interior", "dark_carbon",
+             pn["x_front"] - 0.022, pn["x_front"] - 0.002, -0.15, 0.15, 3.30, 3.96)
+    for zz, mat, lbl in ((3.84, "display_glow", "رادیو"), (3.68, "polished_metal", "ترانسپاندر")):
+        _add_box(meshes, f"پنل {lbl}", "interior", mat,
+                 pn["x_front"] - 0.030, pn["x_front"] - 0.020, -0.10, 0.10, zz, zz + 0.09)
+    for zz, lbl in ((3.50, "سوئیچ ارابه فرود"), (3.40, "سوئیچ ترمز فرود")):
+        _add_rod(meshes, lbl, "interior", "control_accent",
+                 (pn["x_front"] - 0.01, 0.0, zz), (pn["x_front"] - 0.07, 0.0, zz + 0.04), 0.016, n=6)
+    # structural IP bulkhead (X-ray)
+    _add_profile_plate(
+        meshes, "بالکهد داشبورد (IP_BH)", "internal", "interior_dark",
+        pn["bulkhead_x0"], pn["bulkhead_x1"], pn["bulkhead_half_width"],
+        pn["bulkhead_z0"], pn["bulkhead_z1"], pn["bulkhead_profile"],
+        body_secs=body_secs, canopy_secs=canopy_secs,
+    )
+
+    # ---------------- fuel selector on front seatback centre ----------------
+    fs = it["fuel_selector"]
+    _add_box(meshes, "بدنه سلکتور سوخت", "interior", "engine_metal",
+             fs["x"], fs["x"] + 0.07, -0.075, 0.075, fs["z"] - 0.075, fs["z"] + 0.075)
+    _add_rod(meshes, "اهرم سلکتور سوخت", "interior", "control_accent",
+             (fs["x"] + 0.06, 0.0, fs["z"]), (fs["x"] + 0.13, 0.16, fs["z"] + 0.14), 0.018, n=6)
+
+    # ---------------- baggage area (rear-seat leg area, FS 90 arm) ----------------
+    bg = it["baggage"]
+    _add_box(meshes, "کف محفظه بار", "interior", "interior_dark",
+             bg["x0"], bg["x1"], -bg["half_width"], bg["half_width"], bg["z0"], bg["z1"])
+    _add_box(meshes, "لبه محفظه بار", "interior", "interior_dark",
+             bg["x0"], bg["x0"] + 0.06, -bg["half_width"], bg["half_width"], bg["z1"], bg["lip_z1"])
+
+    # ---------------- bulkheads F22 / F28 / landing gear (X-ray) ----------------
+    _add_ellipse_plate(meshes, "بالکهد F22", "internal", "interior_dark",
+                       body_secs, 22.04 / 12.0 - 0.02, 0.045, 0.90)
+    _add_ellipse_plate(meshes, "بالکهد F28", "internal", "interior_dark",
+                       body_secs, 28.0 / 12.0 - 0.02, 0.045, 0.90)
+    _add_ellipse_plate(meshes, "بالکهد ارابه فرود اصلی", "internal", "interior_dark",
+                       body_secs, cg["landing_gear"]["main_x_ft"], 0.05, 0.84, z_override=(2.42, 4.82))
+
+    # ---------------- firewall + vent lines + fuse/ground buses ----------------
+    fw = it["firewall"]
+    _add_profile_plate(
+        meshes, "فایروال (Firewall)", "internal", "firewall_heat",
+        fw["x"] - fw["thickness"] / 2, fw["x"] + fw["thickness"] / 2,
+        fw["half_width_max"], fw["z_bottom"], fw["z_top"], fw["profile"],
+        body_secs=body_secs, canopy_secs=canopy_secs,
+    )
+    vt = it["fuel_tanks"]["vents"]
+    for sgn in (1, -1):
+        vy_end = _fit_y(body_secs, [], vt["firewall_x"], vt["z"], sgn * vt["y"], margin=0.03)
+        _add_rod(meshes, "خط ونت سوخت", "internal", "polished_metal",
+                 (vt["firewall_x"], sgn * 0.28, vt["z"]), (vt["firewall_x"], vy_end, vt["z"]),
+                 0.024, n=6)
+    for sgn in (1, -1):
+        _add_box(meshes, "باس فیوز/زمین روی فایروال", "internal", "engine_metal",
+                 fw["x"] - 0.10, fw["x"] - 0.045, sgn * 0.72 - 0.14, sgn * 0.72 + 0.14, 4.16, 4.36)
+        for k in range(4):
+            _add_box(meshes, "فیوز ATO", "internal", "control_accent",
+                     fw["x"] - 0.115, fw["x"] - 0.10, sgn * 0.72 - 0.11 + k * 0.06,
+                     sgn * 0.72 - 0.07 + k * 0.06, 4.20, 4.32)
+
+    # ---------------- fuel tanks (wet strake cells) + caps/sumps/drains ----------------
+    tk = it["fuel_tanks"]
+    tank_loop = sample_airfoil_loop(e1230_up, e1230_lo, n_per_side=18,
+                                    x_start=tk["chord_start_frac"], x_end=tk["chord_end_frac"])
+    ys_tanks = [tk["y_start"], 2.6, 3.4, 4.2, tk["y_end"]]
+    for sgn in (1, -1):
+        side_fa = "راست" if sgn > 0 else "چپ"
+        t_rings = []
+        for y in ys_tanks:
+            le, ch, tw = interp_wing_station(w_secs, y)
+            ring = []
+            for fx, fy in tank_loop:
+                ring.append((le + fx * ch, sgn * y, wing_z + fy * ch * tk["thickness_scale"]))
+            t_rings.append(ring)
+        meshes.append(make_loft_mesh(
+            f"مخزن سوخت استرک ({side_fa})", "internal", "fuel_envelope",
+            t_rings, cap_start=True, cap_end=True, flip_winding=(sgn < 0),
+        ))
+        # filler cap
+        cap = tk["cap"]
+        le_c, ch_c, _ = interp_wing_station(w_secs, cap["y"])
+        x_cap = le_c + cap["chord_frac"] * ch_c
+        z_cap = wing_z + 0.30
+        _add_rod(meshes, f"درب سوخت ({side_fa})", "internal", "polished_metal",
+                 (x_cap, sgn * cap["y"], z_cap), (x_cap, sgn * cap["y"], z_cap + 0.12),
+                 cap["radius"], n=10)
+        # two sump blisters at fuselage junction
+        for xs in tk["sumps"]["x"]:
+            srings = build_pod_rings(xs - 0.5 * tk["sumps"]["length"], sgn * tk["sumps"]["y"],
+                                     tk["sumps"]["z"], tk["sumps"]["length"],
+                                     tk["sumps"]["diameter"], n_circ=12,
+                                     fineness_nose=0.4, fineness_tail=0.4)
+            meshes.append(make_loft_mesh(
+                f"سامپ سوخت ({side_fa})", "internal", "fuel_envelope",
+                srings, cap_start=True, cap_end=True,
+            ))
+        # drain valve near strake leading edge
+        le_d, _, _ = interp_wing_station(w_secs, tk["drains"]["y"])
+        xd = le_d + 0.12
+        _add_rod(meshes, f"درین سوخت ({side_fa})", "internal", "polished_metal",
+                 (xd, sgn * tk["drains"]["y"], 3.40), (xd, sgn * tk["drains"]["y"], 3.58),
+                 tk["drains"]["radius"], n=8)
+
+    # ---------------- fuel pumps / lines (firewall forward of cabin) ----------------
+    for sgn in (1, -1):
+        _add_rod(meshes, "پمپ سوخت الکتریکی", "internal", "engine_metal",
+                 (9.55, sgn * 0.22, 3.05), (9.85, sgn * 0.22, 3.05), 0.075, n=10)
+        _add_rod(meshes, "خط سوخت به موتور", "internal", "polished_metal",
+                 (5.95, sgn * 0.05, 3.25), (9.55, sgn * 0.18, 3.05), 0.020, n=6)
+        _add_rod(meshes, "خط سوخت از پمپ به فایروال", "internal", "polished_metal",
+                 (9.85, sgn * 0.22, 3.05), (10.45, sgn * 0.22, 3.35), 0.020, n=6)
+
+    # ---------------- engine bay: O-360 block, mount, exhaust, baffles, accessories ----------------
+    en = it["engine"]
+    ecx, ecz = en["x"], en["z"]
+    cl, cw, chh = en["crankcase_dims"]
+    _add_box(meshes, "بلوک موتور O-360", "internal", "engine_metal",
+             ecx - cl / 2, ecx + cl / 2, -cw / 2, cw / 2, ecz - chh / 2, ecz + chh / 2)
+    for dx in en["cyl_x_offsets"]:
+        for dy in en["cyl_y_offsets"]:
+            cx0, cy0, cz0 = ecx + dx, dy, ecz
+            lx, ly, lz = en["cyl_dims"]
+            _add_box(meshes, "سیلندر موتور", "internal", "engine_metal",
+                     cx0 - lx / 2, cx0 + lx / 2, cy0 - ly / 2, cy0 + ly / 2, cz0 - lz / 2, cz0 + lz / 2)
+            # rocker cover outboard
+            ys = 1 if dy > 0 else -1
+            _add_box(meshes, "درپوش سوپاپ", "internal", "polished_metal",
+                     cx0 - lx / 2 + 0.04, cx0 + lx / 2 - 0.04,
+                     min(ys * (abs(dy) + ly / 2), ys * (abs(dy) + ly / 2 + 0.05)),
+                     max(ys * (abs(dy) + ly / 2), ys * (abs(dy) + ly / 2 + 0.05)),
+                     cz0 - lz / 2 + 0.06, cz0 + lz / 2 - 0.06)
+    # engine mount tubes
+    for sy in (1, -1):
+        for sz in en["mount_z"]:
+            _add_rod(meshes, "لوله مانت موتور", "internal", "polished_metal",
+                     (en["mount_x"] + 0.02, sy * en["mount_dy"], sz),
+                     (ecx - 0.36, sy * 0.36, ecz + (sz - 3.88) * 0.8), 0.035, n=8)
+    # exhaust pipes + collector
+    for sgn in (1, -1):
+        _add_rod(meshes, "اگزوز موتور", "internal", "engine_metal",
+                 (ecx - 0.25, sgn * 0.55, ecz - 0.22), (ecx + 0.10, sgn * 0.45, en["exhaust_z"] + 0.08),
+                 0.055, n=8)
+        _add_rod(meshes, "اگزوز موتور", "internal", "engine_metal",
+                 (ecx + 0.10, sgn * 0.45, en["exhaust_z"] + 0.08),
+                 (en["exhaust_x_end"], sgn * 0.25, en["exhaust_z"]), 0.055, n=8)
+    _add_box(meshes, "جمع‌کننده اگزوز", "internal", "engine_metal",
+             en["exhaust_x_end"], en["exhaust_x_end"] + 0.24, -0.30, 0.30,
+             en["exhaust_z"] - 0.10, en["exhaust_z"] + 0.12)
+    # cooling baffles
+    _add_box(meshes, "بافل خنک‌کننده (بالا)", "internal", "dark_carbon",
+             ecx - 0.42, ecx + 0.42, -0.80, 0.80, ecz + 0.215, ecz + 0.235)
+    _add_box(meshes, "بافل خنک‌کننده (عقب)", "internal", "dark_carbon",
+             ecx + 0.40, ecx + 0.42, -0.80, 0.80, ecz - 0.40, ecz + 0.22)
+    # starter + alternators
+    for sgn in (1, -1):
+        _add_rod(meshes, "استارتر/آلترناتور", "internal", "polished_metal",
+                 (ecx - 0.62, sgn * 0.40, ecz - 0.46), (ecx - 0.38, sgn * 0.40, ecz - 0.46),
+                 0.135, n=12)
+    # oil cooler + plenum
+    _add_box(meshes, "خنک‌کن روغن", "internal", "engine_metal",
+             11.70, 11.98, -0.58, -0.26, 3.42, 3.78)
+    # prop extension shaft to spinner/prop hub
+    _add_rod(meshes, "شفت رابط ملخ", "internal", "polished_metal",
+             (ecx + cl / 2, 0.0, ecz), (en["shaft_end_x"], 0.0, en["shaft_end_z"]),
+             0.10, n=12)
+
+    # ---------------- batteries / fuse buses under front seats ----------------
+    bt = it["batteries"]
+    lx, ly, lz = bt["dims"]
+    for sgn in (1, -1):
+        yc = sgn * bt["y"]
+        _add_box(meshes, "باتری زیر صندلی جلو", "internal", "engine_metal",
+                 bt["x"] - lx / 2, bt["x"] + lx / 2, yc - ly / 2, yc + ly / 2,
+                 bt["z"] - lz / 2, bt["z"] + lz / 2)
+        _add_box(meshes, "ترمینال باتری", "internal", "control_accent",
+                 bt["x"] - 0.04, bt["x"] + 0.04, yc - 0.06, yc + 0.06,
+                 bt["z"] + lz / 2, bt["z"] + lz / 2 + 0.04)
+        _add_box(meshes, "باس فیوز ATO زیر صندلی", "internal", "dark_carbon",
+                 bt["x"] + 0.42, bt["x"] + 0.72, sgn * bt["fuse_bus_y"] - 0.08,
+                 sgn * bt["fuse_bus_y"] + 0.08, bt["fuse_bus_z"], bt["fuse_bus_z"] + 0.12)
+
+    # ---------------- landing brake (belly) + actuator ----------------
+    lb = it["landing_brake"]
+    lb_x1 = lb["hinge_x"] + lb["length"]
+    lb_rings = []
+    for lx in (lb["hinge_x"], lb_x1):
+        zb = _interp_sec(body_secs, lx, "z_bot_ft")
+        z0 = (zb - 0.02) if zb is not None else lb["z"]
+        hw = lb["half_width"]
+        lb_rings.append([(lx, -hw, z0), (lx, hw, z0), (lx, hw, z0 + 0.04), (lx, -hw, z0 + 0.04)])
+    meshes.append(make_loft_mesh("صفحه ترمز فرود شکمی", "internal", "dark_carbon",
+                                 lb_rings, cap_start=True, cap_end=True))
+    _add_box(meshes, "اکچویتور ترمز فرود", "internal", "engine_metal",
+             lb["actuator_x0"], lb["actuator_x1"], -0.08, 0.08,
+             lb["actuator_z"] - 0.06, lb["actuator_z"] + 0.06)
+
+    # ---------------- nose ballast + pitch-trim actuator ----------------
+    nb = it["nose_ballast"]
+    bx, by, bz = nb["dims"]
+    _add_box(meshes, "بالاست بینی", "internal", "engine_metal",
+             nb["x"] - bx / 2, nb["x"] + bx / 2, -by / 2, by / 2,
+             nb["z"] - bz / 2, nb["z"] + bz / 2)
+    ta = it["trim_actuator"]
+    _add_box(meshes, "اکچویتور تریم پیچ", "internal", "engine_metal",
+             ta["x"], ta["x"] + 0.16, ta["y"] - 0.06, ta["y"] + 0.06,
+             ta["z"] - 0.06, ta["z"] + 0.06)
+    _add_rod(meshes, "میله الواتور", "internal", "polished_metal",
+             (ta["x"] + 0.02, -1.12, ta["z"]), (ta["x"] + 0.02, 1.12, ta["z"]), 0.022, n=6)
+
+
+# ---------------------------------------------------------------------------
 # Full Aircraft Builder
 # ---------------------------------------------------------------------------
 def build_aircraft_data():
@@ -374,37 +867,17 @@ def build_aircraft_data():
             rail_rings, cap_start=True, cap_end=True,
         ))
 
-    # Cockpit interior: instrument panel (FS 40 in = 3.333 ft -> actually canopy starts at 3.53 ft, panel sits at x=4.05 ft)
-    # and 4 sculpted seats visible through the tinted canopy
-    panel_rings = [
-        [(4.10, -1.05, 3.35), (4.10, 1.05, 3.35), (4.10, 0.95, 4.18), (4.10, -0.95, 4.18)],
-        [(4.26, -1.05, 3.35), (4.26, 1.05, 3.35), (4.26, 0.95, 4.18), (4.26, -0.95, 4.18)],
-    ]
-    meshes.append(make_loft_mesh(
-        "داشبورد کابین (Instrument Panel)", "canopy", "interior_dark",
-        panel_rings, cap_start=True, cap_end=True,
-    ))
-    for row_name, sx, sy_off in (("جلو", 5.25, 0.62), ("عقب", 7.45, 0.56)):
-        for sgn in (1, -1):
-            yc = sgn * sy_off
-            seat_rings = [
-                [(sx - 0.55, yc - 0.36, 2.75), (sx - 0.55, yc + 0.36, 2.75),
-                 (sx - 0.55, yc + 0.36, 2.95), (sx - 0.55, yc - 0.36, 2.95)],
-                [(sx + 0.15, yc - 0.36, 2.75), (sx + 0.15, yc + 0.36, 2.75),
-                 (sx + 0.15, yc + 0.36, 2.95), (sx + 0.15, yc - 0.36, 2.95)],
-                [(sx + 0.52, yc - 0.34, 3.88), (sx + 0.52, yc + 0.34, 3.88),
-                 (sx + 0.32, yc + 0.34, 3.98), (sx + 0.32, yc - 0.34, 3.98)],
-            ]
-            meshes.append(make_loft_mesh(
-                f"صندلی کابین ({row_name})", "canopy", "seat_leather",
-                seat_rings, cap_start=True, cap_end=True,
-            ))
+    # ------------------------------------------------------------------
+    # 2b. Detailed cabin interior + internal systems (from spec.interior)
+    # ------------------------------------------------------------------
+    wing = cg["main_wing"]
+    wing_z = wing["z_ft"]
+    w_secs = [(s["y_ft"], s["le_x_ft"], s["chord_ft"], s["twist_deg"]) for s in wing["sections"]]
+    add_interior_parts(meshes, spec, cg, body_secs, canopy_secs, w_secs, wing_z, e1230_up, e1230_lo)
 
     # ------------------------------------------------------------------
     # 3. Main Wing (3-section blended Eppler 1230) + Articulated Ailerons
     # ------------------------------------------------------------------
-    wing = cg["main_wing"]
-    wing_z = wing["z_ft"]
     w_secs = [(s["y_ft"], s["le_x_ft"], s["chord_ft"], s["twist_deg"]) for s in wing["sections"]]
 
     # Dense spanwise stations for crisp strake transition & smooth washout
@@ -700,19 +1173,9 @@ def build_aircraft_data():
         ))
 
     # ------------------------------------------------------------------
-    # 8. Internal Engineering Envelopes (Fuel Strakes & Occupants)
+    # 8. Engineering Occupant Envelopes (separate toggle, hidden by default)
     # ------------------------------------------------------------------
     env = cg["internal_envelopes"]
-    for side_fa, sgn in (("راست", 1), ("چپ", -1)):
-        f = env["fuel_strake"]
-        f_rings = build_pod_rings(
-            f["x_ft"], sgn * f["y_ft"], f["z_ft"],
-            f["length_ft"], f["diameter_ft"], n_circ=20,
-        )
-        meshes.append(make_loft_mesh(
-            f"مخزن سوخت استرک ({side_fa})", "internal", "fuel_envelope",
-            f_rings, cap_start=True, cap_end=True,
-        ))
     for key, label in (("front_occupants", "پاکت سرنشینان جلو"), ("rear_occupants", "پاکت سرنشینان عقب")):
         o = env[key]
         o_rings = build_pod_rings(
@@ -720,7 +1183,7 @@ def build_aircraft_data():
             o["length_ft"], o["diameter_ft"], n_circ=20,
         )
         meshes.append(make_loft_mesh(
-            label, "internal", "occupant_envelope",
+            label, "envelopes", "occupant_envelope",
             o_rings, cap_start=True, cap_end=True,
         ))
 
@@ -742,6 +1205,8 @@ def build_aircraft_data():
             "prop_diam": cg["propulsion"]["prop_diameter_ft"],
         },
         "ref": fc_data["reference_geometry"],
+        "interior": spec["interior"]["spec_rows"],
+        "interiorNote": spec["interior"]["note"],
         "cg_envelope": {
             "fwd_x": fc_data["cg_envelope"]["approved_forward_x_ft"],
             "aft_x": fc_data["cg_envelope"]["approved_aft_x_ft"],

@@ -154,6 +154,37 @@
 - **ابعاد DXF:** تلرانس دیجیتایز در `DIMENSIONS.md`/`dimensions.json` ثبت شده؛ مقادیر این برگه برای ابعاد هندسی از اسپک اصلاح‌شدهٔ ریپو (`cozy_design_spec.json`) گرفته شده‌اند، نه از گردآوری‌های اینترنتی.
 - اعداد گردآوری‌های ثانویه (بخش ۶) «نمایندگان ناوگان»‌اند، نه مشخصات یک هواپیمای خاص.
 
+## ۱۱) کابین و قطعات داخلی (مدل‌سازی‌شده در هر دو برنامه)
+
+> منبع ماشین‌خوان: `cozy_design_spec.json` → بخش `interior` (هندسهٔ `geometry`، قطعات `parts` با جرم و منبع، جدول `spec_rows`).
+> هر دو سازندهٔ مدل (ویور آفلاین HTML و `foiley/build_cozy_mk4.py`) همین بخش را می‌خوانند تا هندسه و جرم‌ها یکسان بمانند.
+
+| مورد | مقدار / مشخصات |
+|:--|:--|
+| ابعاد کابین (جلو / عقب) | 42×38 in / 38×37 in |
+| طول کابین (جلو / عقب) | 70 / 54 in (POH) |
+| صندلی‌ها | ۴ صندلی نیمه‌خوابیده (۲ جلو + ۲ عقب) |
+| قالب پشتی صندلی | SEATBACK.HPG — 42.0×28.8 in |
+| کنسول‌های دسته | ۲ کنسول با جیب + استیک مچی دوطرفه |
+| کنسول مرکزی | گاز، میکسچر، دریچه خنک‌کن روغن |
+| داشبورد | IP_BH.HPG — 39.2×24.1 in + ۲ EFIS |
+| سوئیچ‌های ارابه / ترمز فرود | مرکز داشبورد (ترمز فرود: بخش پایین) |
+| پدال‌های رودر | قابل تنظیم دوطرفه + ترمز با ادامه فشار |
+| فایروال | FIREWALL.HPG — 38.54×33.39 in @ x=10.42 ft |
+| مخازن سوخت | ۲ استرک ۲۶ گالنی (N83MZ: ۲۸) — سلکتور روی پشتی جلو |
+| سامپ / ونت / درین سوخت | ۲ سامپ در هر مخزن، ۲ ونت، ۲ درین |
+| موتور و متعلقات | O-360، مانت، اگزوز، بافل، استارتر/آلترناتور |
+| باتری‌ها | ۲ عدد زیر صندلی جلو + باس فیوز/زمین |
+| ترمز فرود شکمی | لولا ۲٫۲۵ in عقب‌تر از لبه پایین پشتی جلو |
+| بالاست بینی | بازوی FS 11.5 in (POH N83MZ) |
+| محفظه بار | ناحیه پای سرنشین عقب (بازوی FS 90 in) |
+
+**یادداشت دقت:** Interior parts are modelled in the project datum (X ft aft of nose tip, Y starboard, Z ft above ground). Cabin dimensions, control layout, fuel-system layout and W&B arms are from the N83MZ POH (aircraft-specific); bulkhead/seatback outline dimensions come from the archived HPGL templates; masses marked approximate are model allocations from the existing closure masses, not weighed parts. approx=true means derived/modelled.
+
+**منابع:** manuals_archive/official/N83MZ_POH_R7_owners_manual.pdf (pp. 9-20, 41-45)؛ manuals_archive/cad_templates/{SEATBACK,FIREWALL,IP_BH,LG_BLKHD}.HPG, PEDALS.DXF؛ COZY_ALL_TEXT_FOR_AI.md (Newsletters: bulkhead estimator weights; landing-brake hinge note; firewall/IP stations)؛ cozy_design_spec.json corrected_geometry (fuselage/canopy/wing loft, propulsion, landing gear) and flight_limitations
+
+**تفکیک جرم قطعات (Foiley، نقطه‌ای):** Interior point masses are added without changing gross mass or target CG: instrument panel 14 + batteries 4.4 + nose ballast 9.6 = 28.0 kg replace the former 28 kg instrument closure; engine mount 5 + exhaust 6 + baffles 2 + starter/alternators 8 = 21.0 kg are carved from the 110 kg aft-systems closure (residual 89 kg stays the CG-trim ballast, iterated); seats 7.6 + seatback bulkhead 2.34 + F22/F28 1.41 + firewall 3.18 + landing-gear bulkhead 2.21 + fuel-tank shells 5.0 + landing brake 2.5 = 24.24 kg are carved from the 122 kg fuselage structure closure (now 97.76 kg). Fuel 141.5 kg is split left/right at POH W&B arm FS 103 in and y = +/-2.55 ft. Resulting model: mass 929.86 kg, CoG x 2.4996 m (FS 98.41 in), Ixx 492.6 / Iyy 878.7 / Izz 1289.6 / Ixz 52.2 kg.m2. Part positions use the shared interior.geometry; seats use POH W&B arms FS 57/101 in.
+
 ## منابع
 
 1. صفحهٔ رسمی مشخصات سازنده — cozyaircraft.com/specs.html

@@ -17,7 +17,9 @@ checks.append(("C2/C3/P1/P3/P4/H5", rc == 0 and "remaining_phases_summary" in ou
 
 try:
     s = json.loads((ROOT / "phase_completion" / "remaining_phases_summary.json").read_text(encoding="utf-8"))
-    checks.append(("C2 inertia bands sane", 900 < s["C2_inertia_monte_carlo"]["inertia"]["Iyy"]["foiley_nominal"] < 1100, str(s["C2_inertia_monte_carlo"]["inertia"]["Iyy"])))
+    # Iyy nominal moved 1002 -> 879 kg.m2 after the interior/internal-systems mass
+    # breakdown replaced the lumped 110 kg aft closure (2026-12-20); band widened accordingly.
+    checks.append(("C2 inertia bands sane", 800 < s["C2_inertia_monte_carlo"]["inertia"]["Iyy"]["foiley_nominal"] < 1100, str(s["C2_inertia_monte_carlo"]["inertia"]["Iyy"])))
     checks.append(("C3 single-point error", -5 < s["C3_airspeed_calibration"]["indicated_error_pct"] < 0, str(s["C3_airspeed_calibration"])))
     checks.append(("H5 crosswind placards", s["H5_crosswind"]["placard_takeoff_kt"] == 15 and s["H5_crosswind"]["placard_landing_kt"] == 20, str(s["H5_crosswind"])))
     checks.append(("P4 manual FF anchor ±15%", abs(s["P4_range_BSFCmap"]["manual_N83MZ_166kt_8500ft_LOP"]["ff_gph"] - 8.3) / 8.3 < 0.15, str(s["P4_range_BSFCmap"]["manual_N83MZ_166kt_8500ft_LOP"])))

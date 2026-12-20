@@ -3,43 +3,43 @@
  "C2_inertia_monte_carlo": {
   "method": "4000ومونت‌کارلو: جرم‌های نقطه‌ای build_cozy_mk4.py با ±10٪ یکنواخت، موقعیت ±3cm؛ جرم بقیه یکپارچه در CG مدل؛ نرمال‌سازی به I مبنای Foiley (.mass). Swing Test واقعی هنوز دروازهٔ فاز ۱ است (سخت‌افزار).",
   "n_trials": 4000,
-  "named_point_masses": 7,
+  "named_point_masses": 25,
   "mass_kg_p5_p95": [
-   957.5,
-   1019.9
+   983.2,
+   1042.2
   ],
   "cgx_m_p5_p95": [
-   2.4412,
-   2.5024
+   2.4437,
+   2.497
   ],
   "inertia": {
    "Ixx": {
-    "foiley_nominal": 407.34,
-    "mc_median": 401.44,
-    "mc_p5": 224.4,
-    "mc_p95": 609.82,
-    "rel_band_pct": 48.0
+    "foiley_nominal": 492.56,
+    "mc_median": 491.86,
+    "mc_p5": 460.16,
+    "mc_p95": 524.98,
+    "rel_band_pct": 6.6
    },
    "Iyy": {
-    "foiley_nominal": 1002.28,
-    "mc_median": 1002.22,
-    "mc_p5": 951.04,
-    "mc_p95": 1055.29,
+    "foiley_nominal": 878.71,
+    "mc_median": 878.21,
+    "mc_p5": 833.92,
+    "mc_p95": 925.83,
     "rel_band_pct": 5.2
    },
    "Izz": {
-    "foiley_nominal": 1325.98,
-    "mc_median": 1325.83,
-    "mc_p5": 1258.11,
-    "mc_p95": 1396.81,
-    "rel_band_pct": 5.2
+    "foiley_nominal": 1289.6,
+    "mc_median": 1288.74,
+    "mc_p5": 1231.05,
+    "mc_p95": 1349.99,
+    "rel_band_pct": 4.6
    },
    "Ixz": {
-    "foiley_nominal": 49.21,
-    "mc_median": 49.02,
-    "mc_p5": 31.97,
-    "mc_p95": 67.0,
-    "rel_band_pct": 35.7
+    "foiley_nominal": 52.18,
+    "mc_median": 52.23,
+    "mc_p5": 38.82,
+    "mc_p95": 65.09,
+    "rel_band_pct": 25.1
    }
   }
  },

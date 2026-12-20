@@ -1,435 +1,1129 @@
 {
- "schema": "cozy-design-spec/1",
- "aircraft": "COZY Mark IV (4-place canard pusher)",
- "units": {
-  "length": "ft",
-  "area": "ft^2",
-  "angle": "deg",
-  "weight": "lb",
-  "power": "hp"
- },
- "datum": {
-  "x_origin": "Nose tip (X = 0, +X aft)",
-  "y_origin": "Aircraft symmetry plane (Y = 0, +Y starboard/right)",
-  "z_origin": "Ground line (Z = 0, +Z up)",
-  "plans_fs_note": "COZY Mark IV construction plans place instrument panel at FS 40 in and approved CG range at FS 97..102 in."
- },
- "published_specs": {
-  "sources": [
-   "CozyAircraft / Nat Puffer official specs (cozyaircraft.com/specs.html)",
-   "Aircraft Spruce Cozy Mark IV Info Pack",
-   "Cozy Builders (cozybuilders.org)"
-  ],
-  "seats": 4,
-  "engine": "Lycoming O-360 (180 hp)",
-  "empty_weight_lb": 1050.0,
-  "gross_weight_lb": 2050.0,
-  "fuel_capacity_us_gal": 52.0,
-  "wing_span_ft": 28.1,
-  "wing_area_ft2": 88.3,
-  "canard_span_ft": 12.6,
-  "canard_area_ft2": 14.7,
-  "length_ft": 16.9,
-  "height_ft": 7.9,
-  "cabin_width_front_in": 42.0,
-  "cabin_width_rear_in": 38.0,
-  "cg_range_plans_fs_in": [
-   97.0,
-   102.0
-  ],
-  "nominal_cg_from_nose_ft": 8.33,
-  "wing_airfoil": "Modified Eppler 1230 (airfoil/e1230.dat)",
-  "canard_airfoil": "Roncz R1145MS (airfoil/r1145ms.dat)",
-  "cruise_speed_mph_75pct": 220.0,
-  "min_speed_mph": 64.0,
-  "takeoff_distance_solo_ft": 1200,
-  "takeoff_distance_gross_ft": 1700,
-  "climb_rate_solo_fpm": 2000,
-  "climb_rate_gross_fpm": 1200,
-  "cruise_speed_mph_40pct_12000ft": 185,
-  "max_range_mi_75pct": 1000,
-  "max_range_mi_40pct": 1300,
-  "service_ceiling_ft": 20000,
-  "landing_distance_solo_ft": 1000,
-  "landing_distance_gross_ft": 1300
- },
- "corrected_geometry": {
-  "main_wing": {
-   "description": "3-section symmetric blended wing: fuselage carry-through + delta strake + swept outer panel",
-   "airfoil": "airfoil/e1230.dat",
-   "root_x_ft": 5.384,
-   "z_ft": 3.769542,
-   "dihedral_deg": 0.0,
-   "root_incidence_deg": 0.5,
-   "strake_break_twist_deg": 0.0,
-   "tip_twist_deg": -2.5,
-   "sections": [
-    {
-     "name": "centerline",
-     "y_ft": 0.0,
-     "le_x_ft": 5.384,
-     "te_x_ft": 13.136,
-     "chord_ft": 7.752,
-     "twist_deg": 0.5
+  "schema": "cozy-design-spec/1",
+  "aircraft": "COZY Mark IV (4-place canard pusher)",
+  "units": {
+    "length": "ft",
+    "area": "ft^2",
+    "angle": "deg",
+    "weight": "lb",
+    "power": "hp"
+  },
+  "datum": {
+    "x_origin": "Nose tip (X = 0, +X aft)",
+    "y_origin": "Aircraft symmetry plane (Y = 0, +Y starboard/right)",
+    "z_origin": "Ground line (Z = 0, +Z up)",
+    "plans_fs_note": "COZY Mark IV construction plans place instrument panel at FS 40 in and approved CG range at FS 97..102 in."
+  },
+  "published_specs": {
+    "sources": [
+      "CozyAircraft / Nat Puffer official specs (cozyaircraft.com/specs.html)",
+      "Aircraft Spruce Cozy Mark IV Info Pack",
+      "Cozy Builders (cozybuilders.org)"
+    ],
+    "seats": 4,
+    "engine": "Lycoming O-360 (180 hp)",
+    "empty_weight_lb": 1050.0,
+    "gross_weight_lb": 2050.0,
+    "fuel_capacity_us_gal": 52.0,
+    "wing_span_ft": 28.1,
+    "wing_area_ft2": 88.3,
+    "canard_span_ft": 12.6,
+    "canard_area_ft2": 14.7,
+    "length_ft": 16.9,
+    "height_ft": 7.9,
+    "cabin_width_front_in": 42.0,
+    "cabin_width_rear_in": 38.0,
+    "cg_range_plans_fs_in": [
+      97.0,
+      102.0
+    ],
+    "nominal_cg_from_nose_ft": 8.33,
+    "wing_airfoil": "Modified Eppler 1230 (airfoil/e1230.dat)",
+    "canard_airfoil": "Roncz R1145MS (airfoil/r1145ms.dat)",
+    "cruise_speed_mph_75pct": 220.0,
+    "min_speed_mph": 64.0,
+    "takeoff_distance_solo_ft": 1200,
+    "takeoff_distance_gross_ft": 1700,
+    "climb_rate_solo_fpm": 2000,
+    "climb_rate_gross_fpm": 1200,
+    "cruise_speed_mph_40pct_12000ft": 185,
+    "max_range_mi_75pct": 1000,
+    "max_range_mi_40pct": 1300,
+    "service_ceiling_ft": 20000,
+    "landing_distance_solo_ft": 1000,
+    "landing_distance_gross_ft": 1300
+  },
+  "corrected_geometry": {
+    "main_wing": {
+      "description": "3-section symmetric blended wing: fuselage carry-through + delta strake + swept outer panel",
+      "airfoil": "airfoil/e1230.dat",
+      "root_x_ft": 5.384,
+      "z_ft": 3.769542,
+      "dihedral_deg": 0.0,
+      "root_incidence_deg": 0.5,
+      "strake_break_twist_deg": 0.0,
+      "tip_twist_deg": -2.5,
+      "sections": [
+        {
+          "name": "centerline",
+          "y_ft": 0.0,
+          "le_x_ft": 5.384,
+          "te_x_ft": 13.136,
+          "chord_ft": 7.752,
+          "twist_deg": 0.5
+        },
+        {
+          "name": "fuselage_side",
+          "y_ft": 1.7,
+          "le_x_ft": 5.384,
+          "te_x_ft": 13.136,
+          "chord_ft": 7.752,
+          "twist_deg": 0.5
+        },
+        {
+          "name": "strake_break",
+          "y_ft": 5.7,
+          "le_x_ft": 10.078,
+          "te_x_ft": 13.571,
+          "chord_ft": 3.493,
+          "twist_deg": 0.0
+        },
+        {
+          "name": "wingtip",
+          "y_ft": 14.0625,
+          "le_x_ft": 13.386,
+          "te_x_ft": 15.103,
+          "chord_ft": 1.717,
+          "twist_deg": -2.5
+        }
+      ],
+      "exposed_area_ft2": 88.55,
+      "aileron": {
+        "y_start_ft": 5.69,
+        "y_end_ft": 10.91,
+        "chord_fraction": 0.2
+      }
     },
-    {
-     "name": "fuselage_side",
-     "y_ft": 1.7,
-     "le_x_ft": 5.384,
-     "te_x_ft": 13.136,
-     "chord_ft": 7.752,
-     "twist_deg": 0.5
+    "canard": {
+      "description": "Rectangular Roncz R1145MS foreplane with +1.5 deg positive incidence (decalage) for safe canard-first stall",
+      "airfoil": "airfoil/r1145ms.dat",
+      "x_ft": 2.139451,
+      "z_ft": 3.940886,
+      "span_ft": 12.563641,
+      "chord_ft": 1.1252,
+      "area_ft2": 14.1366,
+      "sweep_deg": 0.0,
+      "taper": 1.0,
+      "incidence_deg": 1.5,
+      "elevator": {
+        "y_start_ft": 1.38,
+        "y_end_ft": 6.0,
+        "chord_fraction": 0.25
+      }
     },
-    {
-     "name": "strake_break",
-     "y_ft": 5.7,
-     "le_x_ft": 10.078,
-     "te_x_ft": 13.571,
-     "chord_ft": 3.493,
-     "twist_deg": 0.0
+    "winglets": {
+      "description": "Single SYM_XZ mirrored pair so both sides have inward-facing Eppler 1230 camber, 4.27 deg inward cant, and 1.5 deg toe-in",
+      "airfoil": "airfoil/e1230.dat",
+      "root_x_ft": 13.744229,
+      "root_y_ft": 14.0625,
+      "root_z_ft": 3.769542,
+      "height_ft": 4.525088,
+      "root_chord_ft": 1.717,
+      "taper": 0.257932,
+      "aft_station_ft": 16.869224,
+      "inward_cant_deg": 4.27,
+      "toe_in_deg": 1.5,
+      "rudder": {
+        "u_start": 0.15,
+        "u_end": 0.9,
+        "chord_fraction": 0.3
+      }
     },
-    {
-     "name": "wingtip",
-     "y_ft": 14.0625,
-     "le_x_ft": 13.386,
-     "te_x_ft": 15.103,
-     "chord_ft": 1.717,
-     "twist_deg": -2.5
+    "fuselage_and_canopy": {
+      "fuselage_loft": "body_loft.json (38 elliptical sections, x=0..14.0194 ft)",
+      "canopy_loft": "canopy_loft.json (15 sections from DXF 2177, x=3.526..9.500 ft, z_max=5.532 ft)"
+    },
+    "propulsion": {
+      "cowl_x_ft": 11.95,
+      "cowl_z_ft": 3.9,
+      "cowl_length_ft": 2.07,
+      "cowl_diameter_ft": 1.65,
+      "spinner_x_ft": 14.064531,
+      "spinner_z_ft": 4.226773,
+      "spinner_length_ft": 1.351016,
+      "spinner_diameter_ft": 0.924684,
+      "prop_x_ft": 14.191762,
+      "prop_z_ft": 4.226773,
+      "prop_diameter_ft": 5.685553
+    },
+    "landing_gear": {
+      "nose_x_ft": 2.45,
+      "nose_wheel_diameter_ft": 0.834941,
+      "nose_strut_top_z_ft": 2.45,
+      "main_x_ft": 8.15,
+      "main_track_ft": 5.884759,
+      "main_wheel_diameter_ft": 0.865234,
+      "main_strut_root_y_ft": 1.55,
+      "main_strut_root_z_ft": 2.4,
+      "main_tire_designation": "500-5 (6-ply)",
+      "main_tire_od_in_fitted": 12.75,
+      "main_tire_section_width_in": 4.9,
+      "main_rim_diameter_in": 5,
+      "main_wheel_plans": "Cleveland Wheel & Brake #199-152 (plans); common upgrade Matco W51LT/W51S 5-in with triple-puck brakes",
+      "main_axle": "500x5 bolt-on axle, 6 in long, 1-1/4 in castle nut (kit list)",
+      "nose_tire_designation": "10x3.50-4",
+      "nose_tire_od_in": 10.0,
+      "nose_tire_width_in": 3.5,
+      "nose_rim_diameter_in": 4,
+      "nose_wheel_plans": "Gerdes A-1230 nosewheel (plans kit list)",
+      "dxf_wheel_diameter_note": "3-view drawing circles measure 10.38 in (main) / 10.02 in (nose); fitted main tire is the larger 500-5 (12.75 in OD) - model axle height follows the fitted tire, positions/track from DXF"
+    },
+    "internal_envelopes": {
+      "front_occupants": {
+        "x_ft": 4.65,
+        "y_ft": 0.0,
+        "z_ft": 3.55,
+        "length_ft": 1.75,
+        "diameter_ft": 1.9
+      },
+      "rear_occupants": {
+        "x_ft": 7.05,
+        "y_ft": 0.0,
+        "z_ft": 3.55,
+        "length_ft": 1.55,
+        "diameter_ft": 1.85
+      },
+      "fuel_strake": {
+        "x_ft": 7.2,
+        "y_ft": 2.55,
+        "z_ft": 3.77,
+        "length_ft": 3.8,
+        "diameter_ft": 0.65
+      }
     }
-   ],
-   "exposed_area_ft2": 88.55,
-   "aileron": {
-    "y_start_ft": 5.69,
-    "y_end_ft": 10.91,
-    "chord_fraction": 0.2
-   }
   },
-  "canard": {
-   "description": "Rectangular Roncz R1145MS foreplane with +1.5 deg positive incidence (decalage) for safe canard-first stall",
-   "airfoil": "airfoil/r1145ms.dat",
-   "x_ft": 2.139451,
-   "z_ft": 3.940886,
-   "span_ft": 12.563641,
-   "chord_ft": 1.1252,
-   "area_ft2": 14.1366,
-   "sweep_deg": 0.0,
-   "taper": 1.0,
-   "incidence_deg": 1.5,
-   "elevator": {
-    "y_start_ft": 1.38,
-    "y_end_ft": 6.0,
-    "chord_fraction": 0.25
-   }
+  "bugs_fixed_from_previous_baseline": [
+    "Replaced fake single-trapezoid wing + two floating cigar strake PODs with true 3-section blended wing (carry-through + 49.56 deg delta strake + 21.58 deg swept outer panel; exposed area 88.55 ft^2)",
+    "Fixed unrealistic -6.5 deg wing tip washout to realistic COZY Mark IV -2.5 deg washout (+0.5 deg root incidence, 0 deg at strake break, -2.5 deg at tip)",
+    "Added lofted bubble canopy from DXF entity 2177 (x=3.526..9.500 ft, z_max=5.532 ft) seamlessly meeting fuselage sill and turtledeck",
+    "Fixed mirrored winglet bug: replaced two +90 deg rotated winglets (which put asymmetric E1230 camber outward on one side) with a single SYM_XZ mirrored winglet pair with 4.27 deg inward cant and 1.5 deg toe-in",
+    "Fixed floating engine cowl (was z=5.61 ft, now z=3.90 ft), floating occupants (were z=5.21/5.18 ft, now z=3.55 ft inside cabin), and floating fuel pods (were z=4.96 ft, now z=3.77 ft inside strakes)",
+    "Corrected canard chord to 1.1252 ft (area 14.14 ft^2, closer to published 14.7 ft^2) and added +1.5 deg positive incidence (decalage) for safe canard-first stall",
+    "Added OpenVSP SubSurface control surfaces: canard elevators, main wing ailerons, and winglet rudders",
+    "Added nose gear strut and main landing gear fiberglass bow/legs connecting wheels to fuselage belly"
+  ],
+  "flight_limitations": {
+    "source": "COZY Mark IV Owner's Manual, Flight Limitations/Placards (p.36)",
+    "min_front_seat_weight_lb": 238,
+    "min_front_seat_note": "below this, ballast required",
+    "max_front_seat_weight_lb": 407,
+    "max_gear_extension_speed_kias": 140,
+    "max_speed_gear_down_kias": 160,
+    "maneuver_speed_kias": 140,
+    "load_limit_normal_category_g": {
+      "positive": 3.8,
+      "negative": -1.52
+    },
+    "approved_maneuvers": [
+      "chandelles (entry 130 KIAS)",
+      "lazy eights (entry 130 KIAS)",
+      "steep turns (entry 130 KIAS)",
+      "stalls, slow deceleration from level flight (entry 110 KIAS)",
+      "accelerated stall (entry 120 KIAS)"
+    ],
+    "note": "Abrupt use of controls prohibited above maneuver speed. No aerobatic maneuvers beyond the approved list."
   },
-  "winglets": {
-   "description": "Single SYM_XZ mirrored pair so both sides have inward-facing Eppler 1230 camber, 4.27 deg inward cant, and 1.5 deg toe-in",
-   "airfoil": "airfoil/e1230.dat",
-   "root_x_ft": 13.744229,
-   "root_y_ft": 14.0625,
-   "root_z_ft": 3.769542,
-   "height_ft": 4.525088,
-   "root_chord_ft": 1.717,
-   "taper": 0.257932,
-   "aft_station_ft": 16.869224,
-   "inward_cant_deg": 4.27,
-   "toe_in_deg": 1.5,
-   "rudder": {
-    "u_start": 0.15,
-    "u_end": 0.9,
-    "chord_fraction": 0.3
-   }
+  "v_speeds_secondary_compilations": {
+    "caveat": "Secondary compilations (aggregator/buyers-guide data), not a substitute for the individual airframe POH",
+    "Vne_kias": 195,
+    "Vno_kias": 170,
+    "Va_kias": 140,
+    "Vs1_kias": 64,
+    "Vx_kias": 80,
+    "Vy_kias": 95,
+    "best_glide_kias": 90,
+    "approach_speed_kias": "80-85",
+    "typical_fuel_burn_gph_cruise": 9.5,
+    "typical_range_nm_with_reserves": 870
   },
-  "fuselage_and_canopy": {
-   "fuselage_loft": "body_loft.json (38 elliptical sections, x=0..14.0194 ft)",
-   "canopy_loft": "canopy_loft.json (15 sections from DXF 2177, x=3.526..9.500 ft, z_max=5.532 ft)"
+  "flight_test_data": {
+    "neutral_point_fs_in": 105.4,
+    "neutral_point_note": "after canard span shortening (6 in total) + lower winglets; elevator-position vs speed/CG flight-test programme (Newsletter #44)",
+    "usable_cg_range_fs_in": [
+      97.5,
+      102.1
+    ],
+    "canard_tip_to_tip_span_final_in": 151,
+    "min_speed_full_aft_stick": "canard bobbing at 60-64 KIAS, wings level, stick on back stop (PFA/JAR-VLA test of G-BYLZ at up to 1800 lb, Newsletter #84)",
+    "power_off_glide_angle_deg": 3.7,
+    "power_off_glide_note": "Sport Aviation evaluation (cozyarticle.pdf); implies L/D ~15.5",
+    "stall_characteristic": "canard stalls first (nose bob/drop, nose resuscitation); main wing cannot be stalled within the approved CG range with lower winglets fitted"
   },
-  "propulsion": {
-   "cowl_x_ft": 11.95,
-   "cowl_z_ft": 3.9,
-   "cowl_length_ft": 2.07,
-   "cowl_diameter_ft": 1.65,
-   "spinner_x_ft": 14.064531,
-   "spinner_z_ft": 4.226773,
-   "spinner_length_ft": 1.351016,
-   "spinner_diameter_ft": 0.924684,
-   "prop_x_ft": 14.191762,
-   "prop_z_ft": 4.226773,
-   "prop_diameter_ft": 5.685553
+  "control_travels_and_rigging": {
+    "elevator_travel_te_up_deg": 15,
+    "elevator_travel_te_up_note": "15 deg TE-up is the critical limit (engine failure in climb; incipient wing-stall recovery). Elevator jig installed at 15 deg TE-up, zero gap (Newsletter #72).",
+    "elevator_travel_te_down_deg": 30,
+    "canard_incidence_nominal_deg": 1.5,
+    "canard_incidence_setting": "Set with templates F (M-17) / G (M-18); optimum puts elevators in trail (0 deg) or slightly reflexed in cruise at mid CG. Template F revised in Newsletter #80 (drawings 80-3/80-4). Setting tolerance +0.6/-0.0 deg (Newsletter #56).",
+    "canard_incidence_note": "Incidence is a rigging setting verified by elevator-position flight test; documented field adjustments of +1.4 to +2.5 deg were required on individual aircraft for pitch stability (Newsletters #81 and builder reports). If elevator position in cruise differs from the flight-test plot by >1 deg, re-check incidence (web template G) and W&B before expanding the envelope (Newsletter #56).",
+    "elevator_balance": "Elevators and ailerons must balance nose-heavy about their hinges for flutter safety (SETP presentation, Oshkosh 2005)."
   },
-  "landing_gear": {
-   "nose_x_ft": 2.45,
-   "nose_wheel_diameter_ft": 0.834941,
-   "nose_strut_top_z_ft": 2.45,
-   "main_x_ft": 8.15,
-   "main_track_ft": 5.884759,
-   "main_wheel_diameter_ft": 0.865234,
-   "main_strut_root_y_ft": 1.55,
-   "main_strut_root_z_ft": 2.4,
-   "main_tire_designation": "500-5 (6-ply)",
-   "main_tire_od_in_fitted": 12.75,
-   "main_tire_section_width_in": 4.9,
-   "main_rim_diameter_in": 5,
-   "main_wheel_plans": "Cleveland Wheel & Brake #199-152 (plans); common upgrade Matco W51LT/W51S 5-in with triple-puck brakes",
-   "main_axle": "500x5 bolt-on axle, 6 in long, 1-1/4 in castle nut (kit list)",
-   "nose_tire_designation": "10x3.50-4",
-   "nose_tire_od_in": 10.0,
-   "nose_tire_width_in": 3.5,
-   "nose_rim_diameter_in": 4,
-   "nose_wheel_plans": "Gerdes A-1230 nosewheel (plans kit list)",
-   "dxf_wheel_diameter_note": "3-view drawing circles measure 10.38 in (main) / 10.02 in (nose); fitted main tire is the larger 500-5 (12.75 in OD) - model axle height follows the fitted tire, positions/track from DXF"
+  "powerplant_options": {
+    "standard_engine": "Lycoming O-360, 180 hp",
+    "suitable_lycoming_range_hp": [
+      160,
+      200
+    ],
+    "evaluated_alternatives": "200 hp Franklin 6-cylinder evaluated by the designer; installations from 160 to 220 hp reported in service",
+    "propeller": "fixed-pitch pusher, 2 or 3 blades, ~68 in diameter (DXF-derived 68.2 in)",
+    "note": "Automobile-engine conversions are not approved by the designer (reliability/weight/installation reasons, manufacturer FAQ)."
   },
-  "internal_envelopes": {
-   "front_occupants": {
-    "x_ft": 4.65,
-    "y_ft": 0.0,
-    "z_ft": 3.55,
-    "length_ft": 1.75,
-    "diameter_ft": 1.9
-   },
-   "rear_occupants": {
-    "x_ft": 7.05,
-    "y_ft": 0.0,
-    "z_ft": 3.55,
-    "length_ft": 1.55,
-    "diameter_ft": 1.85
-   },
-   "fuel_strake": {
-    "x_ft": 7.2,
-    "y_ft": 2.55,
-    "z_ft": 3.77,
-    "length_ft": 3.8,
-    "diameter_ft": 0.65
-   }
+  "fuel_system": {
+    "total_capacity_us_gal": 52,
+    "configuration": "two strake tanks (left/right) behind the cabin, selected individually; check visually that the fullest tank is selected before takeoff (Owner's Manual checklist)",
+    "fuel_weight_lb_full": 312
+  },
+  "landing_gear_details": {
+    "nose_gear": "retractable, 360-degree swivel nose wheel (MKNG-3 hat-section 0.090 in steel plate, MKNG-15A casting)",
+    "main_gear": "fixed teardrop-section struts with wheelpants; 500x5 tires/wheels per plans kit list",
+    "main_tires": "McCreary 500-5 6-ply (OD ~12.75 in, section width ~4.9 in, 5-in rim), tubes with 90-degree valve stems",
+    "main_wheels_brakes": "Cleveland #199-152 wheel & brake per plans; Matco W51LT (5-in, for 500-5) with triple-puck brakes is the common upgrade (+50% energy absorption vs Cleveland, builder reports). Cable/hydraulic actuation via #10 master cylinders (x2 in kit list).",
+    "nose_tire": "McCreary 10x3.50-4 (10 in OD, 3.5 in wide, 4-in rim) on Gerdes A-1230 nosewheel",
+    "wheelpants": "Feather Lite molded pants common; plans pants open on the inboard side with 1-in valve-access holes opposite the stems; worth 8-12 kt in cruise (builder data). Mounting: inboard bracket on axle bolts, outboard axle extension, collar at gear bow.",
+    "alignment": "toe-in/camber of the flexible main struts is set under load (shimmed to near-zero at typical operating weight, builder guidance); unloaded struts show visible camber/toe-in",
+    "retractable_main_gear": "not offered; a retractable main gear would have to retract into the strake and sacrifice fuel capacity (manufacturer FAQ)",
+    "runway_note": "hard-surface runways recommended; pusher propeller is vulnerable on gravel/unimproved strips",
+    "sources": [
+      "Aircraft Spruce Cozy MKIV Kit List (500-5 tires, Cleveland 199-152, Gerdes A-1230, 10x3.50-4 nose tire)",
+      "Matco wheel guide (W51LT/W51S application: High Perf. Cozy MkIV, 500-5)",
+      "Newsletter #80 (600x6 discouraged)",
+      "#41 (wheelpants construction/valve access)",
+      "Zeitlin Oshkosh forums (wheelpant speed gains)",
+      "DXF geometry (this repository)"
+    ]
+  },
+  "construction_and_handling": {
+    "construction": "glass-fibre/foam composite (Rutan-type), corrosion/fatigue resistant",
+    "removable_surfaces": "wings and canard are removable; fuselage centre-section is 11 ft wide with wings removed",
+    "controls": "full dual control (dual side sticks), two-axis trim",
+    "category": "normal category only; no aerobatics beyond approved maneuvers",
+    "build_time_hours_typical": 2500
+  },
+  "si_reference": {
+    "empty_weight_kg": 476.3,
+    "gross_weight_kg": 929.9,
+    "useful_load_kg": 453.6,
+    "fuel_52gal_litres": 196.8,
+    "fuel_weight_kg": 141.5,
+    "wing_span_m": 8.5649,
+    "wing_area_m2": 8.203,
+    "canard_span_m": 3.8405,
+    "canard_area_m2_published": 1.366,
+    "length_m": 5.1511,
+    "height_m": 2.4079,
+    "cruise_75pct_kmh": 354.0,
+    "cruise_40pct_kmh": 298.0,
+    "wing_loading_gross_lb_ft2": 23.22,
+    "wing_loading_gross_kg_m2": 113.4,
+    "power_loading_gross_lb_hp": 11.39,
+    "neutral_point_m_from_nose": 2.6772,
+    "cg_range_m_from_nose": [
+      2.4765,
+      2.5933
+    ]
+  },
+  "geometry_si": {
+    "note": "Exact SI conversions of corrected_geometry (ft/in values are the source of truth).",
+    "main_wing_sections": [
+      {
+        "y_m": 0.0,
+        "le_x_m": 1.641,
+        "chord_m": 2.3628,
+        "chord_mm": 2362.8,
+        "twist_deg": 0.5
+      },
+      {
+        "y_m": 0.5182,
+        "le_x_m": 1.641,
+        "chord_m": 2.3628,
+        "chord_mm": 2362.8,
+        "twist_deg": 0.5
+      },
+      {
+        "y_m": 1.7374,
+        "le_x_m": 3.0718,
+        "chord_m": 1.0647,
+        "chord_mm": 1064.7,
+        "twist_deg": 0.0
+      },
+      {
+        "y_m": 4.2862,
+        "le_x_m": 4.0801,
+        "chord_m": 0.5233,
+        "chord_mm": 523.3,
+        "twist_deg": -2.5
+      }
+    ],
+    "canard": {
+      "span_m": 3.8294,
+      "chord_m": 0.343,
+      "le_x_m": 0.6521,
+      "z_m": 1.2012
+    },
+    "propeller_diameter_m": 1.733,
+    "main_track_m": 1.7937,
+    "main_wheel_diameter_m": 0.2637,
+    "nose_wheel_diameter_m": 0.2545
+  },
+  "reference_sources": [
+    {
+      "id": "manufacturer_specs",
+      "title": "COZY Mark IV Specifications/Performance (manufacturer)",
+      "url": "https://www.cozyaircraft.com/specs.html"
+    },
+    {
+      "id": "owners_manual_limitations",
+      "title": "COZY Mark IV Owner's Manual, Flight Limitations/Placards p.36 (ManualsLib)",
+      "url": "https://www.manualslib.com/manual/4328745/Cozy-Mark-Iv.html?page=36"
+    },
+    {
+      "id": "newsletter_44",
+      "title": "Cozy Newsletter #44 — aft CG flight tests, neutral point 105.4",
+      "url": "http://cozybuilders.org/newsletters/news_44.html"
+    },
+    {
+      "id": "newsletter_56",
+      "title": "Cozy Newsletter #56 — canard incidence tolerance, elevator-position caution",
+      "url": "http://cozybuilders.org/newsletters/news_56.html"
+    },
+    {
+      "id": "newsletter_79_80_81_88",
+      "title": "Cozy Newsletters #79/#80/#81/#88 — pitch stability method, incidence templates F/G, elevator travel",
+      "url": "http://cozybuilders.org/newsletters/news_80.pdf"
+    },
+    {
+      "id": "newsletter_84",
+      "title": "Cozy Newsletter #84 — PFA/JAR-VLA flight test of G-BYLZ (min speed 60-64 KIAS)",
+      "url": "http://cozybuilders.org/newsletters/news_84.pdf"
+    },
+    {
+      "id": "newsletter_86",
+      "title": "Cozy Newsletter #86 — maneuvering speed guidance, gusty-wind/stall programme",
+      "url": "http://www.cozybuilders.org/newsletters/news_86.pdf"
+    },
+    {
+      "id": "sport_aviation_article",
+      "title": "Sport Aviation Cozy Mark IV evaluation (glide angle 3.7 deg)",
+      "url": "https://cozyaircraft.com/cozyarticle.pdf"
+    },
+    {
+      "id": "manufacturer_faq",
+      "title": "Cozy manufacturer FAQ — engines, removable surfaces, gear, runways",
+      "url": "http://www.cozyaircraft.com/faq.html"
+    },
+    {
+      "id": "secondary_compilations",
+      "title": "Secondary V-speed/performance compilations (flagged as such in this spec)",
+      "url": "https://www.findmywings.com/aircraft/cozy-mk-iv"
+    },
+    {
+      "id": "dxf_source",
+      "title": "Project DXF digitisation (COZY3V.DXF -> COZY3V_digitized.json, dimensions.json)",
+      "url": "COZY3V.DXF (this repository)"
+    }
+  ],
+  "interior": {
+    "sources": [
+      "manuals_archive/official/N83MZ_POH_R7_owners_manual.pdf (pp. 9-20, 41-45)",
+      "manuals_archive/cad_templates/{SEATBACK,FIREWALL,IP_BH,LG_BLKHD}.HPG, PEDALS.DXF",
+      "COZY_ALL_TEXT_FOR_AI.md (Newsletters: bulkhead estimator weights; landing-brake hinge note; firewall/IP stations)",
+      "cozy_design_spec.json corrected_geometry (fuselage/canopy/wing loft, propulsion, landing gear) and flight_limitations"
+    ],
+    "note": "Interior parts are modelled in the project datum (X ft aft of nose tip, Y starboard, Z ft above ground). Cabin dimensions, control layout, fuel-system layout and W&B arms are from the N83MZ POH (aircraft-specific); bulkhead/seatback outline dimensions come from the archived HPGL templates; masses marked approximate are model allocations from the existing closure masses, not weighed parts. approx=true means derived/modelled.",
+    "cabin": {
+      "front_width_in": 42.0,
+      "rear_width_in": 38.0,
+      "front_height_in": 38.0,
+      "rear_height_in": 37.0,
+      "front_length_in": 70.0,
+      "rear_length_in": 54.0,
+      "seats": 4,
+      "seating": "semi-reclined, 2 front + 2 rear",
+      "floor_z_ft": 2.62,
+      "floor_x_start_ft": 3.72,
+      "floor_x_end_ft": 9.25,
+      "poh_weight_arms_fs_in": {
+        "front_occupants": 57.0,
+        "rear_occupants": 101.0,
+        "baggage": 90.0,
+        "fuel": 103.0,
+        "nose_ballast": 11.5,
+        "oil": 142.0
+      }
+    },
+    "geometry": {
+      "floor": {
+        "x0": 3.72,
+        "x1": 9.25,
+        "z0": 2.6,
+        "z1": 2.66,
+        "side_inset": 0.1,
+        "max_half_width": 1.25
+      },
+      "panel": {
+        "x_front": 4.08,
+        "x_back": 4.24,
+        "half_width": 1.08,
+        "z_bottom": 3.28,
+        "z_top": 4.12,
+        "bulkhead_x0": 4.3,
+        "bulkhead_x1": 4.37,
+        "bulkhead_z0": 2.68,
+        "bulkhead_z1": 4.68,
+        "bulkhead_half_width": 1.5,
+        "bulkhead_profile": [
+          [
+            0.0,
+            0.926
+          ],
+          [
+            0.25,
+            1.0
+          ],
+          [
+            0.55,
+            1.0
+          ],
+          [
+            0.8,
+            0.93
+          ],
+          [
+            0.93,
+            0.72
+          ],
+          [
+            1.0,
+            0.375
+          ]
+        ],
+        "screens": [
+          {
+            "y": -0.48,
+            "z0": 3.62,
+            "z1": 3.99,
+            "half_width": 0.28
+          },
+          {
+            "y": 0.48,
+            "z0": 3.62,
+            "z1": 3.99,
+            "half_width": 0.28
+          }
+        ],
+        "glare_shield": {
+          "x0": 3.98,
+          "x1": 4.56,
+          "half_width": 1.05,
+          "z0": 4.1,
+          "z1": 4.15
+        },
+        "source": "IP_BH.HPG 39.2x24.1 in; POH Fig.2 / pp.14-17",
+        "approx": true
+      },
+      "seats": {
+        "front": {
+          "half_width": 0.55,
+          "y_offset": 0.7,
+          "seatback_x": 5.66,
+          "pan_x0": 4.72,
+          "pan_x1": 5.5,
+          "pan_z0": 2.66,
+          "pan_z1": 2.92,
+          "back_x_bottom": 5.46,
+          "back_z_bottom": 2.92,
+          "back_x_top": 6.0,
+          "back_z_top": 4.42,
+          "back_thickness": 0.15,
+          "headrest_x0": 6.0,
+          "headrest_x1": 6.16,
+          "headrest_z0": 4.42,
+          "headrest_z1": 4.82,
+          "headrest_half_width": 0.28,
+          "bulkhead_x0": 5.66,
+          "bulkhead_x1": 5.72,
+          "bulkhead_z0": 2.64,
+          "bulkhead_z1": 5.02,
+          "bulkhead_half_width": 1.62,
+          "bulkhead_profile": [
+            [
+              0.0,
+              0.85
+            ],
+            [
+              0.2,
+              1.0
+            ],
+            [
+              0.5,
+              0.98
+            ],
+            [
+              0.85,
+              0.96
+            ],
+            [
+              1.0,
+              0.92
+            ]
+          ],
+          "arm": "FS 57 in (POH W&B)",
+          "approx": true
+        },
+        "rear": {
+          "half_width": 0.52,
+          "y_offset": 0.64,
+          "seatback_x": 7.82,
+          "pan_x0": 7.02,
+          "pan_x1": 7.72,
+          "pan_z0": 2.62,
+          "pan_z1": 2.87,
+          "back_x_bottom": 7.68,
+          "back_z_bottom": 2.87,
+          "back_x_top": 8.22,
+          "back_z_top": 4.3,
+          "back_thickness": 0.15,
+          "headrest_x0": 8.22,
+          "headrest_x1": 8.38,
+          "headrest_z0": 4.3,
+          "headrest_z1": 4.68,
+          "headrest_half_width": 0.27,
+          "bulkhead_x0": 7.82,
+          "bulkhead_x1": 7.88,
+          "bulkhead_z0": 2.62,
+          "bulkhead_z1": 4.78,
+          "bulkhead_half_width": 1.55,
+          "bulkhead_profile": [
+            [
+              0.0,
+              0.86
+            ],
+            [
+              0.2,
+              1.0
+            ],
+            [
+              0.55,
+              0.98
+            ],
+            [
+              0.85,
+              0.95
+            ],
+            [
+              1.0,
+              0.9
+            ]
+          ],
+          "arm": "FS 101 in (POH W&B)",
+          "approx": true
+        },
+        "template": "SEATBACK.HPG 42.0x28.8 in"
+      },
+      "armrests": {
+        "y_inner": 1.24,
+        "y_outer": 1.47,
+        "x0": 4.72,
+        "x1": 6.06,
+        "z0": 2.82,
+        "z_front": 3.28,
+        "z_aft": 3.44,
+        "pocket_x0": 5.12,
+        "pocket_x1": 5.78,
+        "pocket_z0": 2.94,
+        "pocket_z1": 3.24,
+        "stick": {
+          "x": 4.98,
+          "y": 1.34,
+          "z0": 3.42,
+          "x_top": 5.12,
+          "z_top": 3.92
+        },
+        "source": "POH pp.14-17: wrist-action side sticks on both outboard armrest consoles; armrest storage pockets both sides"
+      },
+      "center_console": {
+        "x0": 4.48,
+        "x1": 5.78,
+        "half_width": 0.14,
+        "z0": 2.66,
+        "z_front": 3.08,
+        "z_aft": 3.3,
+        "levers": [
+          {
+            "name": "throttle",
+            "x": 4.86,
+            "y": -0.055,
+            "mat": "control_accent"
+          },
+          {
+            "name": "mixture",
+            "x": 5.0,
+            "y": 0.0,
+            "mat": "control_accent"
+          },
+          {
+            "name": "oil_cooler_louver",
+            "x": 5.14,
+            "y": 0.055,
+            "mat": "polished_metal"
+          }
+        ],
+        "source": "POH p.14-17: throttle, mixture, oil-cooler louver in center console"
+      },
+      "pedals": {
+        "x": 3.94,
+        "y_center": 0.52,
+        "z0": 2.74,
+        "z1": 3.1,
+        "pair_dy": 0.18,
+        "plate_half_w": 0.075,
+        "plate_half_h": 0.16,
+        "source": "PEDALS.DXF + POH: adjustable rudder pedals both sides, brakes by further pedal extension"
+      },
+      "seatback_center_panel": {
+        "x0": 5.6,
+        "x1": 5.76,
+        "half_width": 0.17,
+        "z0": 2.92,
+        "z1": 4.1
+      },
+      "fuel_selector": {
+        "x": 5.79,
+        "y": 0.0,
+        "z": 3.35,
+        "source": "POH p.15: three-way duplex selector (left/right/off) centre of front seat back"
+      },
+      "baggage": {
+        "x0": 6.28,
+        "x1": 6.96,
+        "half_width": 0.86,
+        "z0": 2.66,
+        "z1": 2.72,
+        "lip_z1": 2.86,
+        "arm_fs_in": 90.0,
+        "source": "POH p.15 & W&B: rear-seat leg areas for luggage, baggage arm FS 90 in (7.5 ft)"
+      },
+      "firewall": {
+        "x": 10.42,
+        "thickness": 0.08,
+        "z_bottom": 2.42,
+        "z_top": 5.2,
+        "half_width_max": 1.54,
+        "profile": [
+          [
+            0.0,
+            0.67
+          ],
+          [
+            0.1,
+            0.78
+          ],
+          [
+            0.25,
+            0.85
+          ],
+          [
+            0.45,
+            0.9
+          ],
+          [
+            0.59,
+            1.0
+          ],
+          [
+            0.72,
+            0.94
+          ],
+          [
+            0.82,
+            0.87
+          ],
+          [
+            0.9,
+            0.74
+          ],
+          [
+            0.95,
+            0.58
+          ],
+          [
+            0.985,
+            0.36
+          ],
+          [
+            1.0,
+            0.18
+          ]
+        ],
+        "template": "FIREWALL.HPG 38.54x33.39 in",
+        "station_note": "POH/plans: instrument panel FS 40 in; firewall 103 in aft of F22 forward face -> FS 125 in in this datum (10.42 ft). F22 at FS 22 in, F28 at FS 28 in (derived).",
+        "approx": true
+      },
+      "fuel_tanks": {
+        "y_start": 1.85,
+        "y_end": 5.35,
+        "chord_start_frac": 0.14,
+        "chord_end_frac": 0.82,
+        "thickness_scale": 0.5,
+        "capacity_us_gal_each": 26.0,
+        "n83mz_capacity_us_gal_each": 28.0,
+        "cap": {
+          "y": 4.35,
+          "chord_frac": 0.5,
+          "radius": 0.075
+        },
+        "sumps": {
+          "y": 1.78,
+          "x": [
+            7.3,
+            9.2
+          ],
+          "z": 3.45,
+          "length": 0.62,
+          "diameter": 0.18
+        },
+        "drains": {
+          "x": 5.62,
+          "y": 2.25,
+          "z": 3.74,
+          "radius": 0.03,
+          "height": 0.14
+        },
+        "vents": {
+          "y": 0.85,
+          "z": 5.02,
+          "firewall_x": 10.36
+        },
+        "source": "POH p.15: two strake tanks (52 gal standard; N83MZ 28 gal each), 2 sump blisters/tank, 2 vents/tank, drains at strake LE; wing E1230 sections from corrected_geometry",
+        "approx": true
+      },
+      "engine": {
+        "x": 12.7,
+        "z": 4.02,
+        "crankcase_dims": [
+          0.76,
+          0.7,
+          0.76
+        ],
+        "cyl_x_offsets": [
+          -0.3,
+          0.3
+        ],
+        "cyl_y_offsets": [
+          -0.52,
+          0.52
+        ],
+        "cyl_dims": [
+          0.42,
+          0.42,
+          0.38
+        ],
+        "mount_x": 10.48,
+        "mount_dy": 0.52,
+        "mount_z": [
+          3.62,
+          4.14
+        ],
+        "shaft_end_x": 14.12,
+        "shaft_end_z": 4.226773,
+        "exhaust_x_end": 13.35,
+        "exhaust_z": 3.28,
+        "mass_engine_kg": 95.0,
+        "accessory_masses_kg": {
+          "mount": 5.0,
+          "exhaust": 6.0,
+          "baffles": 2.0,
+          "starter_alternators": 8.0
+        },
+        "source": "Lycoming O-360 point mass 95 kg (existing Foiley model); geometry fitted inside cowl envelope; accessory masses are model allocations (approx)",
+        "approx": true
+      },
+      "landing_brake": {
+        "hinge_x": 5.85,
+        "length": 2.0,
+        "half_width": 0.36,
+        "z": 2.39,
+        "actuator_x0": 6.0,
+        "actuator_x1": 6.8,
+        "actuator_z": 2.48,
+        "source": "Newsletter #36: hinge pin 2-1/4 in aft of forward bottom edge of front seat back, LB-23 hardpoint 10 in x 0.7 in recess; plate planform derived (approx). Max 90 KIAS placard (POH).",
+        "approx": true
+      },
+      "batteries": {
+        "x": 5.05,
+        "y": 0.64,
+        "z": 2.74,
+        "dims": [
+          0.55,
+          0.36,
+          0.32
+        ],
+        "fuse_bus_y": 1.08,
+        "fuse_bus_z": 2.72,
+        "source": "POH pp.19-20: dual batteries, dual alternators, dual ATO fuse buses under front seats, ground bus under co-pilot seat; N83MZ EarthX ETX-680C; box size derived (approx)",
+        "approx": true
+      },
+      "nose_ballast": {
+        "x": 0.958,
+        "y": 0.0,
+        "z": 2.98,
+        "dims": [
+          0.35,
+          0.3,
+          0.22
+        ],
+        "source": "POH W&B: nose ballast arm FS 11.5 in (0.958 ft); box dimensions derived (approx)",
+        "approx": true
+      },
+      "trim_actuator": {
+        "x": 4.0,
+        "y": -1.1,
+        "z": 2.98,
+        "source": "POH p.17: pitch trim actuator on elevator control rod just forward of IP on pilot-side fuselage wall (approx position)"
+      }
+    },
+    "parts": [
+      {
+        "id": "cabin_shell",
+        "name_fa": "پوسته و کف کابین",
+        "group": "structure",
+        "mass_kg": 0.0,
+        "source": "body_loft.json; POH pp.9-10 cabin 42/38 in wide, 38/37 in high, 70/54 in long",
+        "approx": true
+      },
+      {
+        "id": "front_seats",
+        "name_fa": "صندلی‌های جلو (۲ عدد)",
+        "group": "cabin",
+        "mass_kg": 4.0,
+        "source": "SEATBACK.HPG 42x28.8 in; POH pp.9-10 semi-reclined seats; mass derived",
+        "approx": true
+      },
+      {
+        "id": "rear_seats",
+        "name_fa": "صندلی‌های عقب (۲ عدد)",
+        "group": "cabin",
+        "mass_kg": 3.6,
+        "source": "POH pp.9-10; rear arm FS 101 in; mass derived",
+        "approx": true
+      },
+      {
+        "id": "seatback_bulkhead",
+        "name_fa": "بالکهد پشتی صندلی جلو",
+        "group": "structure",
+        "mass_kg": 2.34,
+        "source": "SEATBACK.HPG; Newsletter estimator weight 5 lb 1.9 oz (2.34 kg)",
+        "approx": false
+      },
+      {
+        "id": "armrest_consoles",
+        "name_fa": "کنسول‌های دسته با جیب و استیک مچی",
+        "group": "cabin",
+        "mass_kg": 0.0,
+        "source": "POH pp.14-17: wrist-action side sticks on both outboard armrest consoles, storage pockets",
+        "approx": false
+      },
+      {
+        "id": "center_console",
+        "name_fa": "کنسول مرکزی (گاز/میکسچر/دریچه روغن)",
+        "group": "cabin",
+        "mass_kg": 0.0,
+        "source": "POH pp.14-17",
+        "approx": false
+      },
+      {
+        "id": "instrument_panel",
+        "name_fa": "داشبورد و نمایشگرهای EFIS",
+        "group": "cabin",
+        "mass_kg": 14.0,
+        "source": "IP_BH.HPG 39.2x24.1 in; POH Fig.2 (dual EFIS, gear/landing-brake switches centre IP); mass split from 28 kg instruments closure",
+        "approx": true
+      },
+      {
+        "id": "rudder_pedals",
+        "name_fa": "پدال‌های رودر قابل تنظیم",
+        "group": "cabin",
+        "mass_kg": 0.0,
+        "source": "PEDALS.DXF; POH: adjustable both sides, brakes by further pedal extension",
+        "approx": false
+      },
+      {
+        "id": "fuel_selector",
+        "name_fa": "سلکتور سوخت سه‌راهی",
+        "group": "fuel",
+        "mass_kg": 0.0,
+        "source": "POH p.15: left/right/off duplex selector at centre of front seat back",
+        "approx": false
+      },
+      {
+        "id": "baggage_area",
+        "name_fa": "محفظه بار (ناحیه پای سرنشین عقب)",
+        "group": "cabin",
+        "mass_kg": 0.0,
+        "source": "POH p.15 & W&B: rear-seat leg areas for luggage; baggage arm FS 90 in",
+        "approx": true
+      },
+      {
+        "id": "bulkheads_f22_f28",
+        "name_fa": "بالکهدهای F22 و F28",
+        "group": "structure",
+        "mass_kg": 1.41,
+        "source": "Newsletter estimator weights: F22 2 lb 7.2 oz (1.11 kg), F28 10.7 oz (0.30 kg); stations FS 22/28 in",
+        "approx": false
+      },
+      {
+        "id": "firewall",
+        "name_fa": "فایروال",
+        "group": "structure",
+        "mass_kg": 3.18,
+        "source": "FIREWALL.HPG 38.54x33.39 in; Newsletter weights upper 3 lb 7.8 oz + lower 2 lb 14.5 oz + centre 10.2 oz = 3.18 kg",
+        "approx": false
+      },
+      {
+        "id": "lg_bulkhead",
+        "name_fa": "بالکهد ارابه فرود",
+        "group": "structure",
+        "mass_kg": 2.21,
+        "source": "LG_BLKHD.HPG 34x29.39 in; Newsletter fwd LG blkds 1 lb 6.4 oz + 12.6 oz + aft 2 lb 11.3 oz = 2.21 kg",
+        "approx": true
+      },
+      {
+        "id": "fuel_tanks",
+        "name_fa": "مخازن سوخت استرک (۲ عدد)",
+        "group": "fuel",
+        "mass_kg": 5.0,
+        "source": "POH p.15: two strake tanks 52 gal standard (N83MZ 28 gal each); E1230 strake sections; shell mass derived",
+        "approx": true
+      },
+      {
+        "id": "fuel_sumps_vents_drains",
+        "name_fa": "سامپ‌ها، ونت‌ها و درین‌های سوخت",
+        "group": "fuel",
+        "mass_kg": 0.0,
+        "source": "POH p.15: two sump blisters per tank at fuselage junction, two vents per tank, drains at strake LE",
+        "approx": false
+      },
+      {
+        "id": "engine",
+        "name_fa": "موتور O-360 و متعلقات",
+        "group": "powerplant",
+        "mass_kg": 95.0,
+        "source": "Lycoming O-360 95 kg (existing model); accessories 21 kg allocated: mount 5, exhaust 6, baffles 2, starter/alternators 8 (approx)",
+        "approx": true
+      },
+      {
+        "id": "batteries",
+        "name_fa": "باتری‌ها و باس‌های فیوز/زمین",
+        "group": "electrical",
+        "mass_kg": 4.4,
+        "source": "POH pp.19-20: dual batteries, dual ATO fuse buses under front seats, ground bus under co-pilot seat; N83MZ EarthX ETX-680C; mass derived",
+        "approx": true
+      },
+      {
+        "id": "landing_brake",
+        "name_fa": "ترمز فرود شکمی",
+        "group": "systems",
+        "mass_kg": 2.5,
+        "source": "Newsletter #36: hinge 2-1/4 in aft of front seatback lower front edge; POH max 90 KIAS; mass derived",
+        "approx": true
+      },
+      {
+        "id": "nose_ballast",
+        "name_fa": "بالاست بینی / تجهیزات دماغه",
+        "group": "electrical",
+        "mass_kg": 9.6,
+        "source": "POH W&B nose-ballast arm FS 11.5 in; remainder of 28 kg instrument/nose closure",
+        "approx": true
+      },
+      {
+        "id": "trim_actuator",
+        "name_fa": "اکچویتور تریم پیچ",
+        "group": "controls",
+        "mass_kg": 0.0,
+        "source": "POH p.17: electric pitch-trim actuator on elevator rod just forward of IP, pilot side",
+        "approx": true
+      }
+    ],
+    "spec_rows": [
+      [
+        "ابعاد کابین (جلو / عقب)",
+        "42×38 in / 38×37 in"
+      ],
+      [
+        "طول کابین (جلو / عقب)",
+        "70 / 54 in (POH)"
+      ],
+      [
+        "صندلی‌ها",
+        "۴ صندلی نیمه‌خوابیده (۲ جلو + ۲ عقب)"
+      ],
+      [
+        "قالب پشتی صندلی",
+        "SEATBACK.HPG — 42.0×28.8 in"
+      ],
+      [
+        "کنسول‌های دسته",
+        "۲ کنسول با جیب + استیک مچی دوطرفه"
+      ],
+      [
+        "کنسول مرکزی",
+        "گاز، میکسچر، دریچه خنک‌کن روغن"
+      ],
+      [
+        "داشبورد",
+        "IP_BH.HPG — 39.2×24.1 in + ۲ EFIS"
+      ],
+      [
+        "سوئیچ‌های ارابه / ترمز فرود",
+        "مرکز داشبورد (ترمز فرود: بخش پایین)"
+      ],
+      [
+        "پدال‌های رودر",
+        "قابل تنظیم دوطرفه + ترمز با ادامه فشار"
+      ],
+      [
+        "فایروال",
+        "FIREWALL.HPG — 38.54×33.39 in @ x=10.42 ft"
+      ],
+      [
+        "مخازن سوخت",
+        "۲ استرک ۲۶ گالنی (N83MZ: ۲۸) — سلکتور روی پشتی جلو"
+      ],
+      [
+        "سامپ / ونت / درین سوخت",
+        "۲ سامپ در هر مخزن، ۲ ونت، ۲ درین"
+      ],
+      [
+        "موتور و متعلقات",
+        "O-360، مانت، اگزوز، بافل، استارتر/آلترناتور"
+      ],
+      [
+        "باتری‌ها",
+        "۲ عدد زیر صندلی جلو + باس فیوز/زمین"
+      ],
+      [
+        "ترمز فرود شکمی",
+        "لولا ۲٫۲۵ in عقب‌تر از لبه پایین پشتی جلو"
+      ],
+      [
+        "بالاست بینی",
+        "بازوی FS 11.5 in (POH N83MZ)"
+      ],
+      [
+        "محفظه بار",
+        "ناحیه پای سرنشین عقب (بازوی FS 90 in)"
+      ]
+    ],
+    "foiley_mass_notes": "Interior point masses are added without changing gross mass or target CG: instrument panel 14 + batteries 4.4 + nose ballast 9.6 = 28.0 kg replace the former 28 kg instrument closure; engine mount 5 + exhaust 6 + baffles 2 + starter/alternators 8 = 21.0 kg are carved from the 110 kg aft-systems closure (residual 89 kg stays the CG-trim ballast, iterated); seats 7.6 + seatback bulkhead 2.34 + F22/F28 1.41 + firewall 3.18 + landing-gear bulkhead 2.21 + fuel-tank shells 5.0 + landing brake 2.5 = 24.24 kg are carved from the 122 kg fuselage structure closure (now 97.76 kg). Fuel 141.5 kg is split left/right at POH W&B arm FS 103 in and y = +/-2.55 ft. Resulting model: mass 929.86 kg, CoG x 2.4996 m (FS 98.41 in), Ixx 492.6 / Iyy 878.7 / Izz 1289.6 / Ixz 52.2 kg.m2. Part positions use the shared interior.geometry; seats use POH W&B arms FS 57/101 in."
   }
- },
- "bugs_fixed_from_previous_baseline": [
-  "Replaced fake single-trapezoid wing + two floating cigar strake PODs with true 3-section blended wing (carry-through + 49.56 deg delta strake + 21.58 deg swept outer panel; exposed area 88.55 ft^2)",
-  "Fixed unrealistic -6.5 deg wing tip washout to realistic COZY Mark IV -2.5 deg washout (+0.5 deg root incidence, 0 deg at strake break, -2.5 deg at tip)",
-  "Added lofted bubble canopy from DXF entity 2177 (x=3.526..9.500 ft, z_max=5.532 ft) seamlessly meeting fuselage sill and turtledeck",
-  "Fixed mirrored winglet bug: replaced two +90 deg rotated winglets (which put asymmetric E1230 camber outward on one side) with a single SYM_XZ mirrored winglet pair with 4.27 deg inward cant and 1.5 deg toe-in",
-  "Fixed floating engine cowl (was z=5.61 ft, now z=3.90 ft), floating occupants (were z=5.21/5.18 ft, now z=3.55 ft inside cabin), and floating fuel pods (were z=4.96 ft, now z=3.77 ft inside strakes)",
-  "Corrected canard chord to 1.1252 ft (area 14.14 ft^2, closer to published 14.7 ft^2) and added +1.5 deg positive incidence (decalage) for safe canard-first stall",
-  "Added OpenVSP SubSurface control surfaces: canard elevators, main wing ailerons, and winglet rudders",
-  "Added nose gear strut and main landing gear fiberglass bow/legs connecting wheels to fuselage belly"
- ],
- "flight_limitations": {
-  "source": "COZY Mark IV Owner's Manual, Flight Limitations/Placards (p.36)",
-  "min_front_seat_weight_lb": 238,
-  "min_front_seat_note": "below this, ballast required",
-  "max_front_seat_weight_lb": 407,
-  "max_gear_extension_speed_kias": 140,
-  "max_speed_gear_down_kias": 160,
-  "maneuver_speed_kias": 140,
-  "load_limit_normal_category_g": {
-   "positive": 3.8,
-   "negative": -1.52
-  },
-  "approved_maneuvers": [
-   "chandelles (entry 130 KIAS)",
-   "lazy eights (entry 130 KIAS)",
-   "steep turns (entry 130 KIAS)",
-   "stalls, slow deceleration from level flight (entry 110 KIAS)",
-   "accelerated stall (entry 120 KIAS)"
-  ],
-  "note": "Abrupt use of controls prohibited above maneuver speed. No aerobatic maneuvers beyond the approved list."
- },
- "v_speeds_secondary_compilations": {
-  "caveat": "Secondary compilations (aggregator/buyers-guide data), not a substitute for the individual airframe POH",
-  "Vne_kias": 195,
-  "Vno_kias": 170,
-  "Va_kias": 140,
-  "Vs1_kias": 64,
-  "Vx_kias": 80,
-  "Vy_kias": 95,
-  "best_glide_kias": 90,
-  "approach_speed_kias": "80-85",
-  "typical_fuel_burn_gph_cruise": 9.5,
-  "typical_range_nm_with_reserves": 870
- },
- "flight_test_data": {
-  "neutral_point_fs_in": 105.4,
-  "neutral_point_note": "after canard span shortening (6 in total) + lower winglets; elevator-position vs speed/CG flight-test programme (Newsletter #44)",
-  "usable_cg_range_fs_in": [
-   97.5,
-   102.1
-  ],
-  "canard_tip_to_tip_span_final_in": 151,
-  "min_speed_full_aft_stick": "canard bobbing at 60-64 KIAS, wings level, stick on back stop (PFA/JAR-VLA test of G-BYLZ at up to 1800 lb, Newsletter #84)",
-  "power_off_glide_angle_deg": 3.7,
-  "power_off_glide_note": "Sport Aviation evaluation (cozyarticle.pdf); implies L/D ~15.5",
-  "stall_characteristic": "canard stalls first (nose bob/drop, nose resuscitation); main wing cannot be stalled within the approved CG range with lower winglets fitted"
- },
- "control_travels_and_rigging": {
-  "elevator_travel_te_up_deg": 15,
-  "elevator_travel_te_up_note": "15 deg TE-up is the critical limit (engine failure in climb; incipient wing-stall recovery). Elevator jig installed at 15 deg TE-up, zero gap (Newsletter #72).",
-  "elevator_travel_te_down_deg": 30,
-  "canard_incidence_nominal_deg": 1.5,
-  "canard_incidence_setting": "Set with templates F (M-17) / G (M-18); optimum puts elevators in trail (0 deg) or slightly reflexed in cruise at mid CG. Template F revised in Newsletter #80 (drawings 80-3/80-4). Setting tolerance +0.6/-0.0 deg (Newsletter #56).",
-  "canard_incidence_note": "Incidence is a rigging setting verified by elevator-position flight test; documented field adjustments of +1.4 to +2.5 deg were required on individual aircraft for pitch stability (Newsletters #81 and builder reports). If elevator position in cruise differs from the flight-test plot by >1 deg, re-check incidence (web template G) and W&B before expanding the envelope (Newsletter #56).",
-  "elevator_balance": "Elevators and ailerons must balance nose-heavy about their hinges for flutter safety (SETP presentation, Oshkosh 2005)."
- },
- "powerplant_options": {
-  "standard_engine": "Lycoming O-360, 180 hp",
-  "suitable_lycoming_range_hp": [
-   160,
-   200
-  ],
-  "evaluated_alternatives": "200 hp Franklin 6-cylinder evaluated by the designer; installations from 160 to 220 hp reported in service",
-  "propeller": "fixed-pitch pusher, 2 or 3 blades, ~68 in diameter (DXF-derived 68.2 in)",
-  "note": "Automobile-engine conversions are not approved by the designer (reliability/weight/installation reasons, manufacturer FAQ)."
- },
- "fuel_system": {
-  "total_capacity_us_gal": 52,
-  "configuration": "two strake tanks (left/right) behind the cabin, selected individually; check visually that the fullest tank is selected before takeoff (Owner's Manual checklist)",
-  "fuel_weight_lb_full": 312
- },
- "landing_gear_details": {
-  "nose_gear": "retractable, 360-degree swivel nose wheel (MKNG-3 hat-section 0.090 in steel plate, MKNG-15A casting)",
-  "main_gear": "fixed teardrop-section struts with wheelpants; 500x5 tires/wheels per plans kit list",
-  "main_tires": "McCreary 500-5 6-ply (OD ~12.75 in, section width ~4.9 in, 5-in rim), tubes with 90-degree valve stems",
-  "main_wheels_brakes": "Cleveland #199-152 wheel & brake per plans; Matco W51LT (5-in, for 500-5) with triple-puck brakes is the common upgrade (+50% energy absorption vs Cleveland, builder reports). Cable/hydraulic actuation via #10 master cylinders (x2 in kit list).",
-  "nose_tire": "McCreary 10x3.50-4 (10 in OD, 3.5 in wide, 4-in rim) on Gerdes A-1230 nosewheel",
-  "wheelpants": "Feather Lite molded pants common; plans pants open on the inboard side with 1-in valve-access holes opposite the stems; worth 8-12 kt in cruise (builder data). Mounting: inboard bracket on axle bolts, outboard axle extension, collar at gear bow.",
-  "alignment": "toe-in/camber of the flexible main struts is set under load (shimmed to near-zero at typical operating weight, builder guidance); unloaded struts show visible camber/toe-in",
-  "retractable_main_gear": "not offered; a retractable main gear would have to retract into the strake and sacrifice fuel capacity (manufacturer FAQ)",
-  "runway_note": "hard-surface runways recommended; pusher propeller is vulnerable on gravel/unimproved strips",
-  "sources": [
-   "Aircraft Spruce Cozy MKIV Kit List (500-5 tires, Cleveland 199-152, Gerdes A-1230, 10x3.50-4 nose tire)",
-   "Matco wheel guide (W51LT/W51S application: High Perf. Cozy MkIV, 500-5)",
-   "Newsletter #80 (600x6 discouraged)",
-   "#41 (wheelpants construction/valve access)",
-   "Zeitlin Oshkosh forums (wheelpant speed gains)",
-   "DXF geometry (this repository)"
-  ]
- },
- "construction_and_handling": {
-  "construction": "glass-fibre/foam composite (Rutan-type), corrosion/fatigue resistant",
-  "removable_surfaces": "wings and canard are removable; fuselage centre-section is 11 ft wide with wings removed",
-  "controls": "full dual control (dual side sticks), two-axis trim",
-  "category": "normal category only; no aerobatics beyond approved maneuvers",
-  "build_time_hours_typical": 2500
- },
- "si_reference": {
-  "empty_weight_kg": 476.3,
-  "gross_weight_kg": 929.9,
-  "useful_load_kg": 453.6,
-  "fuel_52gal_litres": 196.8,
-  "fuel_weight_kg": 141.5,
-  "wing_span_m": 8.5649,
-  "wing_area_m2": 8.203,
-  "canard_span_m": 3.8405,
-  "canard_area_m2_published": 1.366,
-  "length_m": 5.1511,
-  "height_m": 2.4079,
-  "cruise_75pct_kmh": 354.0,
-  "cruise_40pct_kmh": 298.0,
-  "wing_loading_gross_lb_ft2": 23.22,
-  "wing_loading_gross_kg_m2": 113.4,
-  "power_loading_gross_lb_hp": 11.39,
-  "neutral_point_m_from_nose": 2.6772,
-  "cg_range_m_from_nose": [
-   2.4765,
-   2.5933
-  ]
- },
- "geometry_si": {
-  "note": "Exact SI conversions of corrected_geometry (ft/in values are the source of truth).",
-  "main_wing_sections": [
-   {
-    "y_m": 0.0,
-    "le_x_m": 1.641,
-    "chord_m": 2.3628,
-    "chord_mm": 2362.8,
-    "twist_deg": 0.5
-   },
-   {
-    "y_m": 0.5182,
-    "le_x_m": 1.641,
-    "chord_m": 2.3628,
-    "chord_mm": 2362.8,
-    "twist_deg": 0.5
-   },
-   {
-    "y_m": 1.7374,
-    "le_x_m": 3.0718,
-    "chord_m": 1.0647,
-    "chord_mm": 1064.7,
-    "twist_deg": 0.0
-   },
-   {
-    "y_m": 4.2862,
-    "le_x_m": 4.0801,
-    "chord_m": 0.5233,
-    "chord_mm": 523.3,
-    "twist_deg": -2.5
-   }
-  ],
-  "canard": {
-   "span_m": 3.8294,
-   "chord_m": 0.343,
-   "le_x_m": 0.6521,
-   "z_m": 1.2012
-  },
-  "propeller_diameter_m": 1.733,
-  "main_track_m": 1.7937,
-  "main_wheel_diameter_m": 0.2637,
-  "nose_wheel_diameter_m": 0.2545
- },
- "reference_sources": [
-  {
-   "id": "manufacturer_specs",
-   "title": "COZY Mark IV Specifications/Performance (manufacturer)",
-   "url": "https://www.cozyaircraft.com/specs.html"
-  },
-  {
-   "id": "owners_manual_limitations",
-   "title": "COZY Mark IV Owner's Manual, Flight Limitations/Placards p.36 (ManualsLib)",
-   "url": "https://www.manualslib.com/manual/4328745/Cozy-Mark-Iv.html?page=36"
-  },
-  {
-   "id": "newsletter_44",
-   "title": "Cozy Newsletter #44 — aft CG flight tests, neutral point 105.4",
-   "url": "http://cozybuilders.org/newsletters/news_44.html"
-  },
-  {
-   "id": "newsletter_56",
-   "title": "Cozy Newsletter #56 — canard incidence tolerance, elevator-position caution",
-   "url": "http://cozybuilders.org/newsletters/news_56.html"
-  },
-  {
-   "id": "newsletter_79_80_81_88",
-   "title": "Cozy Newsletters #79/#80/#81/#88 — pitch stability method, incidence templates F/G, elevator travel",
-   "url": "http://cozybuilders.org/newsletters/news_80.pdf"
-  },
-  {
-   "id": "newsletter_84",
-   "title": "Cozy Newsletter #84 — PFA/JAR-VLA flight test of G-BYLZ (min speed 60-64 KIAS)",
-   "url": "http://cozybuilders.org/newsletters/news_84.pdf"
-  },
-  {
-   "id": "newsletter_86",
-   "title": "Cozy Newsletter #86 — maneuvering speed guidance, gusty-wind/stall programme",
-   "url": "http://www.cozybuilders.org/newsletters/news_86.pdf"
-  },
-  {
-   "id": "sport_aviation_article",
-   "title": "Sport Aviation Cozy Mark IV evaluation (glide angle 3.7 deg)",
-   "url": "https://cozyaircraft.com/cozyarticle.pdf"
-  },
-  {
-   "id": "manufacturer_faq",
-   "title": "Cozy manufacturer FAQ — engines, removable surfaces, gear, runways",
-   "url": "http://www.cozyaircraft.com/faq.html"
-  },
-  {
-   "id": "secondary_compilations",
-   "title": "Secondary V-speed/performance compilations (flagged as such in this spec)",
-   "url": "https://www.findmywings.com/aircraft/cozy-mk-iv"
-  },
-  {
-   "id": "dxf_source",
-   "title": "Project DXF digitisation (COZY3V.DXF -> COZY3V_digitized.json, dimensions.json)",
-   "url": "COZY3V.DXF (this repository)"
-  }
- ]
 }

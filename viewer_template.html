@@ -208,6 +208,7 @@
           <button class="pill" data-cam="side">نمای کنار</button>
           <button class="pill" data-cam="front">نمای جلو</button>
           <button class="pill" data-cam="winglet">وینگلت</button>
+          <button class="pill" data-cam="cockpit">کابین</button>
         </div>
       </div>
 
@@ -282,6 +283,13 @@
         <div class="section-title">جزئیات تکمیلی (داده‌های جدید پروژه)</div>
         <div class="spec-grid" id="extraGrid"></div>
         <div id="extraNote" style="font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:6px"></div>
+      </div>
+
+      <!-- قطعات داخلی: مشخصات از فایل‌های خود پروژه -->
+      <div class="section">
+        <div class="section-title">قطعات داخلی و سیستم‌های کابین (مشخصات)</div>
+        <div class="spec-grid" id="interiorGrid"></div>
+        <div id="interiorNote" style="font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:6px"></div>
       </div>
     </div>
   </aside>
@@ -55169,6 +55177,9 @@ function createMaterials(mode) {
       tire_rubber: new THREE.MeshStandardMaterial({ color: 0x1e242b, roughness: 0.9, side: THREE.DoubleSide }),
       fuel_envelope: new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65, side: THREE.DoubleSide }),
       occupant_envelope: new THREE.MeshStandardMaterial({ color: 0x22c55e, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
+      display_glow: new THREE.MeshStandardMaterial({ color: 0x0f766e, emissive: 0x14b8a6, emissiveIntensity: 0.5, roughness: 0.3, side: THREE.DoubleSide }),
+      engine_metal: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.5, metalness: 0.55, side: THREE.DoubleSide }),
+      firewall_heat: new THREE.MeshStandardMaterial({ color: 0xd6d3c8, roughness: 0.7, metalness: 0.2, side: THREE.DoubleSide }),
     };
   }
 
@@ -55192,6 +55203,9 @@ function createMaterials(mode) {
       tire_rubber: new THREE.MeshStandardMaterial({ color: 0x334155, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
       fuel_envelope: new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, emissive: 0x78350f, emissiveIntensity: 0.35, roughness: 0.3, transparent: true, opacity: 0.78, side: THREE.DoubleSide }),
       occupant_envelope: new THREE.MeshPhysicalMaterial({ color: 0x10b981, emissive: 0x064e3b, emissiveIntensity: 0.35, roughness: 0.3, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+      display_glow: new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0e7490, emissiveIntensity: 0.9, roughness: 0.25, transparent: true, opacity: 0.9, side: THREE.DoubleSide }),
+      engine_metal: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4, metalness: 0.5, transparent: true, opacity: 0.62, side: THREE.DoubleSide }),
+      firewall_heat: new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.6, transparent: true, opacity: 0.45, side: THREE.DoubleSide }),
     };
   }
 
@@ -55231,6 +55245,9 @@ function createMaterials(mode) {
     tire_rubber: new THREE.MeshStandardMaterial({ color: 0x1b1e23, roughness: 0.88, metalness: 0.02, side: THREE.DoubleSide }),
     fuel_envelope: new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65, side: THREE.DoubleSide }),
     occupant_envelope: new THREE.MeshStandardMaterial({ color: 0x10b981, transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
+    display_glow: new THREE.MeshStandardMaterial({ color: 0x0b2530, emissive: 0x22d3ee, emissiveIntensity: 0.85, roughness: 0.22, metalness: 0.1 }),
+    engine_metal: new THREE.MeshStandardMaterial({ color: 0x3f4854, roughness: 0.46, metalness: 0.72, side: THREE.DoubleSide }),
+    firewall_heat: new THREE.MeshStandardMaterial({ color: 0xb8b1a1, roughness: 0.68, metalness: 0.25, side: THREE.DoubleSide }),
   };
 }
 
@@ -55248,17 +55265,19 @@ const groupNodes = {};
 const groupLabels = {
   airframe: 'بدنه اصلی (Fuselage)',
   livery: 'نوار رنگ‌آمیزی بدنه',
-  canopy: 'کانوپی و کابین داخلی',
+  canopy: 'کانوپی',
+  interior: 'کابین و قطعات داخلی (صندلی/کنسول/داشبورد)',
   wings: 'بال، کانارد و وینگلت‌ها',
   controls: 'سطوح کنترلی (الویتور/الرون/سکان)',
   propulsion: 'کاول، اسپینر و ملخ پوشر',
   gear: 'ارابه فرود و فیرینگ چرخ‌ها',
-  internal: 'پاکت‌های داخلی (سوخت و سرنشین)',
+  internal: 'سازه و سیستم‌های داخلی (فایروال/موتور/سوخت)',
+  envelopes: 'پاکت‌های سرنشین (مهندسی)',
 };
 
 for (const key of Object.keys(groupLabels)) {
   const g = new THREE.Group();
-  g.visible = (key !== 'internal');
+  g.visible = (key !== 'internal' && key !== 'envelopes');
   groupNodes[key] = g;
   aircraft.add(g);
 }
@@ -55456,6 +55475,7 @@ const CAM_PRESETS = {
   side:      { pos: [8.4, 4.5, 29.0],   tgt: [8.4, 3.6, 0] },
   front:     { pos: [-19.5, 4.8, 0.0],  tgt: [8.4, 3.6, 0] },
   winglet:   { pos: [19.8, 7.6, 22.8],  tgt: [14.8, 5.4, 13.8] },
+  cockpit:   { pos: [2.2, 4.9, 2.0],   tgt: [5.8, 3.45, 0.0] },
 };
 
 let camAnim = null;
@@ -55813,7 +55833,7 @@ const groupBox = document.getElementById('groupToggles');
 for (const [key, label] of Object.entries(groupLabels)) {
   const row = document.createElement('label');
   row.className = 'toggle-row';
-  const checked = key !== 'internal' ? 'checked' : '';
+  const checked = (key !== 'internal' && key !== 'envelopes') ? 'checked' : '';
   row.innerHTML = `<span>${label}</span><input type="checkbox" data-group="${key}" ${checked}>`;
   const cb = row.querySelector('input');
   cb.addEventListener('change', () => { groupNodes[key].visible = cb.checked; });
@@ -55869,6 +55889,15 @@ document.getElementById('extraGrid').innerHTML = exItems
   .join('');
 document.getElementById('extraNote').textContent =
   'منبع: phase_completion/remaining_phases_summary.json — اینرسی از مونت‌کارلو روی جرم‌های پروژه (Swing Test واقعی هنوز دروازه است)، η ملخ از BEMT روی تیغهٔ QMIL فوایل، باد عرضی و خطای سرعت از دفترچهٔ مالک N83MZ؛ گیت‌های باز (OpenVSP/RANS/FEA) صریحاً در خلاصه ثبت شده‌اند.';
+
+// قطعات داخلی (منبع: cozy_design_spec.json → interior)
+const interiorRows = DATA.meta.interior || [];
+document.getElementById('interiorGrid').innerHTML = interiorRows
+  .map(([k, v]) => `<div class="spec-item"><div class="spec-k">${k}</div><div class="spec-v">${v}</div></div>`)
+  .join('');
+document.getElementById('interiorNote').textContent =
+  (DATA.meta.interiorNote || '') +
+  ' برای دیدن جزئیات، حالت «اشعه ایکس» یا کلید «سازه و سیستم‌های داخلی» را فعال کنید و از نمای «کابین» استفاده کنید.';
 
 // ---------------------------------------------------------------------------
 // Animation Loop & Resize

@@ -19,10 +19,16 @@ Everything is a closed solid in the .foiley project:
     (twist from 74 in pitch), blades clear of the spinner.
   * Landing gear - airfoil-section main struts, wheelpants + 500x5 tyres,
     nose strut + wheel/pant, all triangulated solids.
-  * Masses - structure in wing/fuse masses + engine, fuel (52 US gal),
-    4 occupants, instruments/baggage as point masses. Gross 2050 lb,
-    empty 1050 lb, CG trimmed to FS 98.41 in (2.4996 m) by moving one
-    aft-systems ballast (iterated against `foiley plane info`).
+  * Masses - structure in wing/fuse masses + engine, fuel (52 US gal split
+    left/right at the POH W&B arm FS 103 in), 4 occupants, baggage, and a
+    detailed interior/internal-systems breakdown from cozy_design_spec.json
+    (instrument panel/EFIS, batteries, nose ballast, seats, seatback/F22/F28/
+    firewall/landing-gear bulkheads, fuel-tank shells, engine mount/exhaust/
+    baffles/starter-alternators, landing brake).  Those parts are carved from
+    the former 28 kg instrument closure, the 110 kg aft-systems closure and
+    the 122 kg fuselage structure closure (no gross-mass change).  Gross
+    2050 lb, empty 1050 lb, CG trimmed to FS 98.41 in (2.4996 m) by moving the
+    residual aft-systems closure (iterated against `foiley plane info`).
 
 Usage:  python build_cozy_mk4.py [--src path/to/cozy-repo] [--foiley path/to/foiley]
 Output: cozy_mark4.foiley next to this script.
@@ -415,9 +421,63 @@ def build(src: Path, ballast_x: float):
              winglet(+1, True), winglet(-1, True),
              winglet(+1, False), winglet(-1, False)]
 
+    # ---- interior / internal-systems mass breakdown --------------------------
+    pt = lambda tag, mass, x_ft, z_ft, y=0.0: {
+        "tag": tag, "mass": mass,
+        "position": {"x": x_ft * FT, "y": y * FT, "z": z_ft * FT}}
+    ig = spec["interior"]["geometry"]
+    seats_g = ig["seats"]
+    pn = ig["panel"]
+    tk = ig["fuel_tanks"]
+    en = ig["engine"]
+    lb = ig["landing_brake"]
+    bt = ig["batteries"]
+    nb = ig["nose_ballast"]
+    fw = ig["firewall"]
+    # (a) carved from the former 28 kg instrument/battery/nose closure
+    #     instrument panel 14 + batteries 4.4 + nose ballast 9.6 = 28.0 kg
+    part_points = [
+        pt("Interior: instrument panel + dual EFIS + avionics", 14.0,
+           0.5 * (pn["x_front"] + pn["x_back"]), 0.5 * (pn["z_bottom"] + pn["z_top"])),
+        pt("Interior: batteries + ATO/ground fuse buses", 4.4 / 2.0, bt["x"], bt["z"], bt["y"]),
+        pt("Interior: batteries + ATO/ground fuse buses", 4.4 / 2.0, bt["x"], bt["z"], -bt["y"]),
+        pt("Interior: nose ballast / nose equipment", 9.6, nb["x"], nb["z"]),
+    ]
+    # (b) carved from the former 110 kg engine-mount/aft-systems closure
+    #     mount 5 + exhaust 6 + baffles 2 + starter/alternators 8 = 21.0 kg
+    acc = en["accessory_masses_kg"]
+    part_points += [
+        pt("Interior: engine mount", acc["mount"], en["mount_x"] + 0.72, 0.5 * sum(en["mount_z"])),
+        pt("Interior: exhaust system", acc["exhaust"], 0.5 * (en["x"] - 0.25 + en["exhaust_x_end"]),
+           en["exhaust_z"] + 0.15),
+        pt("Interior: cooling baffles", acc["baffles"], en["x"], en["z"] + 0.10),
+        pt("Interior: starter + alternators", acc["starter_alternators"], en["x"] - 0.50, en["z"] - 0.46),
+    ]
+    # (c) carved from the 122 kg fuselage structure closure (seats, bulkheads,
+    #     firewall, fuel-tank shells, landing brake = 24.24 kg)
+    fus_part_mass = (
+        4.0 + 3.6 + 2.34 + 1.41 + 3.18 + 2.21 + 5.0 + 2.5
+    )
+    part_points += [
+        pt("Interior: front seats (2)", 4.0, 57.0 / 12.0, 3.20),
+        pt("Interior: rear seats (2)", 3.6, 101.0 / 12.0, 3.15),
+        pt("Interior: front seatback bulkhead", 2.34,
+           0.5 * (seats_g["front"]["bulkhead_x0"] + seats_g["front"]["bulkhead_x1"]),
+           0.5 * (seats_g["front"]["bulkhead_z0"] + seats_g["front"]["bulkhead_z1"])),
+        pt("Interior: bulkhead F22", 1.11, 22.04 / 12.0, 3.20),
+        pt("Interior: bulkhead F28", 0.30, 28.0 / 12.0, 3.20),
+        pt("Interior: firewall", 3.18, fw["x"], 0.5 * (fw["z_bottom"] + fw["z_top"])),
+        pt("Interior: landing-gear bulkhead", 2.21, g["landing_gear"]["main_x_ft"], 3.62),
+        pt("Interior: strake fuel-tank shells", 2.5, 103.0 / 12.0,
+           g["main_wing"]["z_ft"] + 0.25, g["internal_envelopes"]["fuel_strake"]["y_ft"]),
+        pt("Interior: strake fuel-tank shells", 2.5, 103.0 / 12.0,
+           g["main_wing"]["z_ft"] + 0.25, -g["internal_envelopes"]["fuel_strake"]["y_ft"]),
+        pt("Interior: landing brake + actuator", 2.5, lb["hinge_x"] + 0.5 * lb["length"], lb["z"] + 0.02),
+    ]
+
     # ---- volumetric fuses ---------------------------------------------------
     fuses = []
-    fuses.append(fuse_from_tris("Fuselage+Cowl+Spinner", fuselage_tris(src, g), 122.0))
+    fuses.append(fuse_from_tris("Fuselage+Cowl+Spinner", fuselage_tris(src, g), 122.0 - fus_part_mass))
     fuses.append(fuse_from_tris("Propeller 3-blade 68in", prop_tris(g), 6.0))
 
     lg = g["landing_gear"]
@@ -466,21 +526,21 @@ def build(src: Path, ballast_x: float):
 
     # ---- masses -------------------------------------------------------------
     pr = g["propulsion"]; ie = g["internal_envelopes"]
-    pt = lambda tag, mass, x_ft, z_ft, y=0.0: {
-        "tag": tag, "mass": mass,
-        "position": {"x": x_ft * FT, "y": y, "z": z_ft * FT}}
+    fuel_arm = 103.0 / 12.0          # POH W&B fuel arm FS 103 in
+    fuel_half = 141.5 / 2.0
     points = [
         pt("Lycoming O-360 engine", 95.0, 12.7, pr["cowl_z_ft"]),
-        pt("Fuel 52 US gal (both strakes, lumped)", 141.5, ie["fuel_strake"]["x_ft"],
-           ie["fuel_strake"]["z_ft"]),
+        pt("Fuel 52 US gal - left strake (FS 103 in)", fuel_half, fuel_arm,
+           ie["fuel_strake"]["z_ft"], ie["fuel_strake"]["y_ft"]),
+        pt("Fuel 52 US gal - right strake (FS 103 in)", fuel_half, fuel_arm,
+           ie["fuel_strake"]["z_ft"], -ie["fuel_strake"]["y_ft"]),
         pt("Front occupants 2x78 kg", 156.0, ie["front_occupants"]["x_ft"],
            ie["front_occupants"]["z_ft"]),
         pt("Rear occupants 2x74 kg", 148.0, ie["rear_occupants"]["x_ft"],
            ie["rear_occupants"]["z_ft"]),
-        pt("Instruments / battery / nose ballast", 28.0, 40.0 / 12.0,
-           ie["front_occupants"]["z_ft"]),
-        {"tag": "Engine mount / exhaust / aft systems (empty-weight closure)",
-         "mass": 110.0, "position": {"x": ballast_x, "y": 0.0, "z": 1.15}},
+    ] + part_points + [
+        {"tag": "Aft systems / empty-weight closure (residual, CG trimmed)",
+         "mass": 110.0 - sum(acc.values()), "position": {"x": ballast_x, "y": 0.0, "z": 1.15}},
     ]
     booked = (sum(w["mass"] for w in wings) + sum(f["mass"] for f in fuses)
               + sum(p["mass"] for p in points))
@@ -509,7 +569,7 @@ def pant_loft(center, length, hw, hh):
     return loft_tris(rings)
 
 
-BALLAST_MASS = 110.0
+BALLAST_MASS = 110.0 - 21.0   # residual aft-systems closure after accessory carve
 
 
 def cog_x(foiley: Path, project: Path):
