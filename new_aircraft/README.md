@@ -41,6 +41,31 @@
 
 > اهداف کیفی (دید، فضا، دسترسی/تعمیر، سادگی ساخت، هزینه) در هر واریانت باید به سنجهٔ قابل‌ثبت تبدیل شوند (مثلاً Δوزن، Δهزینه/زمان ساخت، Δزاویهٔ دید، Δابعاد کابین) تا مقایسه‌پذیر بمانند.
 
+## 🔬 برنامهٔ تحقیق — شروع از طراحی بیرونی
+
+تحقیق به ازای **هر بخش هواپیما** انجام می‌شود و در `research/` به‌صورت **JSON کم‌حجم** ذخیره می‌شود (بدون دانلود/کامیت PDF و فایل‌های حجیم؛ قاعدهٔ کامل: [`research/README.md`](research/README.md) و قالب: [`research/TEMPLATE.json`](research/TEMPLATE.json)). فاز اول روی **طراحی بیرونی** متمرکز است (جزئیات و پرسش‌ها: [`EXTERIOR_RESEARCH_FA.md`](EXTERIOR_RESEARCH_FA.md)):
+
+| # | بخش طراحی | کارت |
+|:--|:--|:--|
+| 1 | پروفیل آیرودینامیکی بال اصلی (Main Wing Airfoil) | AERO-05 |
+| 2 | پروفیل و هندسهٔ بالک جلویی (Canard) | AERO-06 |
+| 3 | هندسه و زاویهٔ بالک‌های انتهایی (Winglets) | AERO-07 |
+| 4 | شکل دماغهٔ بدنه (Nose Cone) | AERO-08 |
+| 5 | مقطع عرضی بدنه (Fuselage Cross-section) | AERO-09 |
+| 6 | طراحی کابین و سایبان (Canopy) | AERO-10 |
+| 7 | اتصال بال به بدنه (Wing-Fuselage Junction) | AERO-11 |
+| 8 | طراحی سطوح کنترلی (Elevator & Ailerons) | AERO-12 |
+| 9 | ورودی و خروجی هوای موتور (Cooling Inlets & Outlets) | PROP-03 |
+| 10 | محفظه و پوشش موتور (Engine Cowling) | PROP-04 |
+| 11 | یکپارچه‌سازی ملخ با بدنه (Propeller Integration) | PROP-05 |
+| 12 | پوشش چرخ‌ها و ارابهٔ فرود (Landing Gear Fairings) | AERO-13 |
+| 13 | هندسهٔ زیر بدنه (Belly Profile) | AERO-14 |
+| 14 | کاهش درزها و ناپیوستگی‌های سطحی (Surface Smoothness) | AERO-15 |
+
+**هواپیماهای مرجع برای ایده‌گیری** (فقط با دادهٔ عمومی/منتشرشده و تحلیل مفهومی، نه کپی طرح): Rutan Long-EZ، Rutan VariEze، Rutan Defiant، Beechcraft Starship، Piaggio P.180 Avanti، Velocity V-Twin، Lancair IV-P، Lancair Legacy، Diamond DA50 RG، Cirrus SR22، Bede BD-5، Scaled Composites Boomerang، Rutan Solitaire، Cozy III.
+
+**بعد از طراحی بیرونی:** مواد کامپوزیت جدید (`STRUCT-03`)، موتور/پیشران (`PROP-01/02`)، سازه/فلاتر (`STRUCT-01/02`)، وزن/CG (`WEIGHT-01/02`)، سامانه‌ها (`SYSTEMS-01`)، چاپ سه‌بعدی قطعات غیرحساس (`MFG-02`) و ساخت/هزینه (`MFG-01`) — همه با پرسش، روش و سنجهٔ ثبت‌شده در بک‌لاگ.
+
 ## اصول کار
 
 1. **مبنا فریز است:** فایل‌های ریشه (`cozy_design_spec.json`، `foiley/`، `flight_conditions.json`، `flight_test_db/flight_profile.json`) برای کار هواپیمای جدید تغییر نمی‌کنند. هر تغییری در `new_aircraft/variants/` اعمال می‌شود. اگر روزی مبنای جدیدی لازم شد، با ADR ثبت و دوباره فریز می‌شود.
@@ -56,7 +81,9 @@
 |:--|:--|
 | [`PROGRAM_PLAN_FA.md`](PROGRAM_PLAN_FA.md) | نقشهٔ راه فازی، دسته‌بندی تحقیق، چرخهٔ کار و گیت‌ها |
 | [`requirements.json`](requirements.json) | مأموریت، اهداف تأییدشده، قیود و قواعد ارزیابی |
-| [`research_backlog.json`](research_backlog.json) | کارت‌های تحقیق ماشین‌خوان (۹ دسته، ۱۶ کارت اولیه) |
+| [`EXTERIOR_RESEARCH_FA.md`](EXTERIOR_RESEARCH_FA.md) | صف تحقیق طراحی بیرونی (۱۴ محور)، هواپیماهای مرجع و حوزه‌های بعدی |
+| [`research/`](research/) | یادداشت‌های تحقیق کم‌حجم JSON + [`README.md`](research/README.md) قاعدهٔ ذخیره‌سازی + [`TEMPLATE.json`](research/TEMPLATE.json) |
+| [`research_backlog.json`](research_backlog.json) | کارت‌های تحقیق ماشین‌خوان (۹ دسته، ۳۲ کارت: ۱۶ پایه + ۱۴ بیرونی + ۲ مواد/چاپ) |
 | [`RESEARCH_BACKLOG_FA.md`](RESEARCH_BACKLOG_FA.md) | همان بک‌لاگ به‌صورت خوانا، دسته‌بندی‌شده |
 | [`baseline/`](baseline/) | عکس لحظه‌ای فریزشدهٔ COZY v1: `baseline.json`، کپی اسپک و [`BASELINE_FA.md`](baseline/BASELINE_FA.md) |
 | [`decisions/`](decisions/) | ثبت تصمیم‌های معماری (ADR) — قالب و دو تصمیم اول |
@@ -80,4 +107,4 @@ python new_aircraft\tools\program.py show-backlog
 python new_aircraft\tools\program.py new-variant --name "lower-drag" --title-fa "کاهش درگ" --card AERO-01 --hypothesis "..."
 ```
 
-گام بعد از آماده‌سازی: انتخاب اولین کارت تحقیق (پیشنهاد: `AERO-01` بودجهٔ درگ یا `STAB-01` رفع بایاس تریم/NP)، اجرای مطالعه و سپس ساخت واریانت `002` با همان قالب.
+گام بعد از آماده‌سازی: شروع فاز اول تحقیق از طراحی بیرونی — طبق [`EXTERIOR_RESEARCH_FA.md`](EXTERIOR_RESEARCH_FA.md) کارت `AERO-05` (پروفیل بال اصلی) یا `AERO-01` (بودجهٔ درگ) — ثبت یادداشت کم‌حجم JSON در `research/` و سپس ساخت واریانت `002` با همان قالب.

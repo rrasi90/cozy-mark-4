@@ -1,4 +1,11 @@
 
+## ۲۰۲۶-۱۲-۲۱ — افزودن صف تحقیق طراحی بیرونی و سیاست ذخیره‌سازی کم‌حجم
+- **سیاست ذخیره‌سازی کم‌حجم:** `new_aircraft/research/README.md` و `research/TEMPLATE.json` اضافه شد — هر تحقیق یک یادداشت JSON کوچک (`research/<CATEGORY>/<ID>-<slug>.json`، اسکیمای `cozy-rr-research/1`، هدف ≤ ۲۰ KB، سقف ۱۰۰ KB) با لینک منبع + یافته‌ها (مقدار/یکا/شرط/برچسب/اطمینان) است؛ PDF/DOCX/ZIP/تصویر حجیم دانلود یا کامیت نمی‌شود.
+- **۱۴ محور طراحی بیرونی:** کارت‌های `AERO-05..15` و `PROP-03..05` به `research_backlog.json` (از ۱۶ به ۳۰ کارت) و سپس `STRUCT-03` (مواد کامپوزیت جدید) و `MFG-02` (چاپ سه‌بعدی قطعات غیرحساس) اضافه شد — مجموع **۳۲ کارت** در ۹ دسته. محورها: ایرفویل بال اصلی، کانارد، وینگلت، دماغه، مقطع بدنه، کابین/سایبان، اتصال بال-بدنه، سطوح کنترلی، ورودی/خروجی خنک‌کاری، کاولینگ، یکپارچه‌سازی ملخ، فیرینگ ارابه، زیر بدنه، درزها/صافی سطح.
+- **اسناد:** `EXTERIOR_RESEARCH_FA.md` (جدول ۱۴ محور + پرسش/الهام/سنجه + فهرست ۱۴ هواپیمای مرجع: Long-EZ، VariEze، Defiant، Starship، P.180 Avanti، Velocity V-Twin، Lancair IV-P/Legacy، DA50 RG، SR22، BD-5، Boomerang، Solitaire، Cozy III + حوزه‌های بعدی) ساخته شد؛ README ریشه و `new_aircraft/README.md` با جدول/فهرست ۱۴ محور، هواپیماهای مرجع و قاعدهٔ JSON کم‌حجم به‌روز شدند؛ `RESEARCH_BACKLOG_FA.md` همگام شد.
+- **ابزار:** `program.py check` اکنون وجود اسناد سیاست تحقیق و اعتبار/حجم یادداشت‌های `research/*.json` را هم بررسی می‌کند.
+- **راستی‌آزمایی:** `program.py check` و `run_regression.py` اجرا و سبز شدند.
+
 ## ۲۰۲۶-۱۲-۲۱ — نام‌گذاری هواپیمای جدید به «COZY RR»
 - **نام نهایی:** هواپیمای جدید از این پس **COZY RR** نامیده می‌شود؛ شناسهٔ برنامه در `requirements.json` به `cozy-rr` و `name_fa` به «COZY RR — هواپیمای جدید، ادامهٔ COZY Mark IV (نسخهٔ دوم)» تغییر کرد. ADR-0003 (`decisions/0003-name-cozy-rr.md`) ثبت شد.
 - **همه‌جا:** عنوان/متن README ریشه (بخش اهداف و درخت پوشه)، `new_aircraft/README.md`، `PROGRAM_PLAN_FA.md`، `RESEARCH_BACKLOG_FA.md`، `variants/README.md`، `decisions/README.md` و ADRهای ۰۰۰۰–۰۰۰۲، `versions/README.md` و همین WORKLOG به «COZY RR» همگام شدند؛ نام پوشهٔ فنی `new_aircraft/` و شناسهٔ مبنای `cozy-mk4-v1` عمداً ثابت ماندند تا لینک‌ها و ابزارها نشکنند.

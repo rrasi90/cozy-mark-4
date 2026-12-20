@@ -1,0 +1,20 @@
+{
+  "schema": "cozy-rr-research/1",
+  "id": "AERO-XX",
+  "category": "AERO",
+  "title_fa": "عنوان کوتاه",
+  "status": "in_progress",
+  "updated": "YYYY-MM-DD",
+  "sources": [
+    {"title": "", "url": "", "accessed": "YYYY-MM-DD", "ref": "بخش/صفحه", "type": "paper|book|poh|site|datasheet"}
+  ],
+  "findings": [
+    {"claim_fa": "", "value": null, "unit": "", "conditions": "", "label": "published|model|assumption", "source": 1, "confidence": "low|med|high"}
+  ],
+  "options": [
+    {"name_fa": "", "pros_fa": "", "cons_fa": "", "delta_estimate": ""}
+  ],
+  "decision_fa": "",
+  "next_steps_fa": [],
+  "size_note": "هدف ≤ 20 KB؛ بدون PDF/تصویر/base64"
+}

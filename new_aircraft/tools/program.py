@@ -76,6 +76,9 @@ def cmd_check(_args):
         ("new_aircraft/README.md", "program README"),
         ("new_aircraft/PROGRAM_PLAN_FA.md", "program plan"),
         ("new_aircraft/RESEARCH_BACKLOG_FA.md", "research backlog doc"),
+        ("new_aircraft/EXTERIOR_RESEARCH_FA.md", "exterior research plan"),
+        ("new_aircraft/research/README.md", "research storage policy"),
+        ("new_aircraft/research/TEMPLATE.json", "research note template"),
         ("new_aircraft/baseline/BASELINE_FA.md", "baseline card"),
         ("new_aircraft/decisions/0000-freeze-cozy-baseline.md", "ADR-0000"),
         ("new_aircraft/decisions/0001-start-next-aircraft-program.md", "ADR-0001"),
@@ -160,6 +163,26 @@ def cmd_check(_args):
             if not isinstance(card.get("evidence"), list):
                 errors.append("card %s evidence must be a list" % cid)
         passes.append("research backlog valid (%d cards, %d categories)" % (len(seen), len(cats)))
+
+    # --- research notes (compact JSON, optional until first study) ---
+    rdir = PROG / "research"
+    if rdir.exists():
+        notes = 0
+        for rp in sorted(rdir.rglob("*.json")):
+            if rp.name == "TEMPLATE.json":
+                continue
+            notes += 1
+            rel = rp.relative_to(ROOT).as_posix()
+            try:
+                note = json.loads(rp.read_text(encoding="utf-8"))
+            except Exception as exc:
+                errors.append("research note invalid JSON: %s (%s)" % (rel, exc))
+                continue
+            if note.get("schema") != "cozy-rr-research/1":
+                errors.append("research note schema mismatch: " + rel)
+            if rp.stat().st_size > 100 * 1024:
+                errors.append("research note too large (>100 KB): " + rel)
+        passes.append("research notes valid (%d notes, policy/template present)" % notes)
 
     # --- variants ---
     vlist = load_variants()
