@@ -1,7 +1,7 @@
 {
   "schema": "new-aircraft-requirements/1",
-  "program_id": "cozy-next",
-  "name_fa": "هواپیمای جدید — ادامهٔ COZY Mark IV (نام موقت: COZY-Next)",
+  "program_id": "cozy-rr",
+  "name_fa": "COZY RR — هواپیمای جدید، ادامهٔ COZY Mark IV (نسخهٔ دوم)",
   "status": "confirmed — اهداف و قیود توسط مالک پروژه در ۲۰۲۶-۱۲-۲۱ تعیین شدند (ADR-0002)",
   "confirmed_date": "2026-12-21",
   "baseline_id": "cozy-mk4-v1",

@@ -1,6 +1,11 @@
 
-## ۲۰۲۶-۱۲-۲۱ — تأیید اهداف هواپیمای جدید (نسخهٔ دوم)
-- **اهداف تأییدشده توسط مالک پروژه** در README ریشه (بخش «اهداف هواپیمای جدید (نسخهٔ دوم — COZY-Next)»)، `new_aircraft/README.md`، `new_aircraft/PROGRAM_PLAN_FA.md` (بخش ۶)، `versions/README.md` و `new_aircraft/requirements.json` ثبت شد؛ ADR-0002 (`decisions/0002-confirm-new-aircraft-goals.md`) اضافه و در فهرست تصمیم‌ها درج شد.
+## ۲۰۲۶-۱۲-۲۱ — نام‌گذاری هواپیمای جدید به «COZY RR»
+- **نام نهایی:** هواپیمای جدید از این پس **COZY RR** نامیده می‌شود؛ شناسهٔ برنامه در `requirements.json` به `cozy-rr` و `name_fa` به «COZY RR — هواپیمای جدید، ادامهٔ COZY Mark IV (نسخهٔ دوم)» تغییر کرد. ADR-0003 (`decisions/0003-name-cozy-rr.md`) ثبت شد.
+- **همه‌جا:** عنوان/متن README ریشه (بخش اهداف و درخت پوشه)، `new_aircraft/README.md`، `PROGRAM_PLAN_FA.md`، `RESEARCH_BACKLOG_FA.md`، `variants/README.md`، `decisions/README.md` و ADRهای ۰۰۰۰–۰۰۰۲، `versions/README.md` و همین WORKLOG به «COZY RR» همگام شدند؛ نام پوشهٔ فنی `new_aircraft/` و شناسهٔ مبنای `cozy-mk4-v1` عمداً ثابت ماندند تا لینک‌ها و ابزارها نشکنند.
+- **راستی‌آزمایی:** `program.py check` و `run_regression.py` اجرا و سبز شدند.
+
+## ۲۰۲۶-۱۲-۲۱ — تأیید اهداف هواپیمای جدید COZY RR (نسخهٔ دوم)
+- **اهداف تأییدشده توسط مالک پروژه** در README ریشه (بخش «اهداف هواپیمای جدید COZY RR (نسخهٔ دوم)»)، `new_aircraft/README.md`، `new_aircraft/PROGRAM_PLAN_FA.md` (بخش ۶)، `versions/README.md` و `new_aircraft/requirements.json` ثبت شد؛ ADR-0002 (`decisions/0002-confirm-new-aircraft-goals.md`) اضافه و در فهرست تصمیم‌ها درج شد.
 - **محتوا:** برد >2000 km با ۴ سرنشین و باک پر (آرمانی/بلندمدت 3000 km)؛ کروز >600 km/h؛ برخاست/نشستن در حد سسنا 172 و مناسب‌تر از COZY برای باندهای ساده؛ کاهش حساسیت وزن/CG و پایداری بیشتر؛ بهینه‌سازی گلاید/نرخ افت ارتفاع؛ دید خلبان بیشتر، فضای بیشتر سرنشینان، دسترسی و تعمیرات ساده‌تر؛ حفظ سادگی ساخت و هزینهٔ ساخت نه بیشتر از COZY؛ کامپوزیت جدید، چاپ سه‌بعدی قطعات غیرحساس/پلاستیکی، موتور جدیدتر با اطمینان و مصرف بهتر، بهره‌گیری از علوم و تحقیقات جدید.
 - **وضعیت فایل ماشین‌خوان:** `requirements.json` از «پیش‌نویس» به «تأییدشده» (۲۰۲۶-۱۲-۲۱) تغییر کرد؛ ۹ هدف (`OBJ-RANGE`, `OBJ-CRUISE`, `OBJ-FIELD`, `OBJ-STABILITY`, `OBJ-GLIDE`, `OBJ-VISIBILITY`, `OBJ-CABIN`, `OBJ-MAINT`, `OBJ-BUILD`) و قیود فناوری/مواد/موتور اضافه شد. مبنای مقایسه همان `cozy-mk4-v1` فریز است.
 - **راستی‌آزمایی:** `program.py check` و `run_regression.py` اجرا و سبز شدند (جزئیات در پیام نهایی).

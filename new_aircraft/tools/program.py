@@ -79,6 +79,8 @@ def cmd_check(_args):
         ("new_aircraft/baseline/BASELINE_FA.md", "baseline card"),
         ("new_aircraft/decisions/0000-freeze-cozy-baseline.md", "ADR-0000"),
         ("new_aircraft/decisions/0001-start-next-aircraft-program.md", "ADR-0001"),
+        ("new_aircraft/decisions/0002-confirm-new-aircraft-goals.md", "ADR-0002"),
+        ("new_aircraft/decisions/0003-name-cozy-rr.md", "ADR-0003"),
         ("new_aircraft/variants/README.md", "variants README"),
         ("new_aircraft/variants/TEMPLATE/variant.json", "variant template"),
         ("new_aircraft/variants/TEMPLATE/README.md", "variant README template"),

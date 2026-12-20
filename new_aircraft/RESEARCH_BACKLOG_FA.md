@@ -1,4 +1,4 @@
-# بک‌لاگ تحقیق — هواپیمای جدید
+# بک‌لاگ تحقیق — COZY RR
 
 منبع ماشین‌خوان: [`research_backlog.json`](research_backlog.json) (اگر این دو با هم اختلاف داشتند، JSON ملاک است).
 وضعیت‌ها: `open`، `in_progress`، `done`، `rejected` · اولویت‌ها: `P1`، `P2`، `P3`.
