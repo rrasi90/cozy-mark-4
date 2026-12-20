@@ -84,6 +84,7 @@ def cmd_check(_args):
         ("new_aircraft/decisions/0001-start-next-aircraft-program.md", "ADR-0001"),
         ("new_aircraft/decisions/0002-confirm-new-aircraft-goals.md", "ADR-0002"),
         ("new_aircraft/decisions/0003-name-cozy-rr.md", "ADR-0003"),
+        ("new_aircraft/decisions/0004-avant-garde-design-research.md", "ADR-0004"),
         ("new_aircraft/variants/README.md", "variants README"),
         ("new_aircraft/variants/TEMPLATE/variant.json", "variant template"),
         ("new_aircraft/variants/TEMPLATE/README.md", "variant README template"),

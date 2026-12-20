@@ -18,3 +18,4 @@
 | [ADR-0001](0001-start-next-aircraft-program.md) | شروع برنامهٔ هواپیمای جدید (COZY RR) و ساختار آن | accepted | 2026-12-21 |
 | [ADR-0002](0002-confirm-new-aircraft-goals.md) | تأیید اهداف هواپیمای جدید COZY RR (نسخهٔ دوم) | accepted | 2026-12-21 |
 | [ADR-0003](0003-name-cozy-rr.md) | نام‌گذاری هواپیمای جدید به «COZY RR» | accepted | 2026-12-21 |
+| [ADR-0004](0004-avant-garde-design-research.md) | مزیت اصلی COZY RR: طراحی و تحقیق آوانگارد بیرون از چهارچوب | accepted | 2026-12-21 |
