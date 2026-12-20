@@ -96,7 +96,7 @@ def test(page, url, offline):
             misses.append((sel, top))
         if before != after:
             toggles[sel] = (before, after)
-        if sel in ("#btnWire", "#btnFlow", "#btnProp", "#btnDims", "#btnAuto", "#btnTunnel"):
+        if sel in ("#btnWire", "#btnFlow", "#btnProp", "#btnDims", "#btnAuto"):
             click_real(page, sel)  # restore
             page.wait_for_timeout(100)
     print("  clicked:", len(btns), "buttons; class changes:", json.dumps(toggles, ensure_ascii=False))

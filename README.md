@@ -164,8 +164,13 @@ foiley plane export foiley\cozy_mark4.foiley --avl foiley\cozy_mark4.avl --mass 
 ├── cozy_design_spec.json         اسپک هندسی اصلاح‌شدهٔ نهایی
 ├── COZY_REFERENCE_DATA.md        برگهٔ کامل داده‌های مرجع هواپیمای اصلی (با منبع هر ردیف)
 ├── airfoil/                      مختصات ایرفویل‌ها (Selig/Lednicer)
-├── build_aircraft_html.py        نمایشگر تعاملی HTML مدل
-├── cozy_mark4_view.html          خروجی نمایشگر
+├── build_aircraft_html.py        سازندهٔ نمایشگر تعاملی HTML (تزریق flow_core در خروجی)
+├── viewer_template.html          قالب نمایشگر (محیط «پرواز در آسمان» + جریان زنده)
+├── flow_core.js                  حل‌گر جریان پتانسیلی خطی VLM (۷۴ پنل) برای ویور
+├── cozy_mark4_view.html          خروجی آفلاین نمایشگر
+├── verify_viewer.py              راستی‌آزمایی خودکار ویور (Playwright)
+├── run_regression.py             رگرسیون پنج‌چکی مدل/داده‌ها
+├── artifacts/                    پیش‌نمایش‌های تأییدشدهٔ ویور
 ├── WORKLOG.md                    وقایع، خطاها و تصمیم‌های پروژه
 ├── PLAN.md                       برنامهٔ کاری تکمیل داده‌ها با Foiley + FieldCraft و نقشهٔ راه فازی
 ├── foiley/                       مدل حجمی Foiley و نتایج تحلیل
@@ -181,6 +186,8 @@ foiley plane export foiley\cozy_mark4.foiley --avl foiley\cozy_mark4.avl --mass 
 │   └── v2-performance-study/     مطالعهٔ امکان‌سنجی اهداف عملکردی
 └── tools/new-version.ps1         اسکریپت ساخت پوشهٔ نسخهٔ جدید
 ```
+
+**نمایشگر HTML (`cozy_mark4_view.html`):** تک‌فایل و کاملاً آفلاین؛ محیط «پرواز در آسمان» (بدون تونل باد) با جریان هوای زندهٔ مبتنی بر VLM پتانسیلی خطی (`flow_core.js`، ۷۴ پنل). با تغییر زاویهٔ حمله، نصب بال، الویتور، الرون، سکان، ملخ یا چرخ دماغه، خطوط جریان/ذرات دود و جدول ضرایب (CL، CDi، Cm، Croll، Cn، CY) به‌روز می‌شوند. این مدل خطی است و CFD/ویسکوزیته/واماندگی را شامل نمی‌شود. بازسازی: `python build_aircraft_html.py`؛ راستی‌آزمایی: `python verify_viewer.py` و `python run_regression.py`.
 
 ## 🔧 استخراج هندسه از نقشه
 

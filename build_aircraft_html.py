@@ -97,6 +97,23 @@ def to_three(x, y, z):
     return [round(x, 4), round(z, 4), round(y, 4)]
 
 
+def zero_lift_angle_deg(upper, lower, n=400):
+    """Thin-airfoil zero-lift angle (deg) from the airfoil camber line."""
+    thetas, zc = [], []
+    for i in range(n):
+        th = math.pi * (i + 0.5) / n
+        thetas.append(th)
+        x = 0.5 * (1.0 - math.cos(th))
+        zc.append(0.5 * (interp_1d(upper, x) + interp_1d(lower, x)))
+    dzdx = []
+    for i in range(n):
+        im = max(0, i - 1)
+        ip = min(n - 1, i + 1)
+        dzdx.append(2.0 / math.sin(thetas[i]) * (zc[ip] - zc[im]) / (thetas[ip] - thetas[im]))
+    a_l0 = -sum(dzdx[i] * (math.cos(thetas[i]) - 1.0) for i in range(n)) / n
+    return math.degrees(a_l0)
+
+
 def wing_ring(x_le, y_pos, z_pos, chord, twist_deg, loop, twist_loc=0.25):
     """Generate a 3D airfoil ring in the X-Z plane at span station y_pos.
 
@@ -915,7 +932,9 @@ def build_aircraft_data():
         meshes.append(make_loft_mesh(
             f"الرون بال ({side_fa})", "controls", "control_accent",
             ail_rings, cap_start=True, cap_end=True, flip_winding=(sgn < 0),
-            pivot=pivot, axis=axis, control={"type": "aileron", "sign": sgn},
+            # sign=+1 on BOTH sides: the hinge axis is already mirrored, so this
+            # gives right TE up / left TE down for a positive slider (true differential).
+            pivot=pivot, axis=axis, control={"type": "aileron", "sign": 1},
         ))
 
     # ------------------------------------------------------------------
@@ -1205,6 +1224,61 @@ def build_aircraft_data():
             "prop_diam": cg["propulsion"]["prop_diameter_ft"],
         },
         "ref": fc_data["reference_geometry"],
+        "flow": {
+            "ref": {
+                "S_ft2": fc_data["reference_geometry"]["S_ref_ft2"],
+                "mac_ft": fc_data["reference_geometry"]["c_ref_mac_ft"],
+                "b_ft": fc_data["reference_geometry"]["b_ref_ft"],
+                "x_mac_le_ft": fc_data["reference_geometry"]["x_mac_le_ft"],
+            },
+            "alpha0_deg": {
+                "e1230": round(zero_lift_angle_deg(e1230_up, e1230_lo), 2),
+                "r1145ms": round(zero_lift_angle_deg(r1145_up, r1145_lo), 2),
+            },
+            "wing": {
+                "z_ft": cg["main_wing"]["z_ft"],
+                "sections": [[s["y_ft"], s["le_x_ft"], s["chord_ft"], s["twist_deg"]]
+                             for s in cg["main_wing"]["sections"]],
+                "aileron": dict(cg["main_wing"]["aileron"], hinge_frac=0.80),
+            },
+            "canard": {
+                "x_ft": cg["canard"]["x_ft"],
+                "z_ft": cg["canard"]["z_ft"],
+                "half_span_ft": cg["canard"]["span_ft"] / 2.0,
+                "chord_ft": cg["canard"]["chord_ft"],
+                "incidence_deg": cg["canard"]["incidence_deg"],
+                "elevator": dict(cg["canard"]["elevator"], hinge_frac=0.75),
+            },
+            "winglets": {
+                "root_x_ft": cg["winglets"]["root_x_ft"],
+                "root_y_ft": cg["winglets"]["root_y_ft"],
+                "root_z_ft": cg["winglets"]["root_z_ft"],
+                "height_ft": cg["winglets"]["height_ft"],
+                "root_chord_ft": cg["winglets"]["root_chord_ft"],
+                "taper": cg["winglets"]["taper"],
+                "aft_station_ft": cg["winglets"]["aft_station_ft"],
+                "inward_cant_deg": cg["winglets"]["inward_cant_deg"],
+                "toe_in_deg": cg["winglets"]["toe_in_deg"],
+                "rudder": dict(cg["winglets"]["rudder"], hinge_frac=0.70),
+            },
+            "body": [[s["station_ft"], s["half_width_ft"], s["z_top_ft"], s["z_bot_ft"]]
+                     for s in body_secs],
+            "canopy": [[s["station_ft"], s["width_ft"], s["z_top_ft"], s["z_bot_ft"]]
+                       for s in canopy_secs],
+            "prop": {
+                "x_ft": cg["propulsion"]["prop_x_ft"],
+                "z_ft": cg["propulsion"]["prop_z_ft"],
+                "diameter_ft": cg["propulsion"]["prop_diameter_ft"],
+                "hub_diameter_ft": cg["propulsion"]["spinner_diameter_ft"],
+            },
+            "gear": {
+                "nose_x_ft": cg["landing_gear"]["nose_x_ft"],
+                "nose_wheel_diameter_ft": cg["landing_gear"]["nose_wheel_diameter_ft"],
+                "main_x_ft": cg["landing_gear"]["main_x_ft"],
+                "main_track_ft": cg["landing_gear"]["main_track_ft"],
+                "main_wheel_diameter_ft": cg["landing_gear"]["main_wheel_diameter_ft"],
+            },
+        },
         "interior": spec["interior"]["spec_rows"],
         "interiorNote": spec["interior"]["note"],
         "cg_envelope": {
@@ -1356,6 +1430,13 @@ def main():
     data = build_aircraft_data()
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     html = template_path.read_text(encoding="utf-8").replace("__AIRCRAFT_DATA__", payload)
+    # Inline the potential-flow (VLM) core so the viewer stays fully offline.
+    flow_core_path = HERE / "flow_core.js"
+    flow_core = flow_core_path.read_text(encoding="utf-8")
+    marker = "// __FLOW_CORE_INJECT__"
+    if marker not in html:
+        raise RuntimeError("flow core injection marker not found in viewer_template.html")
+    html = html.replace(marker, flow_core)
     OUT.write_text(html, encoding="utf-8")
     total_verts = sum(len(m["v"]) // 3 for m in data["meshes"])
     total_tris = sum(len(m["i"]) // 3 for m in data["meshes"])

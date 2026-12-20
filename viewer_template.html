@@ -172,11 +172,10 @@
 
   <!-- Top Mode Bar -->
   <div id="topbar">
-    <button class="pill active" data-mode="studio">تونل باد (مشکی)</button>
+    <button class="pill active" data-mode="studio">پرواز در آسمان</button>
     <button class="pill" data-mode="cad">مهندسی (مات)</button>
     <button class="pill" data-mode="xray">اشعه ایکس (داخلی)</button>
     <div class="sep"></div>
-    <button class="pill active" id="btnTunnel">تونل باد</button>
     <button class="pill" id="btnFlow">جریان هوا و دود</button>
     <button class="pill" id="btnAero">نقشه لیفت Cl(y)</button>
     <button class="pill" id="btnWire">مش‌بندی</button>
@@ -241,6 +240,19 @@
         <div class="slider-row">
           <div class="slider-lbl"><span>زاویه حمله جریان (α جریان)</span><span class="val" id="valAoa">0°</span></div>
           <input type="range" id="slAoa" min="-6" max="14" value="0" step="0.5">
+        </div>
+      </div>
+
+      <!-- Live Flow Readout (VLM) -->
+      <div class="section" id="flowReadoutSection">
+        <div class="section-title">
+          <span>جریان هوای زنده (VLM)</span>
+          <span style="font-size:10.5px;color:#38bdf8" id="flowStatus">خاموش</span>
+        </div>
+        <div class="spec-grid" id="flowGrid"></div>
+        <div style="font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:6px">
+          مدل پتانسیل خطی (VLM + چشمه‌های بدنه + رانش ملخ + اثر چرخ دماغه) — نه CFD و بدون مدل ویزکوزیته/واماندگی؛
+          اعداد برای مقایسهٔ نسبی تغییر پارامترهاست و شکل جریان از همین حل‌گر می‌آید.
         </div>
       </div>
 
@@ -54930,8 +54942,8 @@ const DATA = __AIRCRAFT_DATA__;
 // ---------------------------------------------------------------------------
 const viewport = document.getElementById('viewport');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x000000);
-scene.fog = new THREE.FogExp2(0x000000, 0.0075);
+scene.background = new THREE.Color(0x8ec5e8);
+scene.fog = new THREE.FogExp2(0xc7dcec, 0.0038);
 
 const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.1, 400);
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -54949,7 +54961,7 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.72;
 
 // 3-point studio lighting + soft ground shadow
-const hemi = new THREE.HemisphereLight(0xdceeff, 0x1e293b, 0.65);
+const hemi = new THREE.HemisphereLight(0xdff1ff, 0x8fa6b5, 0.95);
 scene.add(hemi);
 
 const keyLight = new THREE.DirectionalLight(0xfffaf2, 2.35);
@@ -54971,187 +54983,339 @@ rimLight.position.set(-14, 12, -16);
 scene.add(rimLight);
 
 // ---------------------------------------------------------------------------
-// Wind Tunnel Environment (تم مشکی واقع‌گرایانه)
-// لولهٔ تست بزرگ، کف تاریک تونل، دیواره‌ها، پایهٔ استینگ و پروانهٔ جریان
+// Sky & Flight Environment (پرواز در آسمان — بدون تونل باد)
+// گنبد آسمان گرادیانی، خورشید، لایهٔ ابر زیر هواپیما و ابرهای شناور
 // ---------------------------------------------------------------------------
-const tunnelGroup = new THREE.Group();
-scene.add(tunnelGroup);
+const skyGroup = new THREE.Group();
+scene.add(skyGroup);
 
-// کف تونل (تاریک، براقِ ملایم برای بازتاب نور)
-const floorGeo = new THREE.CircleGeometry(46, 72);
-const floorMat = new THREE.MeshStandardMaterial({
-  color: 0x050507, roughness: 0.62, metalness: 0.25,
+const sunDir = new THREE.Vector3(0.42, 0.66, 0.38).normalize();
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  fog: false,
+  uniforms: {
+    topColor: { value: new THREE.Color(0x1b4f9c) },
+    midColor: { value: new THREE.Color(0x6fb0e6) },
+    horizonColor: { value: new THREE.Color(0xe6f0f8) },
+    bottomColor: { value: new THREE.Color(0x8fb0c9) },
+    sunDir: { value: sunDir.clone() },
+    sunColor: { value: new THREE.Color(0xfff0cf) },
+  },
+  vertexShader: `
+    varying vec3 vDir;
+    void main() {
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vDir = normalize(wp.xyz - cameraPosition);
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    varying vec3 vDir;
+    uniform vec3 topColor, midColor, horizonColor, bottomColor, sunColor, sunDir;
+    void main() {
+      vec3 d = normalize(vDir);
+      float h = d.y;
+      vec3 col;
+      if (h >= 0.0) {
+        float t1 = smoothstep(0.0, 0.22, h);
+        float t2 = smoothstep(0.18, 0.85, h);
+        col = mix(horizonColor, midColor, t1);
+        col = mix(col, topColor, t2);
+      } else {
+        col = mix(horizonColor, bottomColor, smoothstep(0.0, -0.35, h));
+      }
+      float sd = max(dot(d, normalize(sunDir)), 0.0);
+      col += sunColor * (pow(sd, 350.0) * 1.4 + pow(sd, 18.0) * 0.22 + pow(sd, 3.0) * 0.07);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `,
 });
-const floor = new THREE.Mesh(floorGeo, floorMat);
-floor.rotation.x = -Math.PI / 2;
-floor.position.set(8.4, -0.005, 0);
-floor.receiveShadow = true;
-tunnelGroup.add(floor);
+const skyDome = new THREE.Mesh(new THREE.SphereGeometry(250, 48, 24), skyMat);
+skyDome.frustumCulled = false;
+skyGroup.add(skyDome);
 
-// شبکهٔ کف تونل (خطوط راهنمای مهندسی)
-const grid = new THREE.GridHelper(48, 48, 0x232830, 0x111318);
-grid.position.set(8.4, 0.0, 0);
-grid.material.transparent = true;
-grid.material.opacity = 0.5;
-tunnelGroup.add(grid);
-
-// (دیوار/سقف حذف شد — فضای باز مشکی؛ فقط کف، حلقه‌ها، پایه و نورها می‌مانند)
-const tunnelMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0.85, metalness: 0.15, side: THREE.DoubleSide });
-const railMat = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.35, metalness: 0.85 });
-
-// قاب‌های فلزی بالای بخش تست به جای دیوار (ستون + تیر عرضی)
-// ستون‌ها در z=±24 هستند تا از خط دید همهٔ زوایای دوربین بیرون بمانند
-// (ستون z=±16.5 روی خط دید دوربین پیش‌فرض می‌افتاد و یک نوار مشکی بزرگ می‌ساخت).
-const FRAME_HALF_Z = 24;
-for (const fx of [-6, 6, 18, 30]) {
-  for (const sgn of [1, -1]) {
-    const col = new THREE.Mesh(new THREE.BoxGeometry(0.35, 13.5, 0.35), railMat);
-    col.position.set(fx, 6.75, sgn * FRAME_HALF_Z);
-    tunnelGroup.add(col);
+// بافت ابر رویه‌ای (Canvas داخلی — بدون هیچ فایل خارجی)
+function makeCloudTexture(size = 256) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, size, size);
+  let s = 987654321;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 48; i++) {
+    const a = rnd() * Math.PI * 2;
+    const rad = Math.pow(rnd(), 0.7) * size * 0.32;
+    const cx = size * 0.5 + Math.cos(a) * rad;
+    const cy = size * 0.5 + Math.sin(a) * rad * 0.62;
+    const r = size * (0.09 + rnd() * 0.15);
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, 'rgba(255,255,255,0.55)');
+    g.addColorStop(0.55, 'rgba(250,252,255,0.25)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
   }
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, FRAME_HALF_Z * 2), railMat);
-  beam.position.set(fx, 13.4, 0);
-  tunnelGroup.add(beam);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
-// قاب ورودی (debell) در ابتدای تونل — حلقهٔ بزرگ فلزی
-const inletRing = new THREE.Mesh(
-  new THREE.TorusGeometry(11.5, 0.35, 12, 64),
-  new THREE.MeshStandardMaterial({ color: 0x3a4048, roughness: 0.3, metalness: 0.9 })
+const cloudTex = makeCloudTexture(256);
+
+// لایهٔ ابر زیر هواپیما (افق ابری)
+const deckTex = cloudTex.clone();
+deckTex.needsUpdate = true;
+deckTex.wrapS = deckTex.wrapT = THREE.RepeatWrapping;
+deckTex.repeat.set(5, 5);
+const cloudDeck = new THREE.Mesh(
+  new THREE.CircleGeometry(245, 48),
+  new THREE.MeshBasicMaterial({ map: deckTex, transparent: true, opacity: 0.95, color: 0xf2f7fb, depthWrite: false })
 );
-inletRing.position.set(-16, 6.4, 0);
-inletRing.rotation.y = Math.PI / 2;
-tunnelGroup.add(inletRing);
-// حلقهٔ خروجی
-const outletRing = inletRing.clone();
-outletRing.position.x = 34;
-tunnelGroup.add(outletRing);
+cloudDeck.rotation.x = -Math.PI / 2;
+cloudDeck.position.set(8.4, -17, 0);
+skyGroup.add(cloudDeck);
 
-// پرتوهای نور سقفی تونل (نوارهای روشن روی تیرهای عرضی)
-const stripMat = new THREE.MeshBasicMaterial({ color: 0xdfe8f2 });
-for (const fx of [-6, 6, 18, 30]) {
-  const strip = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 30), stripMat);
-  strip.position.set(fx, 13.2, 0);
-  tunnelGroup.add(strip);
+// ابرهای شناور اطراف (Sprite)
+const clouds = [];
+{
+  let s = 1234567;
+  const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  for (let i = 0; i < 30; i++) {
+    const mat = new THREE.SpriteMaterial({
+      map: cloudTex, transparent: true, opacity: 0.5 + rnd() * 0.35,
+      depthWrite: false, fog: false, color: 0xffffff,
+    });
+    const sp = new THREE.Sprite(mat);
+    const ang = (i / 30) * Math.PI * 2 + rnd() * 0.4;
+    const dist = 72 + rnd() * 128;
+    sp.position.set(8.4 + Math.cos(ang) * dist, 12 + rnd() * 58, Math.sin(ang) * dist);
+    const sc = 34 + rnd() * 46;
+    sp.scale.set(sc, sc * (0.42 + rnd() * 0.18), 1);
+    sp.userData.drift = 0.35 + rnd() * 0.5;
+    skyGroup.add(sp);
+    clouds.push(sp);
+  }
 }
 
-// پایهٔ استینگ (نگهدارندهٔ هواپیما در تونل) — ستون مرکزی زیر بدنه + بازو
-const sting = new THREE.Group();
-const stingMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.35, metalness: 0.85 });
-const post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 3.4, 20), stingMat);
-post.position.set(8.4, 1.7, 0);
-post.castShadow = true;
-sting.add(post);
-const arm = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.3, 0.5), stingMat);
-arm.position.set(8.4, 3.35, 0);
-arm.castShadow = true;
-sting.add(arm);
-const baseDisc = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.7, 0.18, 28), stingMat);
-baseDisc.position.set(8.4, 0.09, 0);
-sting.add(baseDisc);
-tunnelGroup.add(sting);
+// هالهٔ خورشید (Canvas داخلی)
+function makeGlowTexture(size = 128) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  g.addColorStop(0, 'rgba(255,246,214,1)');
+  g.addColorStop(0.18, 'rgba(255,238,190,0.95)');
+  g.addColorStop(0.4, 'rgba(255,226,160,0.32)');
+  g.addColorStop(1, 'rgba(255,220,150,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const sunSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: makeGlowTexture(128), transparent: true, depthWrite: false,
+  blending: THREE.AdditiveBlending, fog: false,
+}));
+sunSprite.position.copy(sunDir).multiplyScalar(230);
+sunSprite.scale.set(95, 95, 1);
+skyGroup.add(sunSprite);
 
 // ---------------------------------------------------------------------------
-// جریان هوا: خطوط جریان (streamlines) + ذرات دود که از دماغه به عقب می‌روند
+// Live Airflow — potential-flow VLM core (inline, offline; NOT CFD)
 // ---------------------------------------------------------------------------
+// __FLOW_CORE_INJECT__
+
 const flowGroup = new THREE.Group();
 flowGroup.visible = false;
 scene.add(flowGroup);
 
-// خطوط جریان ساده: از جلو (x منفی) روی بال/کانارد/بدنه عبور می‌کنند
-const flowLines = [];
-const flowMat = new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.5 });
-const streamlineSeeds = [
-  [-10, 6.6, 0.5], [-6, 6.4, 0.7], [-3, 6.2, 0.9], [3, 6.2, 0.9], [6, 6.4, 0.7], [10, 6.6, 0.5],
-  [-8, 4.4, 0.6], [-4, 4.2, 0.8], [0, 4.6, 0.6], [4, 4.2, 0.8], [8, 4.4, 0.6],
-  [-5, 2.6, 0.3], [5, 2.6, 0.3],
-];
-function addStreamline(y0, z0, lift) {
-  const pts = [];
-  for (let x = -14; x <= 26; x += 1.0) {
-    let zz = z0;
-    const wingX = 12.0, canX = 2.2;
-    zz += lift * Math.exp(-Math.pow((x - wingX) / 3.2, 2));
-    zz += lift * 0.55 * Math.exp(-Math.pow((x - canX) / 1.6, 2));
-    if (x > 17) zz -= (x - 17) * 0.03; // downwash
-    pts.push(new THREE.Vector3(x, zz, y0));
-  }
-  const geo = new THREE.BufferGeometry().setFromPoints(pts);
-  const line = new THREE.Line(geo, flowMat);
-  flowGroup.add(line);
-  flowLines.push(line);
-  return line;
+let cozyFlow = null;
+try {
+  cozyFlow = createCozyFlow(DATA.meta.flow);
+} catch (err) {
+  console.warn('flow core init failed:', err);
 }
-function rebuildStreamlines() {
-  // بازسازی با α فعلی: خطوط با زاویهٔ جریان می‌چرخند و اثر لیفت شدیدتر می‌شود
-  for (const l of flowLines) { flowGroup.remove(l); l.geometry.dispose(); }
+
+// ورودی یکتای حل‌گر؛ همهٔ اسلایدرها/کلیدها این شیء را به‌روز می‌کنند.
+const flowInput = {
+  alphaDeg: 0, wingInc: 0.5, elevDeg: 0, ailDeg: 0, rudDeg: 0,
+  propOn: true, noseDeg: 0,
+};
+let flowResult = null;
+let flowRefreshPending = false;
+
+function flowColor(speed) {
+  // 0.65 => آبی (کند)، 1.0 => سبز/زرد (جریان آزاد)، 1.35+ => قرمز (ناحیهٔ پرسرعت)
+  const t = Math.max(0, Math.min(1, (speed - 0.65) / 0.75));
+  return turboColor(t);
+}
+
+const flowLines = [];
+const streamlineSeeds = [];
+for (const [y0, z0] of [
+  [4.55, 0.9], [4.75, 3.4], [4.70, 6.4], [4.90, 9.6], [5.05, 12.6],
+  [3.15, 0.9], [2.85, 3.6], [2.75, 6.6], [2.65, 9.8], [2.50, 12.8],
+  [6.35, 0.0], [5.35, 0.30],
+]) {
+  streamlineSeeds.push([y0, z0]);
+  if (z0 > 0.05) streamlineSeeds.push([y0, -z0]);
+}
+
+function rebuildSolverStreamlines() {
+  for (const l of flowLines) { flowGroup.remove(l); l.geometry.dispose(); l.material.dispose(); }
   flowLines.length = 0;
-  const a = THREE.MathUtils.degToRad(flowAlpha + (wingIncidence - 0.5));
-  const liftBoost = 1.0 + Math.max(0, flowAlpha) * 0.08;
-  for (const [y0, z0, lift] of streamlineSeeds) {
-    const pts = [];
-    for (let x = -14; x <= 26; x += 1.0) {
-      let zz = z0 + Math.tan(a) * (x - 9.2) * -1; // شیب جریان ورودی
-      zz += lift * liftBoost * Math.exp(-Math.pow((x - 12.0) / 3.2, 2));
-      zz += lift * 0.55 * liftBoost * Math.exp(-Math.pow((x - 2.2) / 1.6, 2));
-      if (x > 17) zz -= (x - 17) * (0.03 + Math.max(0, flowAlpha) * 0.006); // downwash قوی‌تر با α
-      pts.push(new THREE.Vector3(x, zz, y0));
+  if (!cozyFlow) return;
+  const aRad = flowInput.alphaDeg * Math.PI / 180;
+  const opts = { propOn: flowInput.propOn, noseDeg: flowInput.noseDeg };
+  const v = [0, 0, 0];
+  const X0 = -13, X1 = 27, STEP = 0.28;
+  for (const [y0, z0] of streamlineSeeds) {
+    const pts = [], cols = [];
+    let x = X0, y = y0, z = z0;
+    pts.push(x, y, z);
+    const c0 = flowColor(1.0);
+    cols.push(c0[0], c0[1], c0[2]);
+    for (let s = 0; s < 155; s++) {
+      cozyFlow.velocityBody(x, y, z, aRad, opts, v);
+      const vx = v[0];
+      if (!isFinite(vx) || !isFinite(v[1]) || !isFinite(v[2]) || vx < 0.12) break;
+      const dy = Math.max(-4, Math.min(4, v[1] / vx)) * STEP;
+      const dz = Math.max(-4, Math.min(4, v[2] / vx)) * STEP;
+      x += STEP; y += dy; z += dz;
+      if (x > X1 || y < -6 || y > 13 || Math.abs(z) > 19) break;
+      pts.push(x, y, z);
+      const sp = Math.hypot(v[0], v[1], v[2]);
+      const c = flowColor(sp);
+      cols.push(c[0], c[1], c[2]);
     }
-    const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    const line = new THREE.Line(geo, flowMat);
+    if (pts.length < 12) continue;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+    const mat = new THREE.LineBasicMaterial({
+      vertexColors: true, transparent: true, opacity: 0.82, depthWrite: false,
+    });
+    const line = new THREE.Line(geo, mat);
     flowGroup.add(line);
     flowLines.push(line);
   }
 }
-for (const [y0, z0, lift] of [
-  [-10, 6.6, 0.5], [-6, 6.4, 0.7], [-3, 6.2, 0.9], [3, 6.2, 0.9], [6, 6.4, 0.7], [10, 6.6, 0.5],
-  [-8, 4.4, 0.6], [-4, 4.2, 0.8], [0, 4.6, 0.6], [4, 4.2, 0.8], [8, 4.4, 0.6],
-  [-5, 2.6, 0.3], [5, 2.6, 0.3],
-]) addStreamline(y0, z0, lift);
 
-// ذرات دود (Points) که در جهت +X حرکت می‌کنند و اطراف هواپیما منحرف می‌شوند
+// ذرات دود در دستگاه بدنه: جریان آزاد + میدان القایی شبکه (درون‌یابی سه‌خطی)
 const N_SMOKE = 900;
 const smokePos = new Float32Array(N_SMOKE * 3);
-const smokeSeed = [];
+const smokeState = [];
 for (let i = 0; i < N_SMOKE; i++) {
-  smokeSeed.push({
-    y: (Math.random() - 0.5) * 26,
-    z: 0.6 + Math.random() * 11,
-    x: -14 + Math.random() * 40,
-    s: 0.7 + Math.random() * 0.6,
+  smokeState.push({
+    x: -13 + Math.random() * 39,
+    y: -1.5 + Math.random() * 12.5,
+    z: (Math.random() - 0.5) * 30,
+    s: 0.75 + Math.random() * 0.5,
   });
+}
+function makeSmokeDot(size = 64) {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = size;
+  const ctx = cv.getContext('2d');
+  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.35, 'rgba(235,250,255,0.72)');
+  g.addColorStop(1, 'rgba(210,240,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 const smokeGeo = new THREE.BufferGeometry();
 smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePos, 3));
 const smokeMat = new THREE.PointsMaterial({
-  color: 0xbae6fd, size: 0.14, transparent: true, opacity: 0.75,
+  map: makeSmokeDot(64), color: 0xdff6ff, size: 0.24, transparent: true, opacity: 0.6,
   depthWrite: false, blending: THREE.AdditiveBlending,
 });
 const smoke = new THREE.Points(smokeGeo, smokeMat);
 flowGroup.add(smoke);
 
-function updateSmoke(dt) {
-  const aRad = THREE.MathUtils.degToRad(flowAlpha + (wingIncidence - 0.5));
-  const liftBoost = 1.0 + Math.max(0, flowAlpha) * 0.09;
+function respawnSmoke(p) {
+  p.x = -13.5 + Math.random() * 1.2;
+  p.y = -1.5 + Math.random() * 12.5;
+  p.z = (Math.random() - 0.5) * 30;
+}
+
+function updateSolverSmoke(dt) {
+  if (!cozyFlow) return;
+  const aRad = flowInput.alphaDeg * Math.PI / 180;
+  const ux = Math.cos(aRad), uy = Math.sin(aRad);
+  const ind = [0, 0, 0];
+  const SPEED = 7.5;
   for (let i = 0; i < N_SMOKE; i++) {
-    const p = smokeSeed[i];
-    p.x += dt * 9.0 * p.s;
-    if (p.x > 26) { p.x = -14; p.y = (Math.random() - 0.5) * 26; p.z = 0.6 + Math.random() * 11; }
-    let zz = p.z;
-    // شیب جریان ورودی با α: ذرات در مسیر پرواز بالا/پایین می‌شوند
-    zz += Math.tan(aRad) * (p.x - 9.2) * -0.55;
-    const nearBody = Math.abs(p.y) < 13 && p.x > 0 && p.x < 17 && zz > 1.2 && zz < 8.5;
-    if (nearBody) {
-      const d = Math.hypot(p.y * 0.4, zz - 4.2);
-      zz += Math.max(0, (2.6 - d)) * 0.55 * liftBoost * Math.exp(-Math.pow((p.x - 11) / 4, 2));
-    }
-    // چرخ دماغهٔ منحرف: آشفتگی موضعی پشت چرخ (درگ جانبی)
-    const noseDeg = controlPartsNose.length ? Number(document.getElementById('slNose').value) : 0;
-    if (Math.abs(noseDeg) > 5 && Math.abs(p.y) < 1.2 && p.x > 2.4 && p.x < 5.5 && zz < 2.2) {
-      zz += Math.sin(THREE.MathUtils.degToRad(noseDeg)) * 0.35 * Math.exp(-Math.pow((p.x - 3.6) / 1.2, 2));
-    }
-    smokePos[i * 3] = p.x; smokePos[i * 3 + 1] = zz; smokePos[i * 3 + 2] = p.y;
+    const p = smokeState[i];
+    cozyFlow.sampleInduced(p.x, p.y, p.z, ind);
+    const vx = ux + ind[0], vy = uy + ind[1], vz = ind[2];
+    const k = dt * SPEED * p.s;
+    p.x += vx * k; p.y += vy * k; p.z += vz * k;
+    if (p.x > 27 || p.y < -6 || p.y > 13.5 || Math.abs(p.z) > 19.5 || !isFinite(p.x)) respawnSmoke(p);
+    smokePos[i * 3] = p.x; smokePos[i * 3 + 1] = p.y; smokePos[i * 3 + 2] = p.z;
   }
   smokeGeo.getAttribute('position').needsUpdate = true;
+}
+
+function updateFlowReadout() {
+  const el = document.getElementById('flowGrid');
+  const status = document.getElementById('flowStatus');
+  if (status) status.textContent = flowOn ? 'فعال' : 'خاموش — اعداد زنده';
+  if (!el) return;
+  if (!flowResult) { el.innerHTML = ''; return; }
+  const r = flowResult;
+  const sgn = (v, d = 3) => (v >= 0 ? '+' : '') + v.toFixed(d);
+  const rows = [
+    ['CL کل', r.CL.toFixed(3)],
+    ['CL بال اصلی', r.CLwing.toFixed(3)],
+    ['CL کانارد', r.CLcanard.toFixed(3)],
+    ['CDi (درگ القایی)', r.CDi.toFixed(4)],
+    ['Cm (دماغه‌بالا +)', sgn(r.Cm)],
+    ['Croll (راست +)', sgn(r.Croll)],
+    ['Cn (دماغه راست +)', sgn(r.Cn)],
+    ['CY (نیروی جانبی)', sgn(r.CY)],
+  ];
+  el.innerHTML = rows
+    .map(([k, v]) => `<div class="spec-item"><div class="spec-k">${k}</div><div class="spec-v" style="direction:ltr">${v}</div></div>`)
+    .join('');
+}
+
+function refreshFlow() {
+  flowRefreshPending = false;
+  if (!cozyFlow) return;
+  try {
+    flowResult = cozyFlow.solve({
+      alphaDeg: flowInput.alphaDeg,
+      wingInc: flowInput.wingInc,
+      elevDeg: flowInput.elevDeg,
+      ailDeg: flowInput.ailDeg,
+      rudDeg: flowInput.rudDeg,
+    });
+  } catch (err) {
+    console.warn('flow solve failed:', err);
+    return;
+  }
+  if (flowOn) {
+    // شبکهٔ سرعت به گاماهای پنل‌ها (از همین حل) وابسته است؛ با هر تغییر بازسازی می‌شود
+    cozyFlow.buildGrid({ propOn: flowInput.propOn, noseDeg: flowInput.noseDeg });
+    rebuildSolverStreamlines();
+  }
+  updateFlowReadout();
+  window.__cozyFlow = {
+    flow: cozyFlow,
+    result: flowResult,
+    input: flowInput,
+    refresh: refreshFlow,
+    geometryRef: cozyFlow.ref,
+  };
+}
+
+function scheduleFlowRefresh() {
+  flowRefreshPending = true;
 }
 
 // ---------------------------------------------------------------------------
@@ -55287,6 +55451,18 @@ const controlParts = { elevator: [], aileron: [], rudder: [], prop: [], nosewhee
 // نکته: هر نوع کنترل جدید در build_aircraft_html.py باید همین‌جا هم کلید داشته باشد،
 // وگرنه controlParts[type].push خطای undefined می‌دهد و کل اسکریپت از کار می‌افتد.
 
+// گروه تغییر زاویهٔ نصب بال: فقط بال اصلی و الرون‌ها حول محور Z (نقطهٔ ربع وتر ریشه) می‌چرخند
+const wingIncPivot = new THREE.Group();
+aircraft.add(wingIncPivot);
+const wingIncMoved = [];   // { obj, group, hidden }
+
+function setGroupVisible(key, vis) {
+  if (groupNodes[key]) groupNodes[key].visible = vis;
+  for (const e of wingIncMoved) {
+    if (e.group === key && !e.hidden) e.obj.visible = vis;
+  }
+}
+
 for (const m of DATA.meshes) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(m.v, 3));
@@ -55302,6 +55478,10 @@ for (const m of DATA.meshes) {
   allMeshes.push(mesh);
 
   const parentGroup = groupNodes[m.group] || aircraft;
+  const isMainWing = (m.aeroSurface === 'wing') || (m.group === 'wings' && typeof m.name === 'string' && m.name.startsWith('بال اصلی'));
+  const isAileron = !!(m.control && m.control.type === 'aileron');
+  const moveToWingPivot = isMainWing || isAileron;
+  const targetParent = moveToWingPivot ? wingIncPivot : parentGroup;
 
   if (m.pivot && m.axis && m.control) {
     // Wrap in a pivot group centered at the hinge/hub point
@@ -55309,11 +55489,13 @@ for (const m of DATA.meshes) {
     piv.position.set(m.pivot[0], m.pivot[1], m.pivot[2]);
     mesh.position.set(-m.pivot[0], -m.pivot[1], -m.pivot[2]);
     piv.add(mesh);
-    parentGroup.add(piv);
+    targetParent.add(piv);
+    if (moveToWingPivot) wingIncMoved.push({ obj: piv, group: m.group, hidden: !!m.hiddenByDefault });
     const axisVec = new THREE.Vector3(m.axis[0], m.axis[1], m.axis[2]).normalize();
     controlParts[m.control.type].push({ pivot: piv, axis: axisVec, sign: m.control.sign });
   } else {
-    parentGroup.add(mesh);
+    targetParent.add(mesh);
+    if (moveToWingPivot) wingIncMoved.push({ obj: mesh, group: m.group, hidden: !!m.hiddenByDefault });
   }
 }
 
@@ -55518,7 +55700,7 @@ function applyMode(mode) {
   }
   // Automatically reveal internal envelopes in X-Ray mode
   if (mode === 'xray') {
-    groupNodes.internal.visible = true;
+    setGroupVisible('internal', true);
     const cb = document.querySelector('input[data-group="internal"]');
     if (cb) cb.checked = true;
   }
@@ -55528,17 +55710,13 @@ function applyMode(mode) {
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => applyMode(b.dataset.mode)));
 document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => goCamera(b.dataset.cam)));
 
-// تونل باد و جریان هوا
-let tunnelOn = true, flowOn = false;
-document.getElementById('btnTunnel').addEventListener('click', (e) => {
-  tunnelOn = !tunnelOn;
-  tunnelGroup.visible = tunnelOn;
-  e.target.classList.toggle('active', tunnelOn);
-});
+// جریان هوا (محیط پرواز در آسمان — تونل باد حذف شده است)
+let flowOn = false;
 document.getElementById('btnFlow').addEventListener('click', (e) => {
   flowOn = !flowOn;
   flowGroup.visible = flowOn;
   e.target.classList.toggle('active', flowOn);
+  if (flowOn) refreshFlow(); else updateFlowReadout();
 });
 
 document.getElementById('btnWire').addEventListener('click', (e) => {
@@ -55551,6 +55729,8 @@ let propSpin = true;
 document.getElementById('btnProp').addEventListener('click', (e) => {
   propSpin = !propSpin;
   e.target.classList.toggle('active', propSpin);
+  flowInput.propOn = propSpin;
+  scheduleFlowRefresh();
 });
 
 document.getElementById('btnDims').addEventListener('click', (e) => {
@@ -55595,15 +55775,24 @@ const slAil = document.getElementById('slAil');
 const slRud = document.getElementById('slRud');
 slElev.addEventListener('input', () => {
   document.getElementById('valElev').textContent = `${slElev.value}°`;
-  setControlAngle('elevator', Number(slElev.value));
+  const deg = Number(slElev.value);
+  setControlAngle('elevator', deg);
+  flowInput.elevDeg = deg;
+  scheduleFlowRefresh();
 });
 slAil.addEventListener('input', () => {
   document.getElementById('valAil').textContent = `${slAil.value}°`;
-  setControlAngle('aileron', Number(slAil.value));
+  const deg = Number(slAil.value);
+  setControlAngle('aileron', deg);
+  flowInput.ailDeg = deg;
+  scheduleFlowRefresh();
 });
 slRud.addEventListener('input', () => {
   document.getElementById('valRud').textContent = `${slRud.value}°`;
-  setControlAngle('rudder', Number(slRud.value));
+  const deg = Number(slRud.value);
+  setControlAngle('rudder', deg);
+  flowInput.rudDeg = deg;
+  scheduleFlowRefresh();
 });
 
 // چرخ دماغه: چرخش حول محور عمودی استرت (steering واقعی ±45°)
@@ -55617,22 +55806,37 @@ function setNoseAngle(deg) {
 }
 slNose.addEventListener('input', () => {
   document.getElementById('valNose').textContent = `${slNose.value}°`;
-  setNoseAngle(Number(slNose.value));
+  const deg = Number(slNose.value);
+  setNoseAngle(deg);
+  flowInput.noseDeg = deg;
+  scheduleFlowRefresh();
 });
 
-// زاویه نصب بال و زاویه حمله: بدنه حول مرکز بال می‌چرخد و جریان واقعی می‌شود
+// زاویه نصب بال و زاویه حمله: بدنه حول محور بال می‌چرخد و جریان واقعی از حل‌گر می‌آید
 const slInc = document.getElementById('slInc');
 const slAoa = document.getElementById('slAoa');
 let wingIncidence = 0.5, flowAlpha = 0;
 const wingPivotPoint = new THREE.Vector3(9.2, 3.77, 0);
+const wingIncPivotPoint = new THREE.Vector3(6.66, 3.77, 0);
 function applyAoaIncidence() {
-  const total = THREE.MathUtils.degToRad(flowAlpha + (wingIncidence - 0.5));
+  // α مثبت => دماغه بالا (چرخش کل هواپیما حول محور بال)؛ جریان در دستگاه بدنه است
+  const alphaRad = THREE.MathUtils.degToRad(flowAlpha);
   aircraft.rotation.set(0, 0, 0);
   aircraft.position.copy(wingPivotPoint);
-  aircraft.rotation.z = total;
-  const rotated = wingPivotPoint.clone().applyEuler(new THREE.Euler(0, 0, total));
+  aircraft.rotation.z = -alphaRad;
+  const rotated = wingPivotPoint.clone().applyEuler(new THREE.Euler(0, 0, -alphaRad));
   aircraft.position.sub(rotated);
-  rebuildStreamlines();
+  // اختلاف زاویهٔ نصب بال فقط روی بال اصلی و الرون‌ها اعمال می‌شود
+  const incRad = THREE.MathUtils.degToRad(wingIncidence - 0.5);
+  wingIncPivot.rotation.set(0, 0, -incRad);
+  wingIncPivot.position.copy(wingIncPivotPoint);
+  wingIncPivot.position.sub(wingIncPivotPoint.clone().applyEuler(new THREE.Euler(0, 0, -incRad)));
+  // دستگاه جریان هم‌راستا با بدنه (خطوط جریان و دود در دستگاه بدنه‌اند)
+  flowGroup.position.copy(aircraft.position);
+  flowGroup.quaternion.copy(aircraft.quaternion);
+  flowInput.alphaDeg = flowAlpha;
+  flowInput.wingInc = wingIncidence;
+  scheduleFlowRefresh();
 }
 slInc.addEventListener('input', () => {
   wingIncidence = Number(slInc.value);
@@ -55660,9 +55864,20 @@ document.getElementById('btnResetCtrl').addEventListener('click', () => {
     slInc.value = 0.5; slAoa.value = 0;
     document.getElementById('valInc').textContent = '0.5°';
     document.getElementById('valAoa').textContent = '0°';
-    wingIncidence = 0.5; flowAlpha = 0; applyAoaIncidence();
+    wingIncidence = 0.5; flowAlpha = 0;
   }
+  Object.assign(flowInput, { elevDeg: 0, ailDeg: 0, rudDeg: 0, noseDeg: 0, alphaDeg: 0, wingInc: 0.5 });
+  applyAoaIncidence();
+  refreshFlow();
 });
+
+// مقداردهی اولیهٔ حل‌گر جریان و خوانش زنده
+applyAoaIncidence();
+refreshFlow();
+window.__cozyDebug = {
+  aircraft, wingIncPivot, flowGroup, groupNodes, controlParts, allMeshes,
+  get flowOn() { return flowOn; },
+};
 
 // ---------------------------------------------------------------------------
 // Real VSPAERO Heatmap Cl(y) & Engineering Telemetry HUD
@@ -55836,7 +56051,7 @@ for (const [key, label] of Object.entries(groupLabels)) {
   const checked = (key !== 'internal' && key !== 'envelopes') ? 'checked' : '';
   row.innerHTML = `<span>${label}</span><input type="checkbox" data-group="${key}" ${checked}>`;
   const cb = row.querySelector('input');
-  cb.addEventListener('change', () => { groupNodes[key].visible = cb.checked; });
+  cb.addEventListener('change', () => { setGroupVisible(key, cb.checked); });
   groupBox.appendChild(row);
 }
 
@@ -55930,7 +56145,24 @@ function animate() {
     }
   }
 
-  if (flowOn) updateSmoke(dt);
+  if (flowRefreshPending) refreshFlow();
+  if (flowOn) {
+    flowGroup.position.copy(aircraft.position);
+    flowGroup.quaternion.copy(aircraft.quaternion);
+    updateSolverSmoke(dt);
+  }
+  // حرکت آرام ابرها و لایهٔ ابر (حس پرواز)
+  {
+    const da = dt * 0.008;
+    for (const sp of clouds) {
+      const dx = sp.position.x - 8.4, dz = sp.position.z;
+      const k = sp.userData.drift;
+      const c2 = Math.cos(da * k), s2 = Math.sin(da * k);
+      sp.position.x = 8.4 + dx * c2 - dz * s2;
+      sp.position.z = dx * s2 + dz * c2;
+    }
+    cloudDeck.material.map.offset.x = (clock.elapsedTime * 0.003) % 1;
+  }
 
   controls.update();
   renderer.render(scene, camera);
