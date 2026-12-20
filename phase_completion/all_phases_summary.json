@@ -24,7 +24,11 @@
    112.3
   ],
   "adopted_value_in": 105.4,
-  "static_margin_at_CG98.41_pctMAC": 4.1,
+  "static_margin_at_CG98.41_pctMAC": 11.4,
+  "static_margin_band_pctMAC": [
+   2.8,
+   22.7
+  ],
   "explanation": "VLM credits no fuselage interference lift on carry-through (spanwise AC at exposed-wing 3.21 m instead of full-span 2.99 m) + canard->wing downwash derivative biases Cm_alpha aft. Body coupling overshoots forward. Flight-test value adopted; model band retained as uncertainty.",
   "elevator_trim_cruise": "flight: in-trail/slightly reflexed at mid-CG; model (T9) +12..+22 deg TE-down at CG98.41 -> residual unexplained ~most of offset; do NOT fudge geometry."
  },

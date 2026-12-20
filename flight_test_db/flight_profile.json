@@ -1,0 +1,945 @@
+{
+ "schema": "cozy-flight-profile/1",
+ "date": "2026-12-21",
+ "aircraft": "COZY Mark IV (canard pusher, Lycoming O-360 180 hp, Catto 68in 3-blade pusher)",
+ "status": "MODEL PROFILE — calibrated against published CAFE/manufacturer data, NOT real flight-test data",
+ "disclaimer": "همهٔ اعداد «مدل» از پولار Foiley VLM2 کالیبره‌شده (فیت مشترک) + منحنی توان/ملخ می‌آیند و با دادهٔ منتشرشده (CAFE، سازنده، دفترچه) لنگر شده‌اند. VLM خطی/پتانسیل با پولار دوبعدی ویسکوز است؛ CFD/RANS، جدا شدن واقعی جریان، GVT و تست پروازی هواپیمای فیزیکی انجام نشده و ادعا نمی‌شود.",
+ "sources": [
+  "phase_completion/fixed_summary.json (JOINTFIT-CAFE-2026-12-20)",
+  "flight_test_db/flight_test_db.json (41 رکورد با منبع/سطح)",
+  "flight_conditions.json",
+  "phase_completion/all_phases_summary.json",
+  "phase_completion/fixed_climb_table.csv / fixed_range_table.csv / glide_stall_table.csv",
+  "foiley/analysis_2026-12-21/model_flight_test_summary.json",
+  "foiley/COMPARISON_vs_flight_data.md"
+ ],
+ "geometry_weights": {
+  "S_ref_m2": 10.675,
+  "b_ref_m": 8.5725,
+  "MAC_m": 1.5576,
+  "MAC_in": 61.32,
+  "AR": 6.88,
+  "note": "مرجع Foiley شامل carry-through است (S=10.675 m²)؛ بال نمایان 88.55 ft² (8.23 m²). در مقایسهٔ ضرایب همیشه مرجع ذکر شود.",
+  "empty_weight_lb": 1050.0,
+  "gross_weight_lb": 2050.0,
+  "payload_lb": 1000.0,
+  "fuel_full_gal": 52.0,
+  "fuel_full_lb": 312,
+  "wing_loading_gross_lb_ft2": 23.2,
+  "power_loading_gross_lb_hp": 11.4
+ },
+ "cg_stability": {
+  "cg_flight_range_fs_in": "97.5–102.1",
+  "cg_approved_fs_in": [
+   97.0,
+   102.0
+  ],
+  "cg_cases": [
+   {
+    "id": "forward_cg_2front",
+    "description": "حالت جلو (۲ سرنشین جلو + ۲۵ گالن)",
+    "total_weight_lb": 1750.0,
+    "cg_fs_in": 97.8,
+    "cg_x_ft": 8.15,
+    "cg_z_ft": 3.85
+   },
+   {
+    "id": "cruise_nominal",
+    "description": "کروز نامینال (۳ سرنشین + ۴۰ گالن)",
+    "total_weight_lb": 1950.0,
+    "cg_fs_in": 98.41,
+    "cg_x_ft": 8.201,
+    "cg_z_ft": 3.85
+   },
+   {
+    "id": "aft_cg_gross",
+    "description": "حداکثر وزن / عقب (۴ سرنشین + ۵۲ گالن)",
+    "total_weight_lb": 2050.0,
+    "cg_fs_in": 101.2,
+    "cg_x_ft": 8.433,
+    "cg_z_ft": 3.85
+   }
+  ],
+  "neutral_point_adopted_in": 105.4,
+  "neutral_point_band_in": [
+   100.1,
+   112.3
+  ],
+  "neutral_point_foiley_uncoupled_in": 112.3,
+  "static_margin_pct_mac_at_cg": {
+   "at_97.5": 12.9,
+   "at_98.41": 11.4,
+   "at_102.1": 5.4,
+   "band_at_98.41": [
+    2.8,
+    22.7
+   ]
+  },
+  "note": "SM با NP پروازی 105.4 in و MAC مرجع 61.32 in. مدل بدون کوپلینگ بدنه 22.6% MAC می‌دهد (~11% MAC بیش‌پایدارتر از پرواز). تریم الویتور مدل در کروز +12..+22° TE-down در برابر in-trail در پرواز — باقیماندهٔ توضیح‌داده‌نشده؛ هندسه دست‌کاری نشد."
+ },
+ "vspeeds": [
+  {
+   "id": "Vne",
+   "name_fa": "Vne (حد بالای سرعت)",
+   "published": 195,
+   "unit": "KIAS",
+   "source": "عدد 195 ثانویه است؛ پلاکارد هواپیمای مشخص ملاک است",
+   "model": null
+  },
+  {
+   "id": "Vno",
+   "name_fa": "Vno (حد بالای کروز)",
+   "published": 170,
+   "unit": "KIAS",
+   "source": "ثانویه",
+   "model": null
+  },
+  {
+   "id": "Va",
+   "name_fa": "Va (مانوری)",
+   "published": "140 (دفترچه) / 120 (راهنمای احتیاطی N86)",
+   "unit": "KIAS",
+   "source": "دفترچه مالک ص36 / Newsletter #86",
+   "model": null
+  },
+  {
+   "id": "Vge",
+   "name_fa": "Vge (حداکثر با چرخ دماغه باز)",
+   "published": 160,
+   "unit": "KIAS",
+   "source": "پلاکارد دفترچه",
+   "model": null
+  },
+  {
+   "id": "Vlo",
+   "name_fa": "Vlo (حداکثر برای باز/بسته کردن چرخ دماغه)",
+   "published": 140,
+   "unit": "KIAS",
+   "source": "پلاکارد دفترچه — چرخ دماغه دستی (دست‌چرخ + جغجغه، قفل over-center)",
+   "model": null
+  },
+  {
+   "id": "Vs1",
+   "name_fa": "Vs1 / کمینهٔ سرعت",
+   "published": "64 KIAS (ثانویه)؛ 64 mph (سازنده)؛ 60–64 KIAS تست UK تا 1800 lb",
+   "unit": "KIAS",
+   "source": "ثانویه/سازنده/UK test",
+   "model": "70.9 kt @2050 lb، 68.3 @1903 (CAFE 71.4)، 64.0 @1672 (CAFE 61.5)"
+  },
+  {
+   "id": "Vr",
+   "name_fa": "Vr (چرخش)",
+   "published": 70,
+   "unit": "kt",
+   "source": "گزارش سازندگان، وابسته به CG",
+   "model": null
+  },
+  {
+   "id": "Vx",
+   "name_fa": "Vx (بهترین زاویهٔ صعود)",
+   "published": "80 KIAS (CAFE 75.6)",
+   "unit": "KIAS",
+   "source": "تست CAFE + منابع ثانویه",
+   "model": "80 kt @SL gross، 58 @SL solo (جدول کلایم)"
+  },
+  {
+   "id": "Vy",
+   "name_fa": "Vy (بهترین نرخ صعود)",
+   "published": "95 KIAS (CAFE 91)",
+   "unit": "KIAS",
+   "source": "تست CAFE + منابع ثانویه",
+   "model": "100 kt @SL gross (+9.9% vs CAFE 91)"
+  },
+  {
+   "id": "Vbg",
+   "name_fa": "بهترین سرعت گلاید",
+   "published": "90 KIAS (CAFE 92.2)",
+   "unit": "KIAS",
+   "source": "تست CAFE + منابع ثانویه",
+   "model": "T9-cal: 116.6 kt @60 m/s (LD 14.25)؛ پولار فیت: 98.0 kt @1857 lb (+6.3% vs CAFE 92.2) — پراکندگی پولار"
+  },
+  {
+   "id": "Vapp",
+   "name_fa": "سرعت اپروچ",
+   "published": "80–85 KIAS",
+   "unit": "KIAS",
+   "source": "ثانویه",
+   "model": "1.3·Vs: 83 kt @1672 lb، 89 @1903، 92 @2050"
+  }
+ ],
+ "climb": {
+  "note": "نرخ صعود مدل کالیبره (گاز کامل، RPM 2700، ISA) — جدول fixed_climb_table.csv",
+  "rows": [
+   {
+    "weight": "gross",
+    "altitude_ft": 0,
+    "Vy_kt": 100,
+    "Vx_kt": 80,
+    "ROC_fpm": 1132,
+    "eta_at_Vy": 0.65
+   },
+   {
+    "weight": "gross",
+    "altitude_ft": 4000,
+    "Vy_kt": 104,
+    "Vx_kt": 86,
+    "ROC_fpm": 893,
+    "eta_at_Vy": 0.659
+   },
+   {
+    "weight": "gross",
+    "altitude_ft": 8000,
+    "Vy_kt": 108,
+    "Vx_kt": 96,
+    "ROC_fpm": 668,
+    "eta_at_Vy": 0.669
+   },
+   {
+    "weight": "gross",
+    "altitude_ft": 12000,
+    "Vy_kt": 112,
+    "Vx_kt": 100,
+    "ROC_fpm": 456,
+    "eta_at_Vy": 0.678
+   },
+   {
+    "weight": "gross",
+    "altitude_ft": 16000,
+    "Vy_kt": 116,
+    "Vx_kt": 106,
+    "ROC_fpm": 254,
+    "eta_at_Vy": 0.687
+   },
+   {
+    "weight": "gross",
+    "altitude_ft": 20000,
+    "Vy_kt": 122,
+    "Vx_kt": 120,
+    "ROC_fpm": 62,
+    "eta_at_Vy": 0.701
+   },
+   {
+    "weight": "gross_service_ceiling",
+    "altitude_ft": 19250,
+    "Vy_kt": "",
+    "Vx_kt": "",
+    "ROC_fpm": 100,
+    "eta_at_Vy": ""
+   },
+   {
+    "weight": "solo_mid",
+    "altitude_ft": 0,
+    "Vy_kt": 100,
+    "Vx_kt": 58,
+    "ROC_fpm": 1753,
+    "eta_at_Vy": 0.65
+   },
+   {
+    "weight": "solo_mid",
+    "altitude_ft": 4000,
+    "Vy_kt": 100,
+    "Vx_kt": 78,
+    "ROC_fpm": 1460,
+    "eta_at_Vy": 0.65
+   },
+   {
+    "weight": "solo_mid",
+    "altitude_ft": 8000,
+    "Vy_kt": 100,
+    "Vx_kt": 80,
+    "ROC_fpm": 1186,
+    "eta_at_Vy": 0.65
+   },
+   {
+    "weight": "solo_mid",
+    "altitude_ft": 12000,
+    "Vy_kt": 102,
+    "Vx_kt": 84,
+    "ROC_fpm": 930,
+    "eta_at_Vy": 0.655
+   },
+   {
+    "weight": "solo_mid",
+    "altitude_ft": 16000,
+    "Vy_kt": 106,
+    "Vx_kt": 94,
+    "ROC_fpm": 690,
+    "eta_at_Vy": 0.664
+   },
+   {
+    "weight": "solo_mid",
+    "altitude_ft": 20000,
+    "Vy_kt": 110,
+    "Vx_kt": 100,
+    "ROC_fpm": 465,
+    "eta_at_Vy": 0.673
+   },
+   {
+    "weight": "solo_mid_service_ceiling",
+    "altitude_ft": 27000,
+    "Vy_kt": "",
+    "Vx_kt": "",
+    "ROC_fpm": 100,
+    "eta_at_Vy": ""
+   }
+  ],
+  "cafe_check": [
+   {
+    "DA": 3000,
+    "W": 1680,
+    "model_fpm": 1269,
+    "meas_fpm": 1171
+   },
+   {
+    "DA": 11500,
+    "W": 1882,
+    "model_fpm": 516,
+    "meas_fpm": 526
+   },
+   {
+    "DA": 3000,
+    "W": 1897,
+    "model_fpm": 1020,
+    "meas_fpm": 860
+   }
+  ],
+  "published": {
+   "climb_gross_fpm": 1200,
+   "climb_solo_fpm": 2000,
+   "service_ceiling_ft": 20000
+  },
+  "gaps_pct": {
+   "climb_gross_pct": -5.7,
+   "climb_solo_pct": -12.3,
+   "Vy_pct_vs_CAFE91": 9.9,
+   "Vx_pct_vs_CAFE75.6": 5.8,
+   "ceiling_pct": -3.8
+  }
+ },
+ "cruise_range": {
+  "note": "برد بدون رزرو = 52 گالن کامل؛ با رزرو = 30 دقیقه نگه‌داری در همان نقطهٔ توان + ۱۰٪ احتیاطی (تعریف P4). رزرو منتشرشدهٔ ۸۷۰ nm تعریفش نامشخص است.",
+  "cases": {
+   "cruise75_191kt_8000ft": {
+    "V_kt": 191.2,
+    "alt_ft": 8000,
+    "W_lb": 1900,
+    "power_req_hp": 134.7,
+    "eta": 0.88,
+    "shaft_hp": 153.1,
+    "frac": 0.851,
+    "bsfc": 0.478,
+    "ff_gph": 12.19,
+    "range_no_reserve_nm": 816,
+    "range_with_reserve_nm": 711
+   },
+   "cafe_wot8000_198mph": {
+    "V_kt": 172.4,
+    "alt_ft": 8000,
+    "W_lb": 1867,
+    "power_req_hp": 103.6,
+    "eta": 0.858,
+    "shaft_hp": 120.7,
+    "frac": 0.671,
+    "bsfc": 0.511,
+    "ff_gph": 10.28,
+    "range_no_reserve_nm": 872,
+    "range_with_reserve_nm": 777
+   },
+   "economy_148kt_12000ft": {
+    "V_kt": 148,
+    "alt_ft": 12000,
+    "W_lb": 1875,
+    "power_req_hp": 69.5,
+    "eta": 0.747,
+    "shaft_hp": 93.0,
+    "frac": 0.516,
+    "bsfc": 0.426,
+    "ff_gph": 6.59,
+    "range_no_reserve_nm": 1167,
+    "range_with_reserve_nm": 1086
+   },
+   "economy_170mph_12000ft": {
+    "V_kt": 147.7,
+    "alt_ft": 12000,
+    "W_lb": 1875,
+    "power_req_hp": 69.3,
+    "eta": 0.747,
+    "shaft_hp": 92.8,
+    "frac": 0.515,
+    "bsfc": 0.426,
+    "ff_gph": 6.58,
+    "range_no_reserve_nm": 1167,
+    "range_with_reserve_nm": 1086
+   },
+   "manual_162kt_8500_LOP": {
+    "V_kt": 162,
+    "alt_ft": 8500,
+    "W_lb": 1900,
+    "power_req_hp": 89.2,
+    "eta": 0.822,
+    "shaft_hp": 108.5,
+    "frac": 0.603,
+    "bsfc": 0.435,
+    "ff_gph": 7.87,
+    "range_no_reserve_nm": 1071,
+    "range_with_reserve_nm": 981
+   },
+   "vmax_209.8mph": {
+    "V_kt": 182.3,
+    "alt_ft": 854,
+    "W_lb": 1668,
+    "power_req_hp": 138.9,
+    "eta": 0.88,
+    "shaft_hp": 157.9,
+    "frac": 0.877,
+    "bsfc": 0.473,
+    "ff_gph": 12.44,
+    "range_no_reserve_nm": 762,
+    "range_with_reserve_nm": 662
+   }
+  },
+  "bsfc_cafe_points": [
+   {
+    "label": "Vmax",
+    "frac": 0.877,
+    "bsfc_implied": 0.49,
+    "shp": 157.9,
+    "eta": 0.88,
+    "ff_meas_gph": 12.9
+   },
+   {
+    "label": "wot8000",
+    "frac": 0.671,
+    "bsfc_implied": 0.547,
+    "shp": 120.7,
+    "eta": 0.858,
+    "ff_meas_gph": 11.0
+   },
+   {
+    "label": "wot12000",
+    "frac": 0.604,
+    "bsfc_implied": 0.524,
+    "shp": 108.7,
+    "eta": 0.807,
+    "ff_meas_gph": 9.5
+   },
+   {
+    "label": "lop12000",
+    "frac": 0.579,
+    "bsfc_implied": 0.374,
+    "shp": 104.2,
+    "eta": 0.794,
+    "ff_meas_gph": 6.5
+   },
+   {
+    "label": "lean8000-CAFE",
+    "frac": 0.523,
+    "bsfc_implied": 0.529,
+    "shp": 94.2,
+    "eta": 0.777,
+    "ff_meas_gph": 8.3
+   }
+  ],
+  "published": {
+   "cruise_75pct_speed": "220 mph (~191.2 kt) @8000 ft",
+   "cruise_40pct_speed": "185 mph @12000 ft",
+   "range_75": "1000 mi (~869 nm) 52 gal، رزرو نامشخص",
+   "range_40": "1300 mi (~1129 nm)",
+   "range_with_reserves": "870 nm (ثانویه، تعریف رزرو نامشخص)",
+   "fuel_burn_typical": "9.5 gph",
+   "fuel_economy_170": "5.8 gph"
+  },
+  "gaps_pct": {
+   "range75_pct": -6.1,
+   "range_econ_pct": 3.4,
+   "ff_econ_pct": 13.4,
+   "ff_manual_pct": -5.2,
+   "ff_vmax_pct": -3.6
+  }
+ },
+ "glide_stall": {
+  "glide_calibrated_table": {
+   "V_ms": 60.0,
+   "V_kt": 116.6,
+   "CL": 0.3868,
+   "CD_T9": 0.03029,
+   "CD_cal": 0.02714,
+   "LD_T9": 12.77,
+   "LD_cal": 14.25,
+   "elevator_deg_T9": 20.0
+  },
+  "glide_note": "مقیاس CD (0.896) باقی‌ماندهٔ تریم الویتور T9 (+12..+22°، تداخل بدنه) را جذب می‌کند؛ هندسه دست‌کاری نشده. سرعت بهترین گلاید از پولار فیت 98.0 kt در 1857 lb است (CAFE: 92.2، +6.3%)، در حالی که پولار تریم‌شدهٔ T9-Cal سرعت بالاتری (116.6 kt در 2050 lb) می‌دهد — پراکندگی پولار؛ عدد CAFE ملاک مقایسه است.",
+  "glide_rows_csv": "phase_completion/glide_stall_table.csv",
+  "glide_published": {
+   "glide_angle_deg": 3.7,
+   "ld": 15.5,
+   "best_glide_speed_kias": 90
+  },
+  "stall": {
+   "CLmax_1903": 0.96,
+   "CLmax_1672": 1.136,
+   "CLmax_adopted": 1.048,
+   "rows": [
+    {
+     "weight_lb": 2050,
+     "Vs_model_kt": 70.9,
+     "Vs_CAFE_kt": "",
+     "label": "gross model"
+    },
+    {
+     "weight_lb": 1903,
+     "Vs_model_kt": 68.3,
+     "Vs_CAFE_kt": 71.4,
+     "label": "CAFE 1903"
+    },
+    {
+     "weight_lb": 1672,
+     "Vs_model_kt": 64.0,
+     "Vs_CAFE_kt": 61.5,
+     "label": "CAFE 1672"
+    }
+   ]
+  },
+  "gaps_pct": {
+   "glide_LD_pct": 0.0,
+   "glide_V_pct": 6.3,
+   "stall1903_pct": -4.3,
+   "stall1672_pct": 4.1
+  }
+ },
+ "takeoff_landing": {
+  "model": {
+   "gross@0ft_wind0": {
+    "distance_m": 519,
+    "distance_ft": 1701,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+   },
+   "gross@0ft_wind10": {
+    "distance_m": 377,
+    "distance_ft": 1238,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+   },
+   "gross@4000ft_wind0": {
+    "distance_m": 556,
+    "distance_ft": 1824,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+   },
+   "gross@4000ft_wind10": {
+    "distance_m": 404,
+    "distance_ft": 1327,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+   },
+   "gross@8000ft_wind0": {
+    "distance_m": 595,
+    "distance_ft": 1952,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+   },
+   "gross@8000ft_wind10": {
+    "distance_m": 433,
+    "distance_ft": 1420,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+   },
+   "solo@0ft_wind0": {
+    "distance_m": 431,
+    "distance_ft": 1414,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+   },
+   "solo@0ft_wind10": {
+    "distance_m": 303,
+    "distance_ft": 995,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+   },
+   "solo@4000ft_wind0": {
+    "distance_m": 462,
+    "distance_ft": 1516,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+   },
+   "solo@4000ft_wind10": {
+    "distance_m": 325,
+    "distance_ft": 1066,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+   },
+   "solo@8000ft_wind0": {
+    "distance_m": 495,
+    "distance_ft": 1623,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind 0 kt component applied to ground speed"
+   },
+   "solo@8000ft_wind10": {
+    "distance_m": 348,
+    "distance_ft": 1141,
+    "note": "mu=0.035 dry-paved anchor SL gross calib; wind -10 kt component applied to ground speed"
+   }
+  },
+  "published": {
+   "takeoff_solo_ft": 1200,
+   "takeoff_gross_ft": 1700,
+   "landing_solo_ft": 1000,
+   "landing_gross_ft": 1300,
+   "rotation_kt": 70
+  },
+  "landing_note": "Landing roll = approach at 1.3Vs (81 kt), flare energy + braking mu 0.3-0.4 paved: ~55-65% of takeoff roll at same weight; published 1000/1300 ft consistent in ratio.",
+  "crosswind_limits_kt": {
+   "takeoff": 15,
+   "landing": 20,
+   "source": "دفترچه مالک Rev05 ص37 (N83MZ)"
+  }
+ },
+ "handling": {
+  "H1": {
+   "status": "MODEL-ONLY (no flight-test calibration data for dutch-roll/spiral in C1)",
+   "dutch_roll_zeta": 0.09,
+   "spiral": "mildly unstable, T_double~60 s @71 m/s (T5/T7)",
+   "short_period_zeta": 0.36,
+   "verdict": "Qualitatively consistent with 'positive dynamic stability, benign' reports; quantitative calibration pending real flight data"
+  },
+  "H2": {
+   "status": "ENGINEERING ESTIMATE from D2 hinge moments + assumed gearing; no measured stick-force data in C1",
+   "elevator_gradient_lb_g": "2-4 (target band, light aircraft); breakout <1 lb assumed; friction unmeasured"
+  },
+  "H3": {
+   "status": "SCENARIO ANALYSIS (6-DoF logic + D5 margin), not flight proof",
+   "canard_first": true,
+   "recovery": "push elevator (TE-up to 15 deg critical limit), power per POH; wing stall unreachable in approved CG with lower winglets (flight-test statement)"
+  },
+  "H4": {
+   "status": "ESTIMATE from D1: wake q-ratio on aft fuselage only; Cm_q change small (<5%) -> short-period zeta change <0.02; canard ahead of disc unaffected"
+  },
+  "D1_wake": {
+   "method": "Actuator-disk momentum theory; slipstream core radius ~0.79*prop radius covers fuselage aft body + wing roots region behind cowl (main lifting surfaces sit ahead of prop disc -> freestream at wing/canard; wake mainly affects fuselage aft + wash on winglet lower trailing region)",
+   "cases": [
+    {
+     "V_ms": 41.2,
+     "induced_vi_ms": 15.88,
+     "wake_velocity_ms": 72.9,
+     "dynamic_pressure_ratio_wake/freestream": 3.14,
+     "case": "80kt@0ft T=5200N"
+    },
+    {
+     "V_ms": 56.6,
+     "induced_vi_ms": 9.95,
+     "wake_velocity_ms": 76.5,
+     "dynamic_pressure_ratio_wake/freestream": 1.83,
+     "case": "110kt@0ft T=3800N"
+    },
+    {
+     "V_ms": 98.3,
+     "induced_vi_ms": 5.15,
+     "wake_velocity_ms": 108.5,
+     "dynamic_pressure_ratio_wake/freestream": 1.22,
+     "case": "191kt@8000ft T=2400N"
+    }
+   ],
+   "effect_on_trim": "Wake q-ratio 1.1-1.5 locally on aft fuselage; canard/wing ahead of disc unaffected to first order -> trim change small (<1 deg elevator). Effect on pitch damping with power: H4."
+  },
+  "D2_hinge": {
+   "method": "Engineering Ch_delta=-0.38/rad (25% chord flap), gearing assumed: elevator stick-force gradient target 2-4 lb/g (light aircraft norm)",
+   "elevator_area_ft2": 5.2,
+   "elevator_chord_ft": 0.28,
+   "examples": {
+    "80kt_delta15": {
+     "q_psf": 21.7,
+     "hinge_moment_ftlb": -3.1
+    },
+    "80kt_delta30": {
+     "q_psf": 21.7,
+     "hinge_moment_ftlb": -6.3
+    },
+    "120kt_delta15": {
+     "q_psf": 48.8,
+     "hinge_moment_ftlb": -7.1
+    },
+    "120kt_delta30": {
+     "q_psf": 48.8,
+     "hinge_moment_ftlb": -14.1
+    },
+    "170kt_delta15": {
+     "q_psf": 97.8,
+     "hinge_moment_ftlb": -14.2
+    },
+    "170kt_delta30": {
+     "q_psf": 97.8,
+     "hinge_moment_ftlb": -28.3
+    }
+   }
+  },
+  "D5_stall_indicator": {
+   "verdict": "Indicator = fraction of own CLmax. In the linear range (alpha<6 deg) distributor fractions stay <1 for BOTH surfaces (no stall yet - the 'first' flag there only says canard loads up faster, which is the desired decalage behaviour). True sequence claim: canard fraction reaches 1.0 at alpha~8 deg (A3 strips) while wing fraction remains <1 across the approved CG band -> canard-first. TRUE proof requires RANS/wind-tunnel (Phase 5 gate) - explicitly NOT claimed from VLM.",
+   "method": "VLM strip-CL indicator (NOT separation proof) + 2D CLmax budgets from D6: canard R1145 CLmax~1.33 (Re1.8M clean) vs wing E1230 CLmax~1.56 (Re4.5M). CORRECT criterion: a surface is 'first' when its strip CL first reaches ITS OWN 2D CLmax (canard 1.33, wing 1.56), not merely larger CL. At CG98.41 canard strips reach 1.33 near alpha~8 deg (A3) while wing remains below 1.56 -> canard-first preserved; D3 shows elevator TE-down raises canard CL strongly (authority check)."
+  },
+  "D4_drag": {
+   "method": "Component split of CDmin=0.0187 (Foiley ref) using A4 basis + published builder gains",
+   "cruise_191kt_8000ft_CLref": 0.42,
+   "induced_CD": 0.01046,
+   "body_cowl_CD": 0.0036,
+   "wing_canard_profile_CD": 0.0078,
+   "gear_pants_CD": 0.0016,
+   "cooling_exhaust_CD": 0.0009,
+   "windmilling_prop_CD": 0.0008,
+   "interference_antenna_CD": 0.0007,
+   "lumped_remainder_CD": 0.0,
+   "note": "Sum of parasite terms ~= 0.0146 + profile 0.0078 -> CD ~0.0224 at CL 0.42 basis; remainder 0.0000 by construction (was lumped 0.0040). Uncertainty ±25% each."
+  },
+  "load_limits_g": {
+   "pos": 3.8,
+   "neg": -1.52
+  }
+ },
+ "mission_example": {
+  "assumptions": {
+   "climb_bsfc_lb_hp_h": 0.52,
+   "descent_bsfc_lb_hp_h": 0.45,
+   "descent_speed_kt": 150.0,
+   "descent_rate_fpm": 500.0,
+   "reserve": "30 min hold at cruise FF x 1.1",
+   "fuel_gal_total": 52.0,
+   "wind": "still, ISA",
+   "climb": "Vy schedule at W=1900/1875 lb (grid 1 kt), 100 ft steps",
+   "descent": "power = max(0, Preq(150 kt level) - W*Vz)/eta, 100 ft steps",
+   "cruise": "fixed V and FF from fixed_range_table (calibrated model)"
+  },
+  "cases": {
+   "cruise75_8000ft": {
+    "label": "مدل کالیبره + فرض‌های صریح",
+    "W_start_lb": 1900.0,
+    "cruise_alt_ft": 8000.0,
+    "cruise_V_kt": 191.2,
+    "cruise_ff_gph": 12.19,
+    "climb": {
+     "time_min": 7.9,
+     "distance_nm": 13.4,
+     "fuel_gal": 0.77,
+     "avg_Vy_kt": 101.5,
+     "Vy_sl_kt": 100,
+     "Vy_top_kt": 105,
+     "avg_ROC_fpm": 1032,
+     "avg_shaft_hp": 67.4,
+     "bsfc_lb_hp_h": 0.52
+    },
+    "descent": {
+     "time_min": 16.0,
+     "distance_nm": 40.0,
+     "fuel_gal": 1.31,
+     "avg_shaft_hp": 65.6,
+     "speed_kt": 150.0,
+     "descent_fpm": 500.0,
+     "bsfc_lb_hp_h": 0.45
+    },
+    "reserve": {
+     "minutes": 30.0,
+     "factor": 1.1,
+     "gal": 6.7,
+     "rule": "30 min hold at cruise fuel flow, x1.10 contingency (same rule as P4)"
+    },
+    "trip_300nm": {
+     "total_nm": 300.0,
+     "cruise_nm": 246.6,
+     "time_h": 1.69,
+     "time_h_min": [
+      1,
+      41
+     ],
+     "climb_fuel_gal": 0.77,
+     "cruise_fuel_gal": 15.72,
+     "descent_fuel_gal": 1.31,
+     "trip_fuel_gal": 17.8,
+     "reserve_gal": 6.7,
+     "total_fuel_gal": 24.51,
+     "fuel_margin_gal": 27.49,
+     "flags": [
+      "model",
+      "assumption: climb BSFC 0.52, descent BSFC 0.45 lb/hp/h, wind still, no alternate"
+     ]
+    },
+    "max_range_with_reserve": {
+     "cruise_nm": 677.8,
+     "total_nm": 731.2,
+     "time_h": 3.94,
+     "climb_dist_nm": 13.4,
+     "descent_dist_nm": 40.0,
+     "available_cruise_fuel_gal": 43.22
+    }
+   },
+   "economy_12000ft": {
+    "label": "مدل کالیبره + فرض‌های صریح",
+    "W_start_lb": 1875.0,
+    "cruise_alt_ft": 12000.0,
+    "cruise_V_kt": 148,
+    "cruise_ff_gph": 6.59,
+    "climb": {
+     "time_min": 13.5,
+     "distance_nm": 23.2,
+     "fuel_gal": 1.31,
+     "avg_Vy_kt": 102.9,
+     "Vy_sl_kt": 100,
+     "Vy_top_kt": 108,
+     "avg_ROC_fpm": 939,
+     "avg_shaft_hp": 67.5,
+     "bsfc_lb_hp_h": 0.52
+    },
+    "descent": {
+     "time_min": 24.0,
+     "distance_nm": 60.0,
+     "fuel_gal": 1.9,
+     "avg_shaft_hp": 63.3,
+     "speed_kt": 150.0,
+     "descent_fpm": 500.0,
+     "bsfc_lb_hp_h": 0.45
+    },
+    "reserve": {
+     "minutes": 30.0,
+     "factor": 1.1,
+     "gal": 3.62,
+     "rule": "30 min hold at cruise fuel flow, x1.10 contingency (same rule as P4)"
+    },
+    "trip_300nm": {
+     "total_nm": 300.0,
+     "cruise_nm": 216.8,
+     "time_h": 2.09,
+     "time_h_min": [
+      2,
+      5
+     ],
+     "climb_fuel_gal": 1.31,
+     "cruise_fuel_gal": 9.65,
+     "descent_fuel_gal": 1.9,
+     "trip_fuel_gal": 12.86,
+     "reserve_gal": 3.62,
+     "total_fuel_gal": 16.49,
+     "fuel_margin_gal": 35.51,
+     "flags": [
+      "model",
+      "assumption: climb BSFC 0.52, descent BSFC 0.45 lb/hp/h, wind still, no alternate"
+     ]
+    },
+    "max_range_with_reserve": {
+     "cruise_nm": 1014.3,
+     "total_nm": 1097.5,
+     "time_h": 7.48,
+     "climb_dist_nm": 23.2,
+     "descent_dist_nm": 60.0,
+     "available_cruise_fuel_gal": 45.17
+    }
+   }
+  },
+  "label": "MODEL + ASSUMPTIONS — نه دادهٔ پروازی واقعی"
+ },
+ "model_tests_2026_12_21": {
+  "date": "2026-12-21",
+  "model": "foiley\\cozy_mark4.foiley",
+  "method": "Foiley VLM2 viscous, no-fuse + baseline drag patch",
+  "drag_patch_delta_cd": 0.0086,
+  "model_mass_kg": 929.8644,
+  "cog_m": [
+   2.4996,
+   -0.0001,
+   1.096
+  ],
+  "t1": {
+   "alpha2": {
+    "new_cl": 0.4356,
+    "old_cl": 0.4356,
+    "new_cd": 0.02557,
+    "old_cd": 0.02557,
+    "new_ld": 17.04,
+    "old_ld": 17.04
+   },
+   "points_ok": 10,
+   "failed": []
+  },
+  "t9": {
+   "best_new": {
+    "V_ms": 60.0,
+    "LD": 12.78,
+    "CL": 0.3868,
+    "CD": 0.03026
+   },
+   "best_old": {
+    "V_ms": 60.0,
+    "LD": 12.77,
+    "CL": 0.3868,
+    "CD": 0.03029
+   },
+   "points_ok": 9,
+   "failed": [
+    "V=40.000 m/s: no glide trim found within elevator travel [-15.00, 30.00] deg and alpha ±30 deg",
+    "V=45.000 m/s: strict envelope: 52 strip(s) outside the 2D polars (52 clamped in CL)",
+    "V=50.000 m/s: strict envelope: 36 strip(s) outside the 2D polars (36 clamped in CL)"
+   ]
+  },
+  "note": "Confirms the calibrated baseline polars reproduce on the updated project (manual nose-gear mechanism fuse added; fuses stripped in the VLM run)."
+ },
+ "flight_test_cards": [
+  {
+   "id": "FT-0",
+   "title": "وزن و بالانس واقعی",
+   "status": "not_executed",
+   "method": "توزین سه‌نقطه‌ای، CG خالی، بازهٔ بارگیری (سرنشین/سوخت)",
+   "acceptance": "CG خالی و بارگذاری در محدودهٔ 97.5–102.1 in و مطابق مدل جرمی"
+  },
+  {
+   "id": "FT-1",
+   "title": "کالیبراسیون سرعت‌سنج و خطای موقعیت (GVT/پرواز)",
+   "status": "not_executed",
+   "method": "پرواز ترایانگل سرعت GPS در دو دور، دور کم و زیاد؛ مقایسه با CAS",
+   "acceptance": "خطای موقعیت < ±2 kt در ناحیهٔ کروز"
+  },
+  {
+   "id": "FT-2",
+   "title": "استال کانارد-اول و کمینهٔ سرعت",
+   "status": "not_executed",
+   "method": "کاهش تدریجی سرعت با aft stick کامل در وزن‌های 1672/1903 lb، ثبت bobbing کانارد و هشدار وینگ",
+   "acceptance": "کانارد پیش از جدایش وینگ؛ Vs با مدل ±5%"
+  },
+  {
+   "id": "FT-3",
+   "title": "کلایم، Vy/Vx و سقف عملی",
+   "status": "not_executed",
+   "method": "ROC در ۳ ارتفاع (DA 3000/8000/11500 ft) در وزن‌های سبک/سنگین، جست‌وجوی Vy و Vx",
+   "acceptance": "ROC در باند مدل ±10%؛ سقف 100 fpm"
+  },
+  {
+   "id": "FT-4",
+   "title": "کروز، مصرف و برد",
+   "status": "not_executed",
+   "method": "۴ نقطهٔ توان (75%، WOT 8000، LOP 12000، اقتصادی) با ثبت TAS/CAS، RPM/MAP، FF",
+   "acceptance": "FF و TAS در ±5%؛ BSFC ضمنی مطابق جدول CAFE"
+  },
+  {
+   "id": "FT-5",
+   "title": "گلاید و حداقل نرخ فرود",
+   "status": "not_executed",
+   "method": "کاهش موتور (windmilling/idle) در ارتفاع ایمن، ثبت V و نرخ نزول، محاسبهٔ L/D",
+   "acceptance": "L/D 14–15.5؛ Vbg نزدیک ۹۰ KIAS (۹۲ knot CAFE)"
+  },
+  {
+   "id": "FT-6",
+   "title": "برخاست/فرود و کراس‌ویند",
+   "status": "not_executed",
+   "method": "فاصلهٔ غلت تا ۵۰ ft در وزن تکی/ناخالص، باد صفر و ۱۰ kt، تست کراس‌ویند تا حد دفترچه",
+   "acceptance": "فاصله‌ها در باند مدل P2؛ کراس‌ویند تا ۱۵ kt برخاست / ۲۰ kt فرود"
+  }
+ ],
+ "residuals": {
+  "climb_gross_pct": -5.7,
+  "climb_solo_pct": -12.3,
+  "Vy_pct_vs_CAFE91": 9.9,
+  "Vx_pct_vs_CAFE75.6": 5.8,
+  "ceiling_pct": -3.8,
+  "range75_pct": -6.1,
+  "range_econ_pct": 3.4,
+  "ff_econ_pct": 13.4,
+  "ff_manual_pct": -5.2,
+  "ff_vmax_pct": -3.6,
+  "glide_LD_pct": 0.0,
+  "glide_V_pct": 6.3,
+  "stall1903_pct": -4.3,
+  "stall1672_pct": 4.1
+ },
+ "open_gates": [
+  "تست‌های فیزیکی T1/T2/T4 و GVT — بدون هواپیمای واقعی/آزمایشگاه قابل اجرا نیست",
+  "CFD/RANS (D5 واقعی) و C4 VSPAERO — OpenVSP روی این ماشین نیست",
+  "S3/S4/S6 FEA — باینری FieldCraft موجود نیست؛ فقط تخمین تحلیلی PRELIMINARY",
+  "تست پروازی واقعی FT-0..FT-6 — اجرا نشده؛ کارت‌ها با معیار پذیرش ثبت شده‌اند",
+  "تریم الویتور مدل (+12..+22°) و حاشیهٔ پایداری (22.6% مدل vs 11.4% پرواز) — بایاس روش VLM، توضیح‌داده‌نشده و دست‌نخورده"
+ ]
+}

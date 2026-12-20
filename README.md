@@ -163,6 +163,8 @@ foiley plane export foiley\cozy_mark4.foiley --avl foiley\cozy_mark4.avl --mass 
 ├── canopy_loft.json              پروفایل کانوپی
 ├── cozy_design_spec.json         اسپک هندسی اصلاح‌شدهٔ نهایی
 ├── COZY_REFERENCE_DATA.md        برگهٔ کامل داده‌های مرجع هواپیمای اصلی (با منبع هر ردیف)
+├── FLIGHT_PROFILE_FA.md          پروفایل پروازی مدل کالیبره‌شده (V-speeds، کلایم، کروز، گلاید/استال، مأموریت نمونه، کارت‌های تست)
+├── flight_test_db/               دیتابیس دادهٔ منتشرشده (flight_test_db.json) + اسکریپت و خروجی پروفایل (flight_profile.py/json)
 ├── airfoil/                      مختصات ایرفویل‌ها (Selig/Lednicer)
 ├── build_aircraft_html.py        سازندهٔ نمایشگر تعاملی HTML (تزریق flow_core در خروجی)
 ├── viewer_template.html          قالب نمایشگر (محیط «پرواز در آسمان» + جریان زنده)

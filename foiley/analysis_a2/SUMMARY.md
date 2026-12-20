@@ -46,8 +46,9 @@ between the uncoupled (112.3 in) and coupled (100.1 in) estimates**.
 
 - **Neutral point: FS 105.4 in (2.677 m)** — flight-test value is authoritative;
   model bracket for sensitivity studies: **100–112 in**.
-- Static margin at FS98.41: flight-test basis 13.6 % MAC (model uncoupled reads
-  22.6 % — do not use for stability decisions without the bracket).
+- Static margin at FS98.41: flight-test basis 11.4 % MAC on the Foiley reference
+  MAC (61.3 in); model uncoupled reads 22.6 % on the same MAC — the model is
+  ~11 % MAC more stable. Do not use for stability decisions without the bracket.
 - Trim: expect the real elevator ≈10–15° less TE-down than the uncoupled model
   (ΔCm ≈ +0.09 missing nose-up moment, attributed to excluded fuselage
   interference lift on the carry-through — geometric lift-weighting independently

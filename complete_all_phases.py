@@ -51,7 +51,9 @@ np_vals = {"foiley_only_in": 112.3, "coupled_body_in": 100.1, "geometric_weighti
            "adopted_flight_test_in": 105.4}
 d7 = {"NP_values": np_vals,
       "adopted_band_in": [100.1, 112.3], "adopted_value_in": 105.4,
-      "static_margin_at_CG98.41_pctMAC": round((105.4-98.41)/(4.32401*100/0.0254)*100,1) if False else round((105.4-98.41)/170.6*100,1),
+      # Static margin = (NP - CG) / MAC; Foiley reference MAC 1.5576 m = 61.32 in
+      "static_margin_at_CG98.41_pctMAC": round((105.4-98.41)/(1.5576/0.0254)*100,1),
+      "static_margin_band_pctMAC": [round((100.1-98.41)/(1.5576/0.0254)*100,1), round((112.3-98.41)/(1.5576/0.0254)*100,1)],
       "explanation": "VLM credits no fuselage interference lift on carry-through (spanwise AC at exposed-wing 3.21 m instead of full-span 2.99 m) + canard->wing downwash derivative biases Cm_alpha aft. Body coupling overshoots forward. Flight-test value adopted; model band retained as uncertainty.",
       "elevator_trim_cruise": "flight: in-trail/slightly reflexed at mid-CG; model (T9) +12..+22 deg TE-down at CG98.41 -> residual unexplained ~most of offset; do NOT fudge geometry."}
 print("D7:", d7["adopted_band_in"], "SM%=", d7["static_margin_at_CG98.41_pctMAC"])

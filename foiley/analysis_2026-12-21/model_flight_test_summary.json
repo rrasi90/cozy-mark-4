@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-21",
+ "model": "foiley\\cozy_mark4.foiley",
+ "method": "Foiley VLM2 viscous, no-fuse + baseline drag patch",
+ "drag_patch_delta_cd": 0.0086,
+ "model_mass_kg": 929.8644,
+ "cog_m": [
+  2.4996,
+  -0.0001,
+  1.096
+ ],
+ "t1": {
+  "alpha2": {
+   "new_cl": 0.4356,
+   "old_cl": 0.4356,
+   "new_cd": 0.02557,
+   "old_cd": 0.02557,
+   "new_ld": 17.04,
+   "old_ld": 17.04
+  },
+  "points_ok": 10,
+  "failed": []
+ },
+ "t9": {
+  "best_new": {
+   "V_ms": 60.0,
+   "LD": 12.78,
+   "CL": 0.3868,
+   "CD": 0.03026
+  },
+  "best_old": {
+   "V_ms": 60.0,
+   "LD": 12.77,
+   "CL": 0.3868,
+   "CD": 0.03029
+  },
+  "points_ok": 9,
+  "failed": [
+   "V=40.000 m/s: no glide trim found within elevator travel [-15.00, 30.00] deg and alpha ±30 deg",
+   "V=45.000 m/s: strict envelope: 52 strip(s) outside the 2D polars (52 clamped in CL)",
+   "V=50.000 m/s: strict envelope: 36 strip(s) outside the 2D polars (36 clamped in CL)"
+  ]
+ },
+ "note": "Confirms the calibrated baseline polars reproduce on the updated project (manual nose-gear mechanism fuse added; fuses stripped in the VLM run)."
+}
