@@ -2,7 +2,8 @@
   "schema": "new-aircraft-requirements/1",
   "program_id": "cozy-next",
   "name_fa": "هواپیمای جدید — ادامهٔ COZY Mark IV (نام موقت: COZY-Next)",
-  "status": "draft — اهداف و قیود پیش‌نویس‌اند و باید توسط مالک پروژه تأیید/ویرایش شوند",
+  "status": "confirmed — اهداف و قیود توسط مالک پروژه در ۲۰۲۶-۱۲-۲۱ تعیین شدند (ADR-0002)",
+  "confirmed_date": "2026-12-21",
   "baseline_id": "cozy-mk4-v1",
   "starting_rule_fa": "واریانت 001 کپی دقیق و بدون تغییر COZY Mark IV است. هر تغییر آتی باید از یک کارت تحقیق RESEARCH_BACKLOG و یک فرضیهٔ سنجش‌پذیر شروع شود و Δ آن نسبت به والد ثبت شود.",
   "mission": {
@@ -14,42 +15,86 @@
   },
   "objectives": [
     {
+      "id": "OBJ-RANGE",
+      "metric": "range with 4 occupants and full fuel + standard reserve",
+      "target": "> 2000 km با ۴ سرنشین و باک پر (هدف آرمانی/بلندمدت: 3000 km)",
+      "baseline": "1317 km (711 nm، W 1900 lb، با رزرو) / 1336 km در W 2050 lb (۴ سرنشین + باک پر) — مدل کالیبره",
+      "label": "target-confirmed (مالک پروژه، 2026-12-21)",
+      "status": "confirmed"
+    },
+    {
       "id": "OBJ-CRUISE",
       "metric": "cruise speed in 75% power at 8000 ft",
       "target": "> 600 km/h",
       "baseline": "354 km/h (191.2 kt) در 75% @8000 ft — مدل کالیبره",
-      "label": "target-draft (از versions/README.md)",
-      "status": "draft"
+      "label": "target-confirmed (مالک پروژه، 2026-12-21)",
+      "status": "confirmed"
     },
     {
-      "id": "OBJ-RANGE",
-      "metric": "range with full 52 gal tank and reserves",
-      "target": "3000 km",
-      "baseline": "1317 km (711 nm، W 1900 lb، با رزرو) / 1336 km در W 2050 lb — مدل کالیبره",
-      "label": "target-draft (از versions/README.md)",
-      "status": "draft"
+      "id": "OBJ-FIELD",
+      "metric": "takeoff/landing distance and simple-airfield suitability",
+      "target": "مسافت برخاست و نشستن در حد سسنا 172 تا حد امکان؛ مناسب‌تر از COZY Mark IV برای فرود در باندهای ساده مانند سسنا 172",
+      "baseline": "برخاست ناخالص SL: 1701 ft (مدل P2، باد صفر)؛ استال 68.3 kt @1903 lb؛ محدودهٔ باند کوزی",
+      "label": "target-confirmed",
+      "status": "confirmed"
     },
     {
-      "id": "OBJ-SAFETY",
-      "metric": "stability & handling vs baseline",
-      "target": "بدون افت نسبت به مبنای 11.4% MAC / باند NP؛ اولویت با رفع بایاس تریم الویتور",
-      "baseline": "SM 11.4% MAC در CG 98.41 in؛ بایاس تریم الویتور مدل +12..+22°",
-      "label": "target-draft",
-      "status": "draft"
+      "id": "OBJ-STABILITY",
+      "metric": "sensitivity to weight & CG + stability",
+      "target": "کاهش حساسیت به وزن و توزیع سرنشینان/بار (CG) و افزایش پایداری",
+      "baseline": "SM 11.4% MAC @ CG 98.41 in؛ باند CG 97.5–102.1 in (SM 5.4–12.9%)؛ بایاس تریم الویتور مدل +12..+22°",
+      "label": "target-confirmed",
+      "status": "confirmed"
     },
     {
-      "id": "OBJ-COST",
-      "metric": "buildability & operating cost",
-      "target": "بدون پیش‌شرط کمی؛ هر تغییر باید اثر هزینه/زمان ساخت را ثبت کند",
+      "id": "OBJ-GLIDE",
+      "metric": "glide performance / sink rate",
+      "target": "بهینه‌سازی عملکرد گلاید و نرخ افت ارتفاع",
+      "baseline": "L/D کالیبره 14.25 (T9)؛ منتشرشده ~15.5",
+      "label": "target-confirmed",
+      "status": "confirmed"
+    },
+    {
+      "id": "OBJ-VISIBILITY",
+      "metric": "pilot visibility",
+      "target": "دید خلبان بیشتر و بازتر",
+      "baseline": "کانوپی COZY؛ دید بهینه می‌شود",
+      "label": "target-confirmed",
+      "status": "confirmed"
+    },
+    {
+      "id": "OBJ-CABIN",
+      "metric": "occupant space and comfort",
+      "target": "فضای بیشتر برای سرنشینان",
+      "baseline": "کابین ۴ نفره COZY",
+      "label": "target-confirmed",
+      "status": "confirmed"
+    },
+    {
+      "id": "OBJ-MAINT",
+      "metric": "access and maintainability",
+      "target": "دسترسی و تعمیرات ساده‌تر",
+      "baseline": "دسترسی از کانوپی/پنل‌های COZY؛ plans-built",
+      "label": "target-confirmed",
+      "status": "confirmed"
+    },
+    {
+      "id": "OBJ-BUILD",
+      "metric": "build simplicity and cost",
+      "target": "ساخت ساده بماند و هزینهٔ ساخت از مبنا بیشتر نشود",
       "baseline": "plans-built ~2500 h، موتور O-360 180 hp، سوخت 100LL",
-      "label": "target-draft",
-      "status": "draft"
+      "label": "target-confirmed",
+      "status": "confirmed"
     }
   ],
   "constraints": [
     "چهار سرنشین و بار مفید ۱۰۰۰ lb (۴۵۴ kg) در مبنای فعلی حفظ شود مگر با تصمیم ثبت‌شده.",
     "پیکربندی پایه: کانارد-پوشر کامپوزیتی plans-built؛ تغییر پیکربندی فقط با ADR و مطالعهٔ مستقل.",
     "سوخت مرجع ۱۰۰LL (۵۲ گالن)؛ هر تغییر سوخت/موتور باید دسترسی و زیرساخت را بررسی کند.",
+    "استفاده از مواد کامپوزیت جدید در اولویت است.",
+    "فناوری‌های نوین مانند چاپ سه‌بعدی برای قطعات غیرحساس و پلاستیکی مجاز است؛ اثر آن بر وزن، هزینه و ایمنی باید ثبت شود.",
+    "موتور جدیدتر با قابلیت اطمینان و مصرف سوخت بهینه‌تر هدف است؛ هر گزینه باید از نظر دسترسی به سوخت/قطعات/تعمیر سنجیده شود.",
+    "بهبودها باید بر پایهٔ علوم و تحقیقات جدید و شواهد قابل ارجاع باشد، نه ادعای تبلیغاتی.",
     "هیچ عددی بدون شرایط آن (وزن، CG، ارتفاع، روش، برچسب مدل/منتشرشده/فرض) نقل نشود.",
     "هیچ نتیجهٔ CFD/GVT/FEA/تست پروازی تا زمانی که واقعاً اجرا نشده ادعا نشود."
   ],
@@ -58,7 +103,9 @@
     "ایرفویل‌ها، پلن‌فرم، نسبت منظره و بارگذاری بال/کانارد",
     "پیشران و ملخ (موتور، BSFC، بازده، خنک‌کاری)",
     "ارابهٔ فرود (جمع‌شونده/ثابت، شلوارک)",
-    "توزیع جرم/CG، مواد و layup، سامانه‌ها"
+    "توزیع جرم/CG، مواد و layup، سامانه‌ها",
+    "کابین، کانوپی و دید خلبان؛ دسترسی و تعمیرپذیری",
+    "مواد کامپوزیت جدید و قطعات چاپ سه‌بعدی غیرحساس"
   ],
   "evaluation_rules": [
     "هر واریانت فقط یک فرضیهٔ قابل‌جداشدن (یا بستهٔ کوچک) را تغییر دهد.",

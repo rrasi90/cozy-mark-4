@@ -217,7 +217,7 @@ def cmd_status(_args):
     bl = load(PROG / "research_backlog.json")
     print("PROGRAM:", r["program_id"], "|", r["status"])
     print("BASELINE:", b["baseline_id"], "| commit", b["frozen_commit"], "| created", b["created"])
-    print("TARGETS (draft):")
+    print("TARGETS (%s):" % ("confirmed" if str(r.get("status", "")).startswith("confirmed") else "draft"))
     for o in r["objectives"]:
         print("  %-12s target: %-18s baseline: %s" % (o["id"], o["target"], o["baseline"]))
     counts = {}

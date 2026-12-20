@@ -16,3 +16,4 @@
 |:--|:--|:--|:--|
 | [ADR-0000](0000-freeze-cozy-baseline.md) | فریز COZY Mark IV v1 به‌عنوان مبنای برنامه | accepted | 2026-12-21 |
 | [ADR-0001](0001-start-next-aircraft-program.md) | شروع برنامهٔ هواپیمای جدید و ساختار آن | accepted | 2026-12-21 |
+| [ADR-0002](0002-confirm-new-aircraft-goals.md) | تأیید اهداف هواپیمای جدید (نسخهٔ دوم) | accepted | 2026-12-21 |
