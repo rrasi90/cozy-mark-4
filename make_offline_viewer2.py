@@ -41,10 +41,11 @@ def shim_wrap(src, clsname, globalname):
 oc_code = shim_wrap(oc, "OrbitControls", "__OrbitControls")
 re_code = shim_wrap(re_, "RoomEnvironment", "__RoomEnvironment")
 
-# ---------- قالب اصلی ----------
-import subprocess
-subprocess.run(["git", "checkout", "--", "viewer_template.html"], cwd=str(ROOT), check=False)
+# ---------- قالب اصلی (اگر قبلاً آفلاین شده باشد، همان را برمی‌گردانیم) ----------
 tpl = (ROOT / "viewer_template.html").read_text(encoding="utf-8")
+if "/* three.js r160 inline" in tpl:
+    print("viewer_template.html already offline; nothing to do")
+    raise SystemExit(0)
 tpl = re.sub(r'<script type="importmap">.*?</script>', "", tpl, flags=re.S)
 inline = (
     "<script>\n/* three.js r160 inline — آفلاین */\n" + three_code + "</script>\n"

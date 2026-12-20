@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>COZY Mark IV — نمایشگر سه‌بعدی مهندسی و استودیویی</title>
+<link rel="icon" href="data:,">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+  /* فونت از اینترنت گرفته نمی‌شود؛ ویور کاملاً آفلاین کار می‌کند. */
+
   :root {
     --bg: #000000;
     --panel: rgba(8, 8, 10, 0.92);
@@ -54990,13 +54992,16 @@ const tunnelMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0
 const railMat = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.35, metalness: 0.85 });
 
 // قاب‌های فلزی بالای بخش تست به جای دیوار (ستون + تیر عرضی)
+// ستون‌ها در z=±24 هستند تا از خط دید همهٔ زوایای دوربین بیرون بمانند
+// (ستون z=±16.5 روی خط دید دوربین پیش‌فرض می‌افتاد و یک نوار مشکی بزرگ می‌ساخت).
+const FRAME_HALF_Z = 24;
 for (const fx of [-6, 6, 18, 30]) {
   for (const sgn of [1, -1]) {
     const col = new THREE.Mesh(new THREE.BoxGeometry(0.35, 13.5, 0.35), railMat);
-    col.position.set(fx, 6.75, sgn * 16.5);
+    col.position.set(fx, 6.75, sgn * FRAME_HALF_Z);
     tunnelGroup.add(col);
   }
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, 33), railMat);
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.35, FRAME_HALF_Z * 2), railMat);
   beam.position.set(fx, 13.4, 0);
   tunnelGroup.add(beam);
 }
@@ -55259,7 +55264,9 @@ for (const key of Object.keys(groupLabels)) {
 }
 
 const allMeshes = [];
-const controlParts = { elevator: [], aileron: [], rudder: [], prop: [] };
+const controlParts = { elevator: [], aileron: [], rudder: [], prop: [], nosewheel: [] };
+// نکته: هر نوع کنترل جدید در build_aircraft_html.py باید همین‌جا هم کلید داشته باشد،
+// وگرنه controlParts[type].push خطای undefined می‌دهد و کل اسکریپت از کار می‌افتد.
 
 for (const m of DATA.meshes) {
   const geo = new THREE.BufferGeometry();
