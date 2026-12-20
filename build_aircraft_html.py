@@ -535,15 +535,37 @@ def add_interior_parts(meshes, spec, cg, body_secs, canopy_secs, w_secs, wing_z,
         _add_box(meshes, "نمایشگر EFIS", "interior", "display_glow",
                  pn["x_front"] - 0.036, pn["x_front"] - 0.024,
                  yc - sc["half_width"], yc + sc["half_width"], sc["z0"], sc["z1"])
-    # center avionics stack + switches (gear + landing brake at centre IP)
+    # center avionics stack + landing-brake switch; nose gear is retracted by hand crank
     _add_box(meshes, "استک اویونیک مرکزی", "interior", "dark_carbon",
-             pn["x_front"] - 0.022, pn["x_front"] - 0.002, -0.15, 0.15, 3.30, 3.96)
+             pn["x_front"] - 0.022, pn["x_front"] - 0.002, -0.15, 0.15, 3.60, 3.96)
     for zz, mat, lbl in ((3.84, "display_glow", "رادیو"), (3.68, "polished_metal", "ترانسپاندر")):
         _add_box(meshes, f"پنل {lbl}", "interior", mat,
                  pn["x_front"] - 0.030, pn["x_front"] - 0.020, -0.10, 0.10, zz, zz + 0.09)
-    for zz, lbl in ((3.50, "سوئیچ ارابه فرود"), (3.40, "سوئیچ ترمز فرود")):
-        _add_rod(meshes, lbl, "interior", "control_accent",
-                 (pn["x_front"] - 0.01, 0.0, zz), (pn["x_front"] - 0.07, 0.0, zz + 0.04), 0.016, n=6)
+    # manual nose-gear retract: hand crank on centre IP, ratchet + NG-61 torque tube to nose gear
+    nc = pn["nose_gear_crank"]
+    cxp = pn["x_front"]
+    _add_rod(meshes, "بلبرینگ دستهٔ ارابه دماغه", "interior", "engine_metal",
+             (cxp + 0.01, nc["y"], nc["z"]), (cxp + 0.06, nc["y"], nc["z"]), 0.045, n=10)
+    _add_rod(meshes, "میل دستهٔ دستی ارابه دماغه", "interior", "polished_metal",
+             (cxp - 0.08, nc["y"], nc["z"]), (nc["ratchet_x1"], nc["y"], nc["z"]), 0.022, n=8)
+    _add_rod(meshes, "بازوی دستهٔ ارابه دماغه (Hand crank)", "interior", "control_accent",
+             (cxp - 0.08, nc["y"], nc["z"]),
+             (cxp - 0.08, nc["handle_y"], nc["handle_z"]), 0.020, n=6)
+    _add_rod(meshes, "گریپ دستهٔ ارابه دماغه", "interior", "dark_carbon",
+             (cxp - 0.08, nc["handle_y"], nc["handle_z"]),
+             (nc["knob_x"], nc["handle_y"], nc["handle_z"]), 0.030, n=8)
+    _add_rod(meshes, "رچت دستهٔ ارابه دماغه (Ratchet)", "interior", "engine_metal",
+             (nc["ratchet_x0"], nc["y"], nc["z"]),
+             (nc["ratchet_x1"], nc["y"], nc["z"]), nc["ratchet_radius"], n=14)
+    _add_rod(meshes, "میل گشتاور NG-61 ارابه دماغه", "interior", "polished_metal",
+             (nc["ratchet_x1"], nc["y"], nc["z"]),
+             tuple(nc["torque_tube_end"]), 0.028, n=8)
+    _add_box(meshes, "کوپلینگ/اورسنتر ارابه دماغه", "interior", "engine_metal",
+             nc["torque_tube_end"][0] - 0.05, nc["torque_tube_end"][0] + 0.05,
+             -0.05, 0.05, nc["torque_tube_end"][2] - 0.05, nc["torque_tube_end"][2] + 0.05)
+    _add_rod(meshes, "سوئیچ ترمز فرود", "interior", "control_accent",
+             (cxp - 0.01, nc["landing_brake_switch_y"], nc["landing_brake_switch_z"]),
+             (cxp - 0.07, nc["landing_brake_switch_y"], nc["landing_brake_switch_z"] + 0.04), 0.016, n=6)
     # structural IP bulkhead (X-ray)
     _add_profile_plate(
         meshes, "بالکهد داشبورد (IP_BH)", "internal", "interior_dark",

@@ -4,8 +4,10 @@
 Source geometry: this repository (DXF-digitised loft + corrected design spec,
 see cozy_design_spec.json there), cross-checked against cozyaircraft.com /
 cozybuilders.org (Catto 68 in 3-blade pusher prop, 500x5 main wheels with
-wheelpants and airfoil-section gear struts, retractable nose gear modelled
-extended, Frieze ailerons, outboard-only winglet rudders, elevator travel
+wheelpants and airfoil-section gear struts, mechanically retractable nose gear
+(standard plans: manual hand crank on the instrument panel + ratchet; electric
+lift is an aftermarket option) modelled extended, Frieze ailerons,
+outboard-only winglet rudders, elevator travel
 +30/-15 deg, mandatory lower winglets).  Units ft -> m; Foiley plane axes
 match the source datum: +X aft from the nose tip, +Y starboard, +Z up.
 
@@ -18,7 +20,8 @@ Everything is a closed solid in the .foiley project:
   * Propeller - triangulated 3-blade Catto-type 68 in pusher prop
     (twist from 74 in pitch), blades clear of the spinner.
   * Landing gear - airfoil-section main struts, wheelpants + 500x5 tyres,
-    nose strut + wheel/pant, all triangulated solids.
+    nose strut + wheel/pant, all triangulated solids; the retractable nose
+    gear is manual (hand crank on the instrument panel) in the standard plans.
   * Masses - structure in wing/fuse masses + engine, fuel (52 US gal split
     left/right at the POH W&B arm FS 103 in), 4 occupants, baggage, and a
     detailed interior/internal-systems breakdown from cozy_design_spec.json

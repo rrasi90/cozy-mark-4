@@ -132,7 +132,7 @@
 
 | مورد | مقدار/توضیح | منبع |
 |:--|:--|:--|
-| دماغه | جمع‌شونده، چرخ با قابلیت چرخش 360° ‏(MKNG-3 ‏/ MKNG-15A) | اصلاحات پلن (نشریه‌ها) |
+| دماغه | جمع‌شوندهٔ **دستی** با دستهٔ چرخشی روی داشبورد (مکانیزم روتان VariEze/Long-EZ: میل گشتاور NG-61، چرخ‌دندهٔ سیبکی/حلزونی، قفل over-center در حالت باز، رچت قفل بالا/پایین)؛ چرخ با چرخش 360° ‏(MKNG-3 ‏/ MKNG-15A). در زمین باید دماغه را دستی بالا نگه داشت و با وزن روی چرخ دسته را نچرخاند؛ بالابر الکتریکی (Wilhelmson/Orr) گزینهٔ بعدازفروش است نه استاندارد پلن‌ها | پلن‌ها / Newsletter #18، #29، #73 / FAQ سازنده |
 | اصلی | ثابت، استرِت قطره‌ای + شلوارک چرخ؛ نسخهٔ جمع‌شوندهٔ اصلی عرضه نشد (جا در استرایک = کسر سوخت) | FAQ سازنده |
 | تایر اصلی | **McCreary 500-5 شش‌لایه** — قطر بیرونی ~12.75 in، پهنای مقطع ~4.9 in، رینگ 5 in؛ تیوب با والو 90° | کیت‌لیست سازنده (Aircraft Spruce) |
 | رینگ/ترمز اصلی (پلن) | Cleveland Wheel & Brake ‏#199-152، محور پیچ‌شوندهٔ 500x5 به طول 6 in، مهرهٔ قلعه‌ای 1-1/4 in | کیت‌لیست سازنده |
@@ -168,7 +168,7 @@
 | کنسول‌های دسته | ۲ کنسول با جیب + استیک مچی دوطرفه |
 | کنسول مرکزی | گاز، میکسچر، دریچه خنک‌کن روغن |
 | داشبورد | IP_BH.HPG — 39.2×24.1 in + ۲ EFIS |
-| سوئیچ‌های ارابه / ترمز فرود | مرکز داشبورد (ترمز فرود: بخش پایین) |
+| دستهٔ دستی ارابه دماغه / سوئیچ ترمز فرود | مرکز داشبورد: دستهٔ چرخشی + رچت (میل گشتاور NG-61؛ جمع‌شوی دستی استاندارد — بالابر الکتریکی بعدازفروش)؛ ترمز فرود: بخش پایین |
 | پدال‌های رودر | قابل تنظیم دوطرفه + ترمز با ادامه فشار |
 | فایروال | FIREWALL.HPG — 38.54×33.39 in @ x=10.42 ft |
 | مخازن سوخت | ۲ استرک ۲۶ گالنی (N83MZ: ۲۸) — سلکتور روی پشتی جلو |
@@ -179,7 +179,7 @@
 | بالاست بینی | بازوی FS 11.5 in (POH N83MZ) |
 | محفظه بار | ناحیه پای سرنشین عقب (بازوی FS 90 in) |
 
-**یادداشت دقت:** Interior parts are modelled in the project datum (X ft aft of nose tip, Y starboard, Z ft above ground). Cabin dimensions, control layout, fuel-system layout and W&B arms are from the N83MZ POH (aircraft-specific); bulkhead/seatback outline dimensions come from the archived HPGL templates; masses marked approximate are model allocations from the existing closure masses, not weighed parts. approx=true means derived/modelled.
+**یادداشت دقت:** Interior parts are modelled in the project datum (X ft aft of nose tip, Y starboard, Z ft above ground). Cabin dimensions, control layout, fuel-system layout and W&B arms are from the N83MZ POH (aircraft-specific); bulkhead/seatback outline dimensions come from the archived HPGL templates; masses marked approximate are model allocations from the existing closure masses, not weighed parts. approx=true means derived/modelled. **ارابهٔ دماغه:** در پلن‌های استاندارد جمع‌شدن **دستی** است (دستهٔ چرخشی روی داشبورد + رچت + میل گشتاور NG-61)؛ سوئیچ ارابه / بالابر الکتریکی که در دفترچهٔ N83MZ دیده می‌شود نصب بعدازفروش همان هواپیماست و استاندارد پلن‌ها نیست.
 
 **منابع:** manuals_archive/official/N83MZ_POH_R7_owners_manual.pdf (pp. 9-20, 41-45)؛ manuals_archive/cad_templates/{SEATBACK,FIREWALL,IP_BH,LG_BLKHD}.HPG, PEDALS.DXF؛ COZY_ALL_TEXT_FOR_AI.md (Newsletters: bulkhead estimator weights; landing-brake hinge note; firewall/IP stations)؛ cozy_design_spec.json corrected_geometry (fuselage/canopy/wing loft, propulsion, landing gear) and flight_limitations
 

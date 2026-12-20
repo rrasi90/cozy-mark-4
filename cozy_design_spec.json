@@ -284,7 +284,8 @@
     "fuel_weight_lb_full": 312
   },
   "landing_gear_details": {
-    "nose_gear": "retractable, 360-degree swivel nose wheel (MKNG-3 hat-section 0.090 in steel plate, MKNG-15A casting)",
+    "nose_gear": "mechanically retractable (hand crank), 360-degree swivel nose wheel (MKNG-3 hat-section 0.090 in steel plate, MKNG-15A casting)",
+    "nose_gear_retraction": "manual hand-crank on the instrument panel (Rutan VariEze/Long-EZ mechanism: NG-61 torque tube, spur/worm gears, over-center down-lock; builder ratchet locks the handle up/down). Standard plans have no electric actuator: on the ground the nose must be held up manually while cranking, and the gear must not be cranked with weight on it. Electric nose lift (Wilhelmson/Orr ball-screw actuator) is an aftermarket option, not standard.",
     "main_gear": "fixed teardrop-section struts with wheelpants; 500x5 tires/wheels per plans kit list",
     "main_tires": "McCreary 500-5 6-ply (OD ~12.75 in, section width ~4.9 in, 5-in rim), tubes with 90-degree valve stems",
     "main_wheels_brakes": "Cleveland #199-152 wheel & brake per plans; Matco W51LT (5-in, for 500-5) with triple-puck brakes is the common upgrade (+50% energy absorption vs Cleveland, builder reports). Cable/hydraulic actuation via #10 master cylinders (x2 in kit list).",
@@ -439,7 +440,7 @@
       "COZY_ALL_TEXT_FOR_AI.md (Newsletters: bulkhead estimator weights; landing-brake hinge note; firewall/IP stations)",
       "cozy_design_spec.json corrected_geometry (fuselage/canopy/wing loft, propulsion, landing gear) and flight_limitations"
     ],
-    "note": "Interior parts are modelled in the project datum (X ft aft of nose tip, Y starboard, Z ft above ground). Cabin dimensions, control layout, fuel-system layout and W&B arms are from the N83MZ POH (aircraft-specific); bulkhead/seatback outline dimensions come from the archived HPGL templates; masses marked approximate are model allocations from the existing closure masses, not weighed parts. approx=true means derived/modelled.",
+    "note": "Interior parts are modelled in the project datum (X ft aft of nose tip, Y starboard, Z ft above ground). Cabin dimensions, control layout, fuel-system layout and W&B arms are from the N83MZ POH (aircraft-specific); bulkhead/seatback outline dimensions come from the archived HPGL templates; masses marked approximate are model allocations from the existing closure masses, not weighed parts. approx=true means derived/modelled. Nose gear in the standard plans retracts manually with a hand crank on the instrument panel (NG-61 torque tube + ratchet); the gear switch / electric nose lift in the N83MZ POH is an aircraft-specific aftermarket installation, so the model shows the standard manual crank.",
     "cabin": {
       "front_width_in": 42.0,
       "rear_width_in": 38.0,
@@ -528,7 +529,26 @@
           "z0": 4.1,
           "z1": 4.15
         },
-        "source": "IP_BH.HPG 39.2x24.1 in; POH Fig.2 / pp.14-17",
+        "nose_gear_crank": {
+          "y": 0.0,
+          "z": 3.42,
+          "handle_y": 0.14,
+          "handle_z": 3.56,
+          "knob_x": 3.88,
+          "ratchet_x0": 4.25,
+          "ratchet_x1": 4.32,
+          "ratchet_radius": 0.085,
+          "torque_tube_end": [
+            2.56,
+            0.0,
+            2.76
+          ],
+          "landing_brake_switch_y": -0.24,
+          "landing_brake_switch_z": 3.5,
+          "source": "Standard plans: manual hand-crank nose-gear retract on centre IP through NG-61 torque tube to nose-gear spur/worm gears, coupling/over-center stop; builder ratchet locks up/down (Newsletter #29/#41/#73, FAQ). Derivation/position approximate; N83MZ POH electric gear switch is aftermarket, not standard.",
+          "approx": true
+        },
+        "source": "IP_BH.HPG 39.2x24.1 in; POH Fig.2 / pp.14-17 (dual EFIS); nose-gear crank per standard plans (manual hand-crank + ratchet), landing-brake switch at IP",
         "approx": true
       },
       "seats": {
@@ -946,7 +966,7 @@
         "name_fa": "داشبورد و نمایشگرهای EFIS",
         "group": "cabin",
         "mass_kg": 14.0,
-        "source": "IP_BH.HPG 39.2x24.1 in; POH Fig.2 (dual EFIS, gear/landing-brake switches centre IP); mass split from 28 kg instruments closure",
+        "source": "IP_BH.HPG 39.2x24.1 in; POH Fig.2 (dual EFIS); standard plans: manual hand-crank nose-gear retract on centre IP (NG-61 torque tube + ratchet) and landing-brake switch (N83MZ POH gear switch belongs to that aircraft's aftermarket electric nose lift, not standard); mass split from 28 kg instruments closure",
         "approx": true
       },
       {
@@ -1084,8 +1104,8 @@
         "IP_BH.HPG — 39.2×24.1 in + ۲ EFIS"
       ],
       [
-        "سوئیچ‌های ارابه / ترمز فرود",
-        "مرکز داشبورد (ترمز فرود: بخش پایین)"
+        "دستهٔ دستی ارابه دماغه / سوئیچ ترمز فرود",
+        "مرکز داشبورد: دستهٔ چرخشی + رچت (میل گشتاور NG-61؛ جمع‌شوی دستی استاندارد — بالابر الکتریکی بعدازفروش)؛ ترمز فرود: بخش پایین"
       ],
       [
         "پدال‌های رودر",
