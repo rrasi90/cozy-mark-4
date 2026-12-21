@@ -1,0 +1,35 @@
+{
+ "schema": "cozy-rr-research/1",
+ "id": "AERO-07",
+ "category": "AERO",
+ "title_fa": "هندسه، زاویهٔ اتصال، ورتکس و طراحی آیرودینامیکی وینگلت‌ها",
+ "status": "in_progress",
+ "updated": "2026-12-22",
+ "sources": [
+  {"title": "Wingtip device (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Wingtip_device", "accessed": "2026-12-22", "ref": "Trefftz-plane height, junction vortex, blended winglet, raked wingtip, PSU-90-125, spiroid/split-tip", "type": "site"},
+  {"title": "COZY RR frozen baseline_spec.json", "url": "new_aircraft/baseline/baseline_spec.json", "accessed": "2026-12-22", "ref": "وینگلت مبنا: E1230، SYM_XZ، cant 4.27° به داخل، toe-in 1.5°، height 4.525 ft، root chord 1.717 ft، taper 0.258، rudder 30%", "type": "datasheet"}
+ ],
+ "findings": [
+  {"claim_fa": "مبنای فریز COZY Mark IV: یک جفت وینگلت متقارن (SYM_XZ) با ایرفویل E1230 (کامبر رو به داخل)، زاویهٔ شیب به داخل (inward cant) برابر 4.27°، زاویهٔ هم‌گرایی (toe-in) برابر 1.5°، ارتفاع 4.525 ft، وتر ریشه 1.717 ft، مخروطی 0.258 و سکان (rudder) با 30% وتر", "value": {"inward_cant_deg": 4.27, "toe_in_deg": 1.5, "height_ft": 4.525, "root_chord_ft": 1.717, "taper": 0.258}, "unit": "deg / ft", "conditions": "مدل مبنای فریز baseline_spec.json (اصلاح باگ تقارن وینگلت انجام شده)", "label": "published", "source": 2, "confidence": "high"},
+  {"claim_fa": "زاویهٔ تیز اتصال وینگلت به بال اصلی باعث تداخل شدید لایهٔ مرزی بال و وینگلت می‌شود و یک ورتکس زاویه (corner/junction vortex) تولید می‌کند که هم درگ تداخل ایجاد می‌کند و هم بخشی از سود کاهش درگ القایی را از بین می‌برد", "value": null, "unit": "-", "conditions": "مقایسهٔ اتصال تیز (sharp corner) در برابر اتصال خمیده (blended fillet)", "label": "published", "source": 1, "confidence": "med"},
+  {"claim_fa": "وینگلت خمیده (blended winglet) با انحنای پیوسته و شعاع مناسب در ریشه، تداخل لایهٔ مرزی و شدت ورتکس اتصال را کاهش می‌دهد؛ در سرعت‌های بالا و CL پایین/کروز، توزیع بار صاف‌تر مهم‌تر از ارتفاع خام است", "value": null, "unit": "-", "conditions": "تحلیل کیفی آیرودینامیکی از منابع عمومی", "label": "published", "source": 1, "confidence": "med"},
+  {"claim_fa": "ارتفاع وینگلت در صفحهٔ Trefftz درگ القایی (CDi) را کاهش می‌دهد: حدود ۲/۳ بهرهٔ افزایش دهانهٔ بال با تنها حدود ۱/۳ افزایش ممان خمشی ریشهٔ بال (قاعدهٔ سرانگشتی عمومی؛ وابسته به cant/span/CL)", "value": {"cdi_gain_vs_span_ext": 0.67, "bending_moment_ratio": 0.33}, "unit": "ratio", "conditions": "مقایسهٔ تقریبی وینگلت عمودی با افزایش هم‌ارتفاع دهانه", "label": "published", "source": 1, "confidence": "low"},
+  {"claim_fa": "مقایسهٔ نوک بال‌های مایل (raked wingtip) با وینگلت‌های متداول در منابع عمومی: کاهش درگ تا ~5.5% در برابر ~3.5–4.5% (وابسته به مأموریت و نسبت منظر)", "value": {"raked_drag_red_pct": 5.5, "conventional_winglet_pct": [3.5, 4.5]}, "unit": "%", "conditions": "منبع ثانویه (ویکی‌پدیا)؛ قابل تعمیم مستقیم به پیکربندی کانارد نیست چون وینگلت COZY نقش پایدارکنندهٔ عمودی و سکان را هم دارد", "label": "published", "source": 1, "confidence": "low"},
+  {"claim_fa": "ایرفویل‌های اختصاصی وینگلت مانند PSU-90-125 (طراحی Maughmer/Masak) برای بازهٔ Re پایین‌تر وینگلت و بارگذاری جانبی بدون جداشدگی بهینه شده‌اند و نسبت به E1230 روی وینگلت نامزد بررسی‌اند", "value": null, "unit": "-", "conditions": "پیشنهاد تحقیق؛ نیاز به پولار 2D در Re واقعی وینگلت (~0.7–2.5M)", "label": "assumption", "source": 1, "confidence": "low"},
+  {"claim_fa": "محدودیت خاص COZY (کانارد پوشر): وینگلت فقط ابزار کاهش ورتکس نوک بال نیست بلکه سطح پایداری جهتی (fin) و محل سکان (rudder) هم هست؛ تغییر cant به بیرون یا کوتاه‌کردن ارتفاع، بدون جبران سطح عمودی، پایداری جهتی (Cnβ) و کنترل انحراف را تضعیف می‌کند", "value": null, "unit": "-", "conditions": "تحلیل پیکربندی COZY Mark IV", "label": "assumption", "source": 2, "confidence": "high"}
+ ],
+ "options": [
+  {"name_fa": "حفظ وینگلت با فیلت/انحنای نرم ریشه (Blended junction fillet)", "pros_fa": "کاهش ورتکس اتصال، حفظ پایداری جهتی و جایگاه سکان، تغییر کم در ساخت", "cons_fa": "ساخت قالب نرم ریشه کمی دقیق‌تر از اتصال تخت", "delta_estimate": "نامعلوم — نیازمند تحلیل تداخل/VLM+BL یا CFD (فرض: ΔCD چند درصد از درگ تداخل)"},
+  {"name_fa": "سویپ زاویهٔ cant (به بیرون 0° تا 25°) و toe-in (0° تا 3°)", "pros_fa": "بهینه‌سازی تعادل Trefftz، CDi و پایداری جهتی (Cnβ)؛ کاهش درگ تریم جانبی", "cons_fa": "تغییر cant به بیرون درگ/بار خمشی بال و نیاز به اصلاح کنترل را تغییر می‌دهد", "delta_estimate": "نیازمند سویپ VLM در Foiley"},
+  {"name_fa": "جایگزینی E1230 وینگلت با ایرفویل اختصاصی (مثل PSU-90-125)", "pros_fa": "کاهش جداشدگی و درگ پروفیل در Re پایین‌تر وینگلت", "cons_fa": "ساخت متفاوت با بال اصلی", "delta_estimate": "نیازمند پولار 2D در Re وینگلت"},
+  {"name_fa": "طرح‌های آوانگارد: Split-tip / دو‌شاخه یا Spiroid / Non-planar tip", "pros_fa": "الهام از جت‌های مدرن و پرندگان؛ پخش ورتکس نوک در فضای بزرگ‌تر", "cons_fa": "پیچیدگی ساخت، خطر فلاتر و احتمال افزایش درگ خیس (wetted area) در سرعت‌های پایین/متوسط؛ روی هواپیمای سبک معمولاً سود خالص محدود است", "delta_estimate": "بررسی مفهومی؛ ریسک پیچیدگی بالا"}
+ ],
+ "decision_fa": "در COZY RR، اولویت اول وینگلت حذف/نرم‌سازی اتصال تیز (corner vortex) با blended fillet و سویپ عددی زاویهٔ cant و toe-in در VLM است؛ تغییر رادیکال به raked tip خالص بدون دم عمودی جایگزین امکان‌پذیر نیست چون وینگلت نقش پایدارکنندهٔ عمودی و سکان را دارد. کارت in_progress تا اجرای سویپ VLM و بررسی پولار Re پایین‌تر وینگلت.",
+ "next_steps_fa": [
+  "تعریف سویپ VLM در واریانت جدید: cant (-5°, 0°, +10°, +20°) و toe-in (0°, 0.5°, 1.5°, 2.5°) و ثبت ΔCDi، ΔCnβ و Δممان خمشی",
+  "ارزیابی فیلت نرم ریشه (blended fillet) برای حذف ورتکس اتصال و مقایسهٔ هزینهٔ ساخت",
+  "بررسی ایرفویل اختصاصی وینگلت (PSU-90-125) در Re ~0.7–2.5M با پولار 2D",
+  "بررسی مفهومی وینگلت دو‌شاخه/اسپیروید از نظر نسبت سود CDi به درگ خیس و ریسک فلاتر"
+ ],
+ "size_note": "≤20 KB؛ بدون دادهٔ CFD/تست پروازی؛ منبع عمومی و هندسهٔ مبنا"
+}

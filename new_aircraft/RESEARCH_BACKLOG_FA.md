@@ -13,7 +13,7 @@
 | AERO-04 | P2 | ارابهٔ اصلی جمع‌شونده در برابر ثابت | کاهش درگ ارزش Δوزن/پیچیدگی را دارد؟ | Δبرد و Δوزن خالی؛ بهره/هزینه | open |
 | AERO-05 | P1 | پروفیل آیرودینامیکی بال اصلی | کدام ایرفویل کمترین CD کروز را با حفظ CLmax و استال کانارد‑اول دارد؟ | ΔCD کروز، ΔL/D، ΔCLmax | in_progress |
 | AERO-06 | P1 | پروفیل و هندسهٔ کانارد | اثر ایرفویل/دهانه/مساحت/زاویهٔ نصب بر تریم، NP/SM و استال؟ | Δتریم، ΔNP/SM، حاشیهٔ استال | open |
-| AERO-07 | P1 | هندسه و زاویهٔ وینگلت | ارتفاع/دهانه/زاویه و اثر بر CDi و پایداری جهتی؟ | ΔCDi/ΔCD0، Δپایداری جهتی، Δجرم | open |
+| AERO-07 | P1 | هندسه و زاویهٔ وینگلت | ارتفاع/دهانه/زاویه و اثر بر CDi و پایداری جهتی؟ | ΔCDi/ΔCD0، Δپایداری جهتی، Δجرم | in_progress |
 | AERO-08 | P1 | شکل دماغهٔ بدنه | اثر شکل/شعاع دماغه بر درگ، دید و فضا؟ | ΔCD0، Δدید/فضا، Δجرم | open |
 | AERO-09 | P1 | مقطع عرضی بدنه | مقطع و ابعاد: تعادل درگ، فضای کابین و توزیع وزن | ΔCD0، Δحجم کابین، ΔCG | open |
 | AERO-10 | P1 | طراحی کابین و سایبان | دید و فضای بیشتر با کمترین درگ و وزن؟ | Δزاویهٔ دید، Δحجم کابین، ΔCD0، Δجرم | open |
@@ -87,8 +87,9 @@
 |:--|:--|:--|:--|
 | AERO-01 | done | [AERO-01-drag-budget.json](research/AERO/AERO-01-drag-budget.json) | بودجهٔ درگ تفکیک شد؛ بدنه+ارابه+ملخ+خنک‌کاری ≈۴۳٪ و پروفیل بال‌سیستم ≈۴۴٪؛ ۶۰۰ km/h با ۱۸۰ hp ممکن نیست |
 | AERO-05 | in_progress | [AERO-05-main-wing-airfoil.json](research/AERO/AERO-05-main-wing-airfoil.json) | NLF(1)-0416 در ۲D حدود ۱۲–۱۸٪ CD کمتر، ولی Cm ~۰.۰۴ منفی‌تر؛ نیازمند VLM/تریم/استال |
-| PROP-01 | in_progress | [PROP-01-engine.json](research/PROP/PROP-01-engine.json) | دیزل BSFC ~۰.۳۲–۰.۳۸ ولی +۱۰۰..+۱۷۰ kg؛ Rotax 916 سبک ولی ۱۳۷ hp پیوسته؛ جداسازی نقطهٔ طراحی لازم است |
-| PROP-02 | in_progress | [PROP-02-propeller.json](research/PROP/PROP-02-propeller.json) | خطای اصلی صعود از بازده ملخ است (مدل ۱۸۵۴ در برابر ۱۲۰۰ fpm)؛ Mach نوک ۶۸ in/2700 rpm در ۶۰۰ km/h ~۱.۰ |
+| AERO-07 | in_progress | [AERO-07-winglets.json](research/AERO/AERO-07-winglets.json) | زاویه تیز اتصال ورتکس درگ‌زا می‌سازد؛ blended fillet و سویپ cant/toe-in در VLM اولویت دارد |
+| PROP-01 | in_progress | [PROP-01-engine.json](research/PROP/PROP-01-engine.json) | دیزل BSFC ~۰.۳۲–۰.۳۸ (+۱۰۰..+۱۷۰ kg)؛ توربین M250 سبک (63 kg/317 hp) ولی SFC 0.697 → برد 1696 km روی 52 gal؛ نیازمند ADR-0005 |
+| PROP-02 | in_progress | [PROP-02-propeller.json](research/PROP/PROP-02-propeller.json) | ملخ ۳ پره دورثابت کامپوزیتی اولویت اول؛ داکت فن در سرعت بالا پرریسک؛ خطای صعود مدل از بازده ملخ است |
 | STAB-01 | in_progress | [STAB-01-np-trim-bias.json](research/STAB/STAB-01-np-trim-bias.json) | NP مدل ~۱۱۲ in در برابر پرواز ۱۰۵.۴ in؛ تریم مدل +۱۲..+۲۲° در برابر در-تریل؛ incidence میدانی ۱.۴–۲.۵° |
 
 ## گام بعدی پیشنهادی

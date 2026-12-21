@@ -270,8 +270,10 @@
       "question_fa": "ارتفاع، دهانه، زاویه و ایرفویل وینگلت چه اثری بر CDi، درگ تداخلی، پایداری جهتی و تریم دارد؟",
       "method_fa": "سویپ هندسی در VLM + برآورد درگ؛ مقایسه با تجربهٔ Long-EZ/VariEze/Cozy III و داده‌های منتشرشده",
       "metric_fa": "ΔCDi/ΔCD0 کروز، Δبار جانبی/پایداری جهتی، Δجرم",
-      "status": "open",
-      "evidence": []
+      "status": "in_progress",
+      "evidence": [
+        "new_aircraft/research/AERO/AERO-07-winglets.json"
+      ]
     },
     {
       "id": "AERO-08",
