@@ -450,3 +450,5 @@ ew_aircraft/research/SEARCH_AUDIT.jsonl به ۲۸ ردیف رسید (S-0021..S-0
 - **بک‌لاگ:** AERO-07 به in_progress تغییر کرد و PROP-01/PROP-02 همگام‌سازی شدند.
 
 - **خروجی تک‌فایل هوش مصنوعی:** `new_aircraft/AI_RESEARCH_PLAN.json` (~34 KB، اسکیما `cozy-rr-ai-research-plan/1`، مینیفای‌شده) شامل تمام اهداف تأییدشده، درخواست‌های جدید مالک، ۳۲ کارت بک‌لاگ، خلاصهٔ عددی ۶ یادداشت تحقیق، واریانت‌ها، ADRها و گام‌های بعدی؛ لینک‌شده در `new_aircraft/README.md` و `new_aircraft/research/README.md`.
+
+- **به‌روزرسانی سیاست پتنت و پرامپت هوش مصنوعی (۲۰۲۶-۱۲-۲۲):** محدودیت «کپی‌نکردن IP/پتنت» از اسناد پروژه (`README.md`، `new_aircraft/README.md`، `EXTERIOR_RESEARCH_FA.md`، `RESEARCH_EXECUTION_PLAN_FA.md`، `ADR-0004`، `MASTER_PLAN_FA.md` و `AI_RESEARCH_PLAN.json`) حذف و به آزادی کامل در بررسی و استفاده از طرح‌های دارای پتنت (با امکان خرید یا لایسنس توسط مالک و ثبت شماره/صاحب پتنت در صورت وجود در منبع عمومی) تغییر یافت. پرامپت جامع و مرحله‌به‌مرحله برای هوش مصنوعی ضعیف‌تر در `new_aircraft/AI_RESEARCH_PROMPT_FA.md` نوشته و در `new_aircraft/README.md` لینک شد.
